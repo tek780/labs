@@ -604,10 +604,10 @@ const view = {
 
   end: () => {
     const prompts = `<div class="card stack"><h2>Bring to the discussion</h2>
-      <p>Part 1: nobody changed their opinion about lunch between the two forms. If the shares differ in our class, what do you think changed them? If they do not differ, what could explain that?</p>
+      <p>Part 1: chance decided who got which form. If the shares differ in our class, what in the two forms could explain it? If they do not differ, what could explain that?</p>
       <p>Part 2: in your own thesis, who is likely not to answer your survey, or to say no to an interview? How might they differ from those who say yes?</p></div>${lesson2()}`;
     if (follower()) return { where: "The end", html: `${star("Both parts are closed", "Second milestone reached. Well done.", 2)}<h1>Both parts are closed</h1><p>Your scribe sends the group's case file and can share the group's notes with you. Keep this screen open for the discussion.</p>${prompts}
-      <details><summary>Leave this group and start again</summary><p style="margin:10px 0">This clears the lab on this device only. Your survey slip is kept.</p><button class="go secondary" data-rerole>Start again</button></details>` };
+      <details><summary>Leave this group and start again</summary><p style="margin:10px 0">This clears the lab on this device only.</p><button class="go secondary" data-rerole>Start again</button></details>` };
     const link = formLink();
     const steps = (now) => `<ol class="sendsteps"><li class="${now === 1 ? "now" : "done"}"><b>On this page:</b> click the button "Send our case file to the teacher". A form opens with your answers filled in.</li>
       <li class="${now === 2 ? "now" : now > 2 ? "done" : ""}"><b>In the form:</b> scroll to the bottom and press <b>Submit</b> (in Swedish: <b>Skicka</b>). Your case file is <b>not sent</b> until you have pressed it and see the thank-you message.</li></ol>`;
