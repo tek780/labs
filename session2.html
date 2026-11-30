@@ -674,6 +674,17 @@ function dotPlot(s) {
     ${stack(s.eye, 150, "eyed")}${stack(s.lot, 340, "lotd")}<line class="tru" x1="${x(TRUE_MEAN)}" y1="28" x2="${x(TRUE_MEAN)}" y2="352"></line><text class="trul" x="${x(TRUE_MEAN)}" y="20" text-anchor="middle">All 100 firms: ${TRUE_MEAN}%</text><line x1="${x(CLAIM)}" y1="28" x2="${x(CLAIM)}" y2="352" stroke="var(--hot)" stroke-width="3" stroke-dasharray="10 7"></line><text class="trul" x="${x(CLAIM)}" y="20" text-anchor="middle" style="fill:var(--hot)">The ${N_ANS} answers: ${CLAIM}%</text>
     ${ticks.map((v) => `<line class="ax" x1="${x(v)}" y1="340" x2="${x(v)}" y2="348"></line><text class="tick" x="${x(v)}" y="374" text-anchor="middle">${v}</text>`).join("")}<text class="tick" x="${W - R}" y="398" text-anchor="end">firms that use AI (%)</text></svg>`;
 }
+function bigMode(on) { /* the big screen fills the whole display, so the browser's address bar is not projected */
+  try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {}
+}
+function pasteHelp(text) { /* says what was read, so the cause is visible */
+  const lines = String(text).split(/\r?\n/).filter((l) => l.trim()); if (!lines.length) return "Nothing was pasted. Copy the cells in Excel first (select all, then copy), then click in the box and paste.";
+  const cols = Math.max(...lines.map((l) => l.split("\t").length));
+  if (cols < 8) return `I read ${lines.length} line${lines.length === 1 ? "" : "s"}, but only ${cols} column${cols === 1 ? "" : "s"}. The copy seems to hold part of the sheet. In Excel, click one cell, select all (Ctrl+A or Cmd+A), copy, and paste here again.`;
+  if (lines.length < 2) return `I read the title row only (${cols} columns), and no rows with answers. Has any group pressed Submit in the form? If yes, select all in Excel and copy again.`;
+  if (/Double the ad budget|Stop the flyers|Keep the flyers/.test(text)) return `I read ${lines.length} lines and ${cols} columns, and they hold answers from the Session 1 lab (What Should the Owner Do?). This page reads Session 2 only: open the Excel file of the Session 2 form, or paste these rows into the Session 1 teacher view.`;
+  return `I read ${lines.length} lines and ${cols} columns, but no row holds the three predictions (for example "${PRED[0]}"). The answers may come from an older version of the lab page.`;
+}
 function classPart1(s) { /* two panels side by side: 1 = what the groups predicted, 2 = what the class answered in the survey */
   const tc = validCounts(S.tc) ? S.tc : null, sh = (q, f) => Math.round(100 * Number(tc[q + f]) / Number(tc["n" + f]));
   const Q = [["a", "Lunch prices too high"], ["b", "Screen time over 2½ hours"], ["c", "Satisfaction 4 or lower"]];
@@ -755,7 +766,9 @@ const teacherKey = () => `<div class="card stack entrynote codes"><h2>Codes</h2>
   ${tstep(8, "End of the lab", "After 30 to 40 minutes", `<p>Each group sends its case file from the last page.</p><p><b>If asked whether an answer is right:</b> "Pass the checkpoint and see."</p><p><b>A group still in Part 1 after 18 minutes:</b> "Lock your answers and move on to Part 2."</p>`)}
   ${tstep(9, "After the lab: the class results", "Before the reflection", `<p>In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p>
     <label for="cpaste">Paste the Excel rows here</label><textarea id="cpaste" rows="3" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea>
-    <p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}</div>
+    <p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}
+  ${tstep(10, "The discussion", "In the reflection: the groups have these two questions on their last page", `<p><b>Ask 1:</b> "Chance decided who got which form. If the shares differ in our class, what in the two forms could explain it? If they do not differ, what could explain that?"</p>
+    <p><b>Ask 2:</b> "In your own thesis, who is likely not to answer your survey, or to say no to an interview? How might they differ from those who say yes?"</p>`)}</div>
 <details class="card"><summary>For reference: the two survey forms</summary>${bothForms()}</details>`;
 function tcOut() {
   const c = S.tc, val = (k) => String(c[k] == null ? "" : c[k]).trim(), msgs = [];
@@ -787,9 +800,9 @@ function render(scroll) {
   const slip = "";
   app.innerHTML = "";
   document.body.classList.toggle("wide", !!(preview && ((CR.proj && CR.sum) || (S.proj && validCounts(S.tc))))); document.body.classList.toggle("teacher", !!preview);
-  if (preview && CR.proj && CR.sum) { app.appendChild($(`<section class="proj stack"><h1>${CR.proj === "p1" ? "Our class: what the groups predicted, and what happened" : "Our class: eight in ten?"}</h1><p class="bigsub">${CR.sum.n} groups</p>${CR.proj === "p1" ? bigP1(CR.sum) : bigP2(CR.sum)}<p class="ask">${CR.proj === "p1" ? "If a row differs: what in the two forms could explain it?" : "Why is the survey at 79, and the lotteries around 45?"}</p><p><button class="go secondary" data-cproj="">Back to teacher's page</button></p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
+  if (preview && CR.proj && CR.sum) { app.appendChild($(`<section class="proj stack"><h1>${CR.proj === "p1" ? "Our class: what the groups predicted, and what happened" : "Our class: eight in ten?"}</h1><p class="bigsub">${CR.sum.n} groups</p>${CR.proj === "p1" ? (CR.full ? classPart1(CR.sum) : bigP1(CR.sum)) : CR.full ? classPart2(CR.sum) : bigP2(CR.sum)}<p class="ask">${CR.proj === "p1" ? "If a row differs: what in the two forms could explain it?" : "Why is the survey at 79, and the lotteries around 45?"}</p><p class="bigbtns"><button class="go secondary" data-cfull>${CR.full ? "Show the simple picture" : "Show the full tables"}</button> <button class="go secondary" data-cproj="">Back to teacher's page</button></p><p class="small fshint">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
   if (preview && S.proj && validCounts(S.tc)) { app.appendChild($(`<section class="proj stack"><h1>Our class: one survey, two forms</h1><p class="bigsub">Your own answers this morning: ${S.tc.n1} of you had form LS-1, ${S.tc.n2} had form LS-2.</p>${bigCount(S.tc)}<p class="projword">Class word: <b>${CLASS_WORD}</b></p><p><button class="go secondary" data-proj>Back to teacher's page</button></p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
-  app.appendChild($(`<header class="top"><div class="brand">${MODE === "lab" ? "The Lunch Survey: the lab" : "Lunch survey"}</div><div class="where">Session 2 · ${v.where}${who}${preview ? " · facilitator preview" : ""}</div></header>${S.lab ? `<div class="track" aria-hidden="true">${track}</div>` : ""}${preview ? teacherKey() + '<details class="card"><summary>For the projector: the screens that participants see</summary>' : ""}${bar}<section class="stack" id="screen">${v.html}</section>${bar}${slip}${back}${preview && id !== "intro" && !looking ? '<p class="small"><button class="go secondary" data-skip>Skip to the next screen</button></p>' : ""}${preview ? "</details>" : ""}`));
+  app.appendChild($(`<header class="top"><div class="brand">${MODE === "lab" ? "The Lunch Survey: the lab" : "Lunch survey"}</div><div class="where">Session 2 · ${v.where}${who}${preview ? " · facilitator preview" : ""}</div></header>${S.lab ? `<div class="track" aria-hidden="true">${track}</div>` : ""}${preview ? teacherKey() + '<div hidden>' : ""}${bar}<section class="stack" id="screen">${v.html}</section>${bar}${slip}${back}${preview && id !== "intro" && !looking ? '<p class="small"><button class="go secondary" data-skip>Skip to the next screen</button></p>' : ""}${preview ? "</div>" : ""}`));
   if (looking) { app.querySelectorAll("#screen .go, #screen .hint, #screen details").forEach((el) => el.remove()); app.querySelectorAll("#screen input, #screen textarea, #screen button").forEach((el) => { el.disabled = true; }); }
   if (follower() && !S.pick && !looking) { const b = app.querySelector("[data-next]"); if (b) b.textContent = GATED.includes(SCREENS[S.at + 1]) ? "Continue to the checkpoint" : "Continue"; }
   refresh();
@@ -829,12 +842,13 @@ function resetLab() { const keep = { form: S.form, sv: S.sv, handed: S.handed, l
 app.addEventListener("paste", (e) => {
   const t = e.target; if (!t || t.id !== "cpaste") return;
   e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text"); const sum = classResults(text);
-  if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found in what you pasted. Copy the whole sheet from Excel, including the rows with the answers, and paste again."; return; }
+  if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found. " + pasteHelp(text); return; }
   CR.sum = sum; saveCR(); app.querySelector("#cmsg").textContent = "Read " + sum.n + " group" + (sum.n === 1 ? "" : "s") + "."; app.querySelector("#cout").innerHTML = classOut();
 });
 app.addEventListener("click", (e) => {
   const t = e.target.closest("button, a[data-sent]"); if (!t) return;
-  if (t.hasAttribute("data-cproj")) { CR.proj = t.getAttribute("data-cproj") || null; saveCR(); render(true); return; }
+  if (t.hasAttribute("data-cproj")) { CR.proj = t.getAttribute("data-cproj") || null; CR.full = false; saveCR(); bigMode(!!CR.proj); render(true); return; }
+  if (t.hasAttribute("data-cfull")) { CR.full = !CR.full; render(true); return; }
   if (t.hasAttribute("data-cclear")) { CR = { sum: null, proj: null }; saveCR(); render(false); return; }
   if (t.dataset.look) {
     const m = lookMax();
@@ -848,7 +862,7 @@ app.addEventListener("click", (e) => {
     return;
   }
   if (t.hasAttribute("data-tcclear")) { S.tc = {}; save(); render(false); return; }
-  if (t.hasAttribute("data-proj")) { S.proj = !S.proj; save(); render(true); return; }
+  if (t.hasAttribute("data-proj")) { S.proj = !S.proj; save(); bigMode(!!S.proj); render(true); return; }
   if (t.hasAttribute("data-copycount")) { const c = S.tc, text = `Session 2 class count, ${new Date().toISOString().slice(0, 10)}: LS-1 ${c.n1}, LS-2 ${c.n2}; prices ${c.a1}/${c.a2}; screen time ${c.b1}/${c.b2}; satisfaction ${c.c1}/${c.c2}`; const done = (m) => { app.querySelector("#cccopied").textContent = m; }; try { navigator.clipboard.writeText(text).then(() => done("Copied. Paste it into your notes."), () => done(text)); } catch (err) { done(text); } return; }
   if (t.hasAttribute("data-hand")) { if (surveyDone()) { S.handed = true; save(); render(true); } return; }
   if (t.hasAttribute("data-lab")) { if (norm(app.querySelector("#labword").value) === LAB_WORD) { S.lab = true; save(); render(true); } else app.querySelector("#labmsg").textContent = "That is not the word. Wait for your teacher to give it."; return; }
