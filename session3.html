@@ -137,7 +137,7 @@ select { width: 100%; font: inherit; padding: .6rem .7rem; border: 1.5px solid #
 .startoast small { display: block; font-weight: 400; opacity: .9; margin-top: .15rem; }
 .startoast .st { color: #ffd54a; font-size: 1.3rem; letter-spacing: .1em; }
 @keyframes toastin { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .walk span { font-size: 19px; }
+body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } .bigsub { font-size: 24px; color: var(--muted); margin: 0; } body.teacher .tstep .card { zoom: 0.9; } .bigpoint { font-size: 30px; line-height: 1.3; margin: 14px 0; } .bigpoint b { display: inline-block; min-width: 2.2em; height: 2.2em; line-height: 2.2em; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; margin-right: 14px; font-size: 24px; } body.teacher .walk span { font-size: 19px; }
 .board { background: #fff; border: 3px solid #8a8f98; border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 0 4px #f1f3f6; overflow-x: auto; }
 .board table { border-collapse: collapse; width: 100%; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; } .board th { text-align: left; border-bottom: 2px solid var(--ink); padding: 4px 10px; color: var(--ink); } .board td { padding: 5px 10px; border-bottom: 1px dashed #c9ced6; color: #5d6673; }
 .board svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
@@ -326,19 +326,29 @@ function notesText() {
     "TICKET 2: luck or real?", "Our guess: " + A.t2guess, "Users who picked the new design in our three rounds: " + [A.t2s1, A.t2s2, A.t2s3].join(", "), "What we say: " + (A.t2says || ""), "", "TICKET 3: supplier A or supplier B?", "First advice: " + (A.t3first || "") + s("t3first"),
     "Standard orders: " + (A.t3ind || "") + " wins. Rush orders: " + (A.t3grp || "") + " wins. Most rush orders go to: " + (A.t3where || ""), "Advice after the split: " + (A.t3later || "") + s("t3later"), "", "TICKET 4: which tool?"].concat(ASKS.map((q, i) => (i + 1) + ". " + q + " " + (A["t4q" + i] || ""))).concat(["", "OUR MEMO", A.memo || ""]).join("\n");
 }
+function closing() { /* what every group sees on its last page */
+  return `<div class="card stack"><h2>What the four tickets show</h2>
+      <p><b>The one idea:</b> a single number does not speak for itself. Ask what is behind it before you act on it.</p>
+      <p><b>Ticket 1. An average can describe nobody.</b> No customer was "about 4.6": six were at 3 and four at 7. Look at how the answers are spread before you quote one number.</p>
+      <p><b>Ticket 2. Luck alone makes results like this.</b> Ten users with no preference give 7 or more for one design in about 17 of 100 rounds. Ask how often luck would do it.</p>
+      <p><b>Ticket 3. A total can turn around inside the groups.</b> Supplier B was on time more often for standard orders and for rush orders, and still lost overall. Ask who got the hard cases.</p>
+      <p><b>Ticket 4. The question decides the tool.</b> What you compare, and what kind of numbers you have, tell you which analysis fits.</p>
+      <p><b>Bring to the discussion:</b> in your own thesis, which single number will you report, and what could be hiding behind it?</p></div>`;
+}
+function big() { /* the big screen: the points of the lab and the question for the discussion, nothing else */
+  return `<section class="proj stack"><h1>What the four tickets show</h1><p class="bigpoint"><b>1</b>An average can describe nobody. <span class='bigsub' style='display:inline'>Look at the spread.</span></p><p class="bigpoint"><b>2</b>Luck alone makes results like this. <span class='bigsub' style='display:inline'>Ask how often.</span></p><p class="bigpoint"><b>3</b>A total can turn around inside the groups. <span class='bigsub' style='display:inline'>Ask who got the hard cases.</span></p><p class="bigpoint"><b>4</b>The question decides the tool.</p><p class="ask">In your own thesis, which single number will you report, and what could be hiding behind it?</p><p><button type="button" class="go secondary" data-big>Back to teacher's page</button></p><p class="small">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`;
+}
+function bigMode(on) { /* the big screen fills the whole display, so the browser's address bar is not projected */
+  try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {}
+}
+let BIG = false;
 function endView() {
   const A = S.a, row = (l, a, b) => `<tr><th>${l}</th><td>${esc(a || "")}</td><td>${esc(b || "")}</td></tr>`, s = (k) => (A[k + "Sure"] == null ? "" : " (" + A[k + "Sure"] + "%)");
   const n = starTotal(), rank = n >= 14 ? "Head of the data desk" : n >= 10 ? "Senior analyst" : "Analyst";
   return `<h1>Your case file</h1><div class="rank">${stars(n, STAR_MAX)}<b>${rank}</b>${n} of ${STAR_MAX} stars. Good job: all four tickets are answered.</div><p>The class looks at them together after the break.</p>
     <div class="recap-wrap"><table class="recap"><tr><th></th><th>First advice</th><th>After the data</th></tr>${row("Ticket 1", A.t1first + s("t1first"), A.t1later + s("t1later"))}${row("Ticket 3", A.t3first + s("t3first"), A.t3later + s("t3later"))}</table></div>
     <div class="locked"><b>Ticket 2</b>Our guess: ${esc(A.t2guess)}. Our three rounds: ${esc([A.t2s1, A.t2s2, A.t2s3].join(", "))} of 10 picked the new design. We say: ${esc(A.t2says)}.</div><div class="locked"><b>Our memo</b>${esc(A.memo)}</div>
-    <div class="card stack"><h2>What the four tickets show</h2>
-      <p><b>The one idea:</b> a single number does not speak for itself. Ask what is behind it before you act on it.</p>
-      <p><b>Ticket 1. An average can describe nobody.</b> No customer was "about 4.6": six were at 3 and four at 7. Look at how the answers are spread before you quote one number.</p>
-      <p><b>Ticket 2. Luck alone makes results like this.</b> Ten users with no preference give 7 or more for one design in about 17 of 100 rounds. Ask how often luck would do it.</p>
-      <p><b>Ticket 3. A total can turn around inside the groups.</b> Supplier B was on time more often for standard orders and for rush orders, and still lost overall. Ask who got the hard cases.</p>
-      <p><b>Ticket 4. The question decides the tool.</b> What you compare, and what kind of numbers you have, tell you which analysis fits.</p>
-      <p><b>Bring to the discussion:</b> in your own thesis, which single number will you report, and what could be hiding behind it?</p></div>
+    ${closing()}
     <div class="sendbox stack">${FORM_URL ? `<p><b>Last step: send your case file.</b> The button opens a form with your answers filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with our answers</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are done.</p>` : ""}`
       : `<p><b>Last step: keep your case file.</b></p><p><button type="button" class="go" data-copy>Copy our case file</button></p><p class="hint" id="copied"></p>`}</div>`;
 }
@@ -354,7 +364,7 @@ function teacher() {
   ${tstep(4, "Ticket 2: cards and crosses", "When the first groups reach ticket 2", `<p><b>Say:</b> "Ten cards are ten users with no preference. Red picks the new design. Deal ten cards and count the red ones."</p><p>Each group deals three times and puts three crosses on the board, above its three counts.</p>`)}
   ${tstep(5, "Count the luck, then the class word", "When the board is full", `<p><b>Do:</b> circle the columns 7 to 10 and count the crosses there aloud.</p><p><b>Say:</b> "So many of so many deals gave 7 or more, by luck alone."</p><p><b>Say:</b> "${CLASS_WORD}". It opens ticket 3.</p>`)}
   ${tstep(6, "Tickets 3 and 4, and the memo", "The last 15 to 20 minutes", `<p><b>No help.</b> The page gives the feedback and the stars after each lock.</p><p><b>If a group is stuck on ticket 3:</b> "Who gets the rush orders?"</p>`)}
-  ${tstep(7, "After the lab", "For the reflection", `<p>Leave the board up. The answer key is below.</p>`)}</div>
+  ${tstep(7, "The discussion", "In the reflection: the groups have this on their last page", `<p><b>Ask:</b> "In your own thesis, which single number will you report, and what could be hiding behind it?"</p><p><button type="button" class="go" data-big>Show the points on the big screen</button></p><p><b>What the groups see on their last page:</b></p>${closing()}<p>Leave the board up. The answer key is below.</p>`)}</div>
   <div class="card stack"><h2>Answer key, for the reflection</h2><table class="keytable"><tr><th>Ticket</th><th>What groups find</th><th>What it means</th><th>For the manager</th></tr>
     <tr><td>1. The returns process (8 to 10 minutes)</td><td>New process: six customers at 3 and four at 7, nobody near 4.6. The middle customer: new process 3, old process 4.</td><td>The average describes a customer who does not exist. Look at the distribution before quoting an average.</td><td>Do not roll out yet. Find out what split the customers into two camps.</td></tr>
     <tr><td>2. Luck or real? (10 to 12 minutes)</td><td>Luck alone gives the new design 7 or more of ten in about 17 of 100 rounds.</td><td>This is what a p-value answers: how often would luck alone give a result like this one? With 27 crosses on the board, expect four or five at 7 or more.</td><td>Seven of ten is not yet evidence. Test with more users: 70 of 100 would be convincing.</td></tr>
@@ -364,7 +374,7 @@ function teacher() {
 /* ---------- drawing and events ---------- */
 function render() {
   document.querySelectorAll(".starrow").forEach((n) => n.remove());
-  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = `<div class="stack">${teacher()}</div>`; return; }
+  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = BIG ? big() : `<div class="stack">${teacher()}</div>`; return; }
   document.body.classList.remove("wide");
   const id = SCREENS[S.at], furthest = S.max || 0, locked = !!S.fbd[id]; RO = S.at < furthest || locked; stamp(id);
   const track = `<div class="track" aria-hidden="true">${SCREENS.map((s, i) => `<span class="${i < S.at ? "done" : i === S.at ? "now" : ""}"></span>`).join("")}</div>`;
@@ -380,6 +390,7 @@ function render() {
 function refreshNext() { const b = app.querySelector("[data-next]"); if (b) b.disabled = !STEP[SCREENS[S.at]].ok(); }
 app.addEventListener("click", (e) => {
   const t = e.target.closest("button, a"); if (!t) return;
+  if (t.hasAttribute("data-big")) { BIG = !BIG; bigMode(BIG); render(); window.scrollTo(0, 0); return; }
   if (t.dataset.choice) { S.a[t.dataset.choice] = t.dataset.val; save(); render(); }
   else if (t.hasAttribute("data-split")) { S.split = true; save(); render(); }
   else if (t.hasAttribute("data-pic")) { S.pic = true; save(); render(); }

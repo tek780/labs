@@ -137,7 +137,7 @@ select { width: 100%; font: inherit; padding: .6rem .7rem; border: 1.5px solid #
 .startoast small { display: block; font-weight: 400; opacity: .9; margin-top: .15rem; }
 .startoast .st { color: #ffd54a; font-size: 1.3rem; letter-spacing: .1em; }
 @keyframes toastin { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .walk span { font-size: 19px; }
+body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } .bigsub { font-size: 24px; color: var(--muted); margin: 0; } body.teacher .tstep .card { zoom: 0.9; } .bigpoint { font-size: 30px; line-height: 1.3; margin: 14px 0; } .bigpoint b { display: inline-block; min-width: 2.2em; height: 2.2em; line-height: 2.2em; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; margin-right: 14px; font-size: 24px; } body.teacher .walk span { font-size: 19px; }
 .board { background: #fff; border: 3px solid #8a8f98; border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 0 4px #f1f3f6; overflow-x: auto; }
 .board table { border-collapse: collapse; width: 100%; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; } .board th { text-align: left; border-bottom: 2px solid var(--ink); padding: 4px 10px; color: var(--ink); } .board td { padding: 5px 10px; border-bottom: 1px dashed #c9ced6; color: #5d6673; }
 .board svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
@@ -169,6 +169,8 @@ body.teacher .keytable td, body.teacher .keytable th { font-size: 15.5px; line-h
 .boardcap { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; }
 body.teacher .tbody p { font-size: 17px; line-height: 1.45; }
+.bigpoint { font-size: 30px; line-height: 1.3; margin: 14px 0; } .bigpoint b { display: inline-block; min-width: 2.2em; height: 2.2em; line-height: 2.2em; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; margin-right: 14px; font-size: 24px; }
+.bigsub { font-size: 24px; color: var(--muted); margin: 0; } body.teacher .tstep .card { zoom: 0.9; }
 </style>
 </head>
 <body>
@@ -411,18 +413,28 @@ function notesText() {
     "DECISION 2: the shift-planning app", "Our guess: " + A.d2guess + " of " + TOTAL + ". The numbers gave: " + IND, "First advice: " + (A.d2first || "") + s("d2first"), "Advice after the two links: " + (A.d2later || "") + s("d2later"), "Why: " + (A.d2why || ""), "",
     "DECISION 3: one score for engagement?", "Our piles before the data: " + pileText(), "Ideas in the answers: " + (A.d3n || ""), "Advice: " + (A.d3later || "") + s("d3later"), "In each region: " + (A.d3what || ""), "", "OUR QUESTION", A.memo || ""].join("\n");
 }
+function closing() { /* what every group sees on its last page */
+  return `<div class="card stack"><h2>What the three decisions show</h2>
+      <p><b>The one idea:</b> “it works” is half an answer. Ask for whom, through what, and whether you measured one thing.</p>
+      <p><b>Decision 1. For whom?</b> The flat line was a rising line and a falling line. A third variable, the kind of team, changed what remote days do. That is <b>moderation</b>.</p>
+      <p><b>Decision 2. Through what?</b> Of ${TOTAL} fewer quits, ${IND} came through fewer shift changes. Knowing the route showed a cheaper way. That is <b>mediation</b>.</p>
+      <p><b>Decision 3. One idea or two?</b> Six statements measured two ideas, and one score hid two different problems. Ideas behind the questions are <b>latent variables</b>, and <b>SEM</b> tests how many there are.</p>
+      <p><b>Bring to the discussion:</b> the question you wrote in your memo.</p></div>`;
+}
+function big() { /* the big screen: the points of the lab and the question for the discussion, nothing else */
+  return `<section class="proj stack"><h1>What the three decisions show</h1><p class="bigpoint"><b>1</b>For whom? <span class='bigsub' style='display:inline'>Moderation: the flat line was two lines.</span></p><p class="bigpoint"><b>2</b>Through what? <span class='bigsub' style='display:inline'>Mediation: 12 of 18 through shift changes.</span></p><p class="bigpoint"><b>3</b>One idea or two? <span class='bigsub' style='display:inline'>Latent variables: one score hid two problems.</span></p><p class="ask">Read the question from your memo to the class: for whom, through what, or one idea or two?</p><p><button type="button" class="go secondary" data-big>Back to teacher's page</button></p><p class="small">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`;
+}
+function bigMode(on) { /* the big screen fills the whole display, so the browser's address bar is not projected */
+  try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {}
+}
+let BIG = false;
 function endView() {
   const A = S.a, row = (l, a, b) => `<tr><th>${l}</th><td>${esc(a || "")}</td><td>${esc(b || "")}</td></tr>`, s = (k) => (A[k + "Sure"] == null ? "" : " (" + A[k + "Sure"] + "%)");
   const n = starTotal(), rank = n >= 13 ? "Head of people analytics" : n >= 9 ? "Senior analyst" : "Analyst";
   return `<h1>Your case file</h1><div class="rank">${stars(n, STAR_MAX)}<b>${rank}</b>${n} of ${STAR_MAX} stars. Good job: all three decisions are answered.</div><p>The class looks at them together after the break.</p>
     <div class="recap-wrap"><table class="recap"><tr><th></th><th>First advice</th><th>After the data</th></tr>${row("Decision 1", A.d1first + s("d1first"), A.d1later + s("d1later"))}${row("Decision 2", A.d2first + s("d2first"), A.d2later + s("d2later"))}${row("Decision 3", "Piles: " + pileText(), A.d3later + s("d3later"))}</table></div>
     <div class="locked"><b>Our question</b>${esc(A.memo)}</div>
-    <div class="card stack"><h2>What the three decisions show</h2>
-      <p><b>The one idea:</b> “it works” is half an answer. Ask for whom, through what, and whether you measured one thing.</p>
-      <p><b>Decision 1. For whom?</b> The flat line was a rising line and a falling line. A third variable, the kind of team, changed what remote days do. That is <b>moderation</b>.</p>
-      <p><b>Decision 2. Through what?</b> Of ${TOTAL} fewer quits, ${IND} came through fewer shift changes. Knowing the route showed a cheaper way. That is <b>mediation</b>.</p>
-      <p><b>Decision 3. One idea or two?</b> Six statements measured two ideas, and one score hid two different problems. Ideas behind the questions are <b>latent variables</b>, and <b>SEM</b> tests how many there are.</p>
-      <p><b>Bring to the discussion:</b> the question you wrote in your memo.</p></div>
+    ${closing()}
     <div class="sendbox stack">${FORM_URL ? `<p><b>Last step: send your case file.</b> The button opens a form with your answers filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with our answers</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are done.</p>` : ""}`
       : `<p><b>Last step: keep your case file.</b></p><p><button type="button" class="go" data-copy>Copy our case file</button></p><p class="hint" id="copied"></p>`}</div>`;
 }
@@ -437,7 +449,7 @@ function teacher() {
   ${tstep(3, "Decision 1: walk around", "The first 9 to 12 minutes", `<p><b>Ask one question only:</b> "What else do you know about these 16 teams?"</p>`)}
   ${tstep(4, "Decision 2: the crosses, then the class word", "When the groups have locked their guess", `<p>One member of each group puts a cross on the board, above the group's guess.</p><p><b>When every group has a cross, say:</b> "Your guesses run from … to …. Now find out."</p><p><b>Say:</b> "${CLASS_WORD}". It opens the two links of Decision 2.</p><p>Do not say the answer. It is ${IND}.</p>`)}
   ${tstep(5, "Decision 3 and the memo", "The last 10 to 14 minutes", `<p><b>No help.</b> The page gives the feedback and the stars after each lock.</p><p><b>If a group is stuck on the piles:</b> "Which statements would the same person answer alike?"</p>`)}
-  ${tstep(6, "After the lab", "For the reflection", `<p><b>Do:</b> draw a circle at ${IND} on the board. The crosses stay up.</p><p>The answer key is below.</p>`)}</div>
+  ${tstep(6, "The discussion", "In the reflection: the groups have this on their last page", `<p><b>Ask:</b> "Read the question from your memo to the class: for whom, through what, or one idea or two?"</p><p><button type="button" class="go" data-big>Show the points on the big screen</button></p><p><b>What the groups see on their last page:</b></p>${closing()}<p><b>Do:</b> draw a circle at ${IND} on the board. The crosses stay up. The answer key is below.</p>`)}</div>
   <div class="card stack"><h2>Answer key, for the reflection</h2><table class="keytable"><tr><th>Decision</th><th>What groups find</th><th>What it means</th><th>For the manager</th></tr>
     <tr><td>1. Everyone back to the office? (9 to 12 minutes)</td><td>All 16 teams: a flat line at 72%. Established teams: about 6 points higher for each extra remote day. New teams: about 6 points lower.</td><td><b>Moderation: for whom?</b> The kind of team changes what remote days do. The average effect of zero is true for no team. Keyword: the dimmer switch, here even a reversal.</td><td>Different rules for the two kinds of team. Four office days for everyone costs the established teams 12 to 18 points.</td></tr>
     <tr><td>2. The shift-planning app (14 to 19 minutes)</td><td>Link 1: 9 − 5 = ${A_PATH} fewer shift changes. Link 2: ${B_PATH} more quits for each shift change. Through shift changes: ${A_PATH} × ${B_PATH} = ${IND}. Everything else: ${TOTAL} − ${IND} = ${DIR}.</td><td><b>Mediation: through what?</b> Total effect ${TOTAL} = indirect ${IND} + direct ${DIR}. Keyword: the dominoes. In your slides: c = a × b + c′.</td><td>A rota fixed two weeks ahead gives about ${IND} of the ${TOTAL} for nothing. The app adds about ${DIR} for SEK 2 million. Together they do not add up: same route.</td></tr>
@@ -446,7 +458,7 @@ function teacher() {
 /* ---------- drawing and events ---------- */
 function render() {
   document.querySelectorAll(".starrow").forEach((n) => n.remove());
-  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = `<div class="stack">${teacher()}</div>`; return; }
+  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = BIG ? big() : `<div class="stack">${teacher()}</div>`; return; }
   document.body.classList.remove("wide"); document.body.classList.remove("teacher");
   const id = SCREENS[S.at], furthest = S.max || 0, locked = !!S.fbd[id]; RO = S.at < furthest || locked; stamp(id);
   const track = `<div class="track" aria-hidden="true">${SCREENS.map((s, i) => `<span class="${i < S.at ? "done" : i === S.at ? "now" : ""}"></span>`).join("")}</div>`;
@@ -463,6 +475,7 @@ function refreshNext() { const b = app.querySelector("[data-next]"); if (b) b.di
 const advance = () => { S.at++; S.max = Math.max(S.max || 0, S.at); save(); render(); window.scrollTo(0, 0); };
 app.addEventListener("click", (e) => {
   const t = e.target.closest("button, a"); if (!t) return;
+  if (t.hasAttribute("data-big")) { BIG = !BIG; bigMode(BIG); render(); window.scrollTo(0, 0); return; }
   if (t.dataset.choice) { S.a[t.dataset.choice] = t.dataset.val; save(); render(); }
   else if (t.dataset.flag) { S[t.dataset.flag] = true; save(); render(); }
   else if (t.hasAttribute("data-next")) { const id = SCREENS[S.at]; if (!STEP[id].ok()) return;
