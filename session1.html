@@ -421,7 +421,11 @@ function pasteHelp(text) { /* says what was read, so the cause is visible */
   const cols = Math.max(...lines.map((l) => l.split("\t").length));
   if (cols < 8) return `I read ${lines.length} line${lines.length === 1 ? "" : "s"}, but only ${cols} column${cols === 1 ? "" : "s"}. The copy seems to hold part of the sheet. In Excel, click one cell, select all (Ctrl+A or Cmd+A), copy, and paste here again.`;
   if (lines.length < 2) return `I read the title row only (${cols} columns), and no rows with answers. Has any group pressed Submit in the form? If yes, select all in Excel and copy again.`;
+  if (/form LS-[12]|Phone a lottery sample|Keep the sentence/.test(text)) return `I read ${lines.length} lines and ${cols} columns, and they hold answers from the Session 2 lab (The Lunch Survey). This page reads Session 1 only: open the Excel file of the Session 1 form, or paste these rows into the Session 2 teacher view.`;
   return `I read ${lines.length} lines and ${cols} columns, but no cell says "${C1[0]}" or "${C1[1]}". The answers may come from an older version of the lab page, or the form may hold other answer options.`;
+}
+function bigMode(on) { /* the big screen fills the whole display, so the browser's address bar is not projected */
+  try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {}
 }
 function classResults(text) {
   const seen = new Map(); let dup = 0;
@@ -489,7 +493,7 @@ function render(scroll) {
   const bar = looking ? `<div class="lookbar"><b>Looking back: read only</b><span>${S.look > 1 ? '<button class="go secondary" data-look="prev">Earlier screen</button>' : ""}${S.look < lookMax() ? '<button class="go secondary" data-look="next">Later screen</button>' : ""}<button class="go" data-look="close">Return to where we were</button></span></div>` : "";
   const back = !looking && S.role && lookMax() >= 1 ? '<p><button class="go secondary" data-look="open">' + (id === "end" ? "Look back at our earlier screens (read only)" : "Look back at earlier screens") + '</button></p>' : "";
   app.innerHTML = "";
-  if (preview && CR.proj && CR.sum) { document.body.classList.add("wide"); app.appendChild($(`<section class="proj stack"><h1>Our class: did the evidence change our advice?</h1><p class="bigsub">${CR.sum.n} groups</p>${bigTable(CR.sum)}<p class="ask">If your advice changed: what changed it?</p><p><button class="go secondary" data-cproj>Back to teacher's page</button></p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
+  if (preview && CR.proj && CR.sum) { document.body.classList.add("wide"); app.appendChild($(`<section class="proj stack"><h1>Our class: did the evidence change our advice?</h1><p class="bigsub">${CR.sum.n} groups</p>${CR.full ? classTable(CR.sum) : bigTable(CR.sum)}<p class="ask">If your advice changed: what changed it?</p><p class="bigbtns"><button class="go secondary" data-cfull>${CR.full ? "Show the simple picture" : "Show the full table"}</button> <button class="go secondary" data-cproj>Back to teacher's page</button></p><p class="small fshint">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
   document.body.classList.remove("wide");
   app.appendChild($(`<header class="top"><div class="brand">What Should the Owner Do?</div><div class="where">Session 1 · ${v.where}${who}${preview ? " · facilitator preview" : ""}</div></header><div class="track" aria-hidden="true">${track}</div>${preview ? teacherKey() + '<div hidden>' : ""}${bar}<section class="stack" id="screen">${v.html}</section>${bar}${back}${preview && id !== "intro" && !looking ? '<p class="small"><button class="go secondary" data-skip>Skip to the next screen</button></p>' : ""}${preview ? "</div>" : ""}`));
   document.body.classList.toggle("teacher", !!preview);
@@ -529,7 +533,8 @@ app.addEventListener("paste", (e) => {
 });
 app.addEventListener("click", (e) => {
   const t = e.target.closest("button, a[data-sent]"); if (!t) return;
-  if (t.hasAttribute("data-cproj")) { CR.proj = !CR.proj; saveCR(); render(true); return; }
+  if (t.hasAttribute("data-cproj")) { CR.proj = !CR.proj; CR.full = false; saveCR(); bigMode(!!CR.proj); render(true); return; }
+  if (t.hasAttribute("data-cfull")) { CR.full = !CR.full; render(true); return; }
   if (t.hasAttribute("data-cclear")) { CR = { sum: null, proj: false }; saveCR(); render(false); return; }
   if (t.dataset.look) {
     const m = lookMax();
