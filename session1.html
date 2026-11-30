@@ -95,7 +95,7 @@ table.recap th, table.recap td { text-align: left; vertical-align: top; padding:
 table.recap th { color: var(--muted); font-size: 14px; }
 .recap-wrap { overflow-x: auto; }
 .milestone { display: flex; align-items: center; gap: 14px; background: var(--note); border: 1px solid var(--note-line); border-radius: 10px; padding: 12px 16px; }
-body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .walk span, body.teacher .tips li { font-size: 17px; } body.teacher details.card { padding: 12px 16px; } body.teacher details.card > summary { font-weight: 700; color: var(--ink); cursor: pointer; }
+body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .tstep .table-top { zoom: 0.8; } body.teacher .walk span, body.teacher .tips li { font-size: 17px; } body.teacher details.card { padding: 12px 16px; } body.teacher details.card > summary { font-weight: 700; color: var(--ink); cursor: pointer; }
 .board { background: #fff; border: 3px solid #8a8f98; border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 0 4px #f1f3f6; overflow-x: auto; }
 .board table { border-collapse: collapse; width: 100%; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; } .board th { text-align: left; border-bottom: 2px solid var(--ink); padding: 4px 10px; color: var(--ink); } .board td { padding: 5px 10px; border-bottom: 1px dashed #c9ced6; color: #5d6673; }
 .board svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
@@ -410,11 +410,25 @@ const CKEY = KEY + "-class";
 let CR = { sum: null, proj: false };
 try { const raw = localStorage.getItem(CKEY); if (raw) CR = Object.assign(CR, JSON.parse(raw)); } catch (e) {}
 const saveCR = () => { try { localStorage.setItem(CKEY, JSON.stringify(CR)); } catch (e) {} };
+const ALIAS = { "double the ad budget": 0, "double it": 0, "double": 0, "do not double the ad budget": 1, "do not double it": 1, "do not double": 1, "don't double the ad budget": 1,
+  "stop the flyers in the neighbourhood": 2, "stop the flyers": 2, "keep the flyers in the neighbourhood": 3, "keep the flyers": 3, "keep them": 3 };
+function canon(c) { /* the same advice in slightly different spelling, case or spacing still counts */
+  const k = ALIAS[String(c).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/[.!]+$/, "").trim()];
+  return k == null ? c : [C1[0], C1[1], C2[0], C2[1]][k];
+}
+function pasteHelp(text) { /* says what was read, so the cause is visible */
+  const lines = String(text).split(/\r?\n/).filter((l) => l.trim()); if (!lines.length) return "Nothing was pasted. Copy the cells in Excel first (select all, then copy), then click in the box and paste.";
+  const cols = Math.max(...lines.map((l) => l.split("\t").length));
+  if (cols < 8) return `I read ${lines.length} line${lines.length === 1 ? "" : "s"}, but only ${cols} column${cols === 1 ? "" : "s"}. The copy seems to hold part of the sheet. In Excel, click one cell, select all (Ctrl+A or Cmd+A), copy, and paste here again.`;
+  if (lines.length < 2) return `I read the title row only (${cols} columns), and no rows with answers. Has any group pressed Submit in the form? If yes, select all in Excel and copy again.`;
+  return `I read ${lines.length} lines and ${cols} columns, but no cell says "${C1[0]}" or "${C1[1]}". The answers may come from an older version of the lab page, or the form may hold other answer options.`;
+}
 function classResults(text) {
   const seen = new Map(); let dup = 0;
   const num = (c) => { const v = parseFloat(String(c == null ? "" : c).replace("%", "").replace(",", ".")); return isFinite(v) ? (v > 0 && v <= 1 && String(c).indexOf("%") < 0 && String(c).indexOf(".") >= 0 ? v * 100 : v) : null; };
   String(text).split(/\r?\n/).forEach((line, n) => {
-    const row = line.split("\t").map((c) => c.trim().replace(/^"|"$/g, ""));
+    const sep = line.indexOf("\t") >= 0 ? "\t" : line.split(";").length > 8 ? ";" : line.split(",").length > 8 ? "," : "\t";
+    const row = line.split(sep).map((c) => canon(c.replace(/\u00a0/g, " ").trim().replace(/^"|"$/g, "")));
     const pos = (opts, from) => row.findIndex((c, k) => k >= from && opts.includes(c));
     const i = pos(C1, 0); if (i < 0) return;
     const j = pos(C1, i + 2), p = pos(C2, 0), q = p < 0 ? -1 : pos(C2, p + 2);
@@ -459,7 +473,10 @@ const teacherKey = () => `<div class="card stack entrynote codes"><h2>Codes</h2>
   ${tstep(6, "End of the lab", "After 30 to 40 minutes", `<p>Each group sends its case file from the last page.</p><p><b>If asked whether an answer is right:</b> "Pass the checkpoint and see."</p><p><b>A group still in Case 1 after 18 minutes:</b> "Lock your advice and come to the checkpoint."</p>`)}
   ${tstep(7, "After the lab: the class results", "Before the reflection", `<p>In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p>
     <label for="cpaste">Paste the Excel rows here</label><textarea id="cpaste" rows="3" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea>
-    <p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}</div>`;
+    <p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}
+  ${tstep(8, "The discussion", "In the reflection: the groups have these two questions on their last page", `<p><b>Ask 1:</b> "Look at your first advice and your later advice in each case. If they differ, what do you think made you change? If they are the same, what made you sure from the start?"</p>
+    <p><b>Ask 2:</b> "In Case 2, each pile shows how many of its five club members became regulars. If the owner asked you where her flyers should go, what would you say?"</p>
+    <p><b>What the groups see with question 2:</b></p>${pilesView(true, true)}`)}</div>`;
 const lookMax = () => (S.pick ? S.at : S.at - 1); /* the latest screen that is already behind the group */
 function render(scroll) {
   const looking = S.look != null;
@@ -474,7 +491,7 @@ function render(scroll) {
   app.innerHTML = "";
   if (preview && CR.proj && CR.sum) { document.body.classList.add("wide"); app.appendChild($(`<section class="proj stack"><h1>Our class: did the evidence change our advice?</h1><p class="bigsub">${CR.sum.n} groups</p>${bigTable(CR.sum)}<p class="ask">If your advice changed: what changed it?</p><p><button class="go secondary" data-cproj>Back to teacher's page</button></p></section>`)); if (scroll) window.scrollTo(0, 0); return; }
   document.body.classList.remove("wide");
-  app.appendChild($(`<header class="top"><div class="brand">What Should the Owner Do?</div><div class="where">Session 1 · ${v.where}${who}${preview ? " · facilitator preview" : ""}</div></header><div class="track" aria-hidden="true">${track}</div>${preview ? teacherKey() + '<details class="card"><summary>For the projector: the screens that participants see</summary>' : ""}${bar}<section class="stack" id="screen">${v.html}</section>${bar}${back}${preview && id !== "intro" && !looking ? '<p class="small"><button class="go secondary" data-skip>Skip to the next screen</button></p>' : ""}${preview ? "</details>" : ""}`));
+  app.appendChild($(`<header class="top"><div class="brand">What Should the Owner Do?</div><div class="where">Session 1 · ${v.where}${who}${preview ? " · facilitator preview" : ""}</div></header><div class="track" aria-hidden="true">${track}</div>${preview ? teacherKey() + '<div hidden>' : ""}${bar}<section class="stack" id="screen">${v.html}</section>${bar}${back}${preview && id !== "intro" && !looking ? '<p class="small"><button class="go secondary" data-skip>Skip to the next screen</button></p>' : ""}${preview ? "</div>" : ""}`));
   document.body.classList.toggle("teacher", !!preview);
   if (looking) app.querySelectorAll("#screen .go, #screen .hint, #screen details").forEach((el) => el.remove());
   if (follower() && !S.pick && !looking) { const b = app.querySelector("[data-next]"); if (b) b.textContent = GATED.includes(SCREENS[S.at + 1]) ? "Continue to the checkpoint" : "Continue"; }
@@ -507,7 +524,7 @@ app.addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const b 
 app.addEventListener("paste", (e) => {
   const t = e.target; if (!t || t.id !== "cpaste") return;
   e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text"); const sum = classResults(text);
-  if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found in what you pasted. Copy the whole sheet from Excel, including the rows with the answers, and paste again."; return; }
+  if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found. " + pasteHelp(text); return; }
   CR.sum = sum; saveCR(); app.querySelector("#cmsg").textContent = "Read " + sum.n + " group" + (sum.n === 1 ? "" : "s") + "."; app.querySelector("#cout").innerHTML = classOut();
 });
 app.addEventListener("click", (e) => {
