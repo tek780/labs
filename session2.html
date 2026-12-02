@@ -196,7 +196,7 @@ const SIL_YES = TRUE_MEAN - ANS_YES, N_SIL = 100 - N_ANS;
 .rc.mine { border-color: var(--ink); border-width: 3px; padding: 4px 1px 5px; }
 .rc.drawn { border-color: var(--hot); box-shadow: 0 0 0 2px var(--hot); }
 .nl { margin: 0; } .nl > svg { width: 100%; max-width: 560px; height: auto; display: block; }
-body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .tstep .mirror { zoom: 0.9; } .tckey { font-weight: 700; color: var(--accent); font-size: 15px; text-transform: none; } body.teacher .tcsay { font-size: 21px; line-height: 1.35; } body.teacher .walk span, body.teacher .tips li { font-size: 17px; } body.teacher details.card { padding: 12px 16px; } body.teacher details.card > summary { font-weight: 700; color: var(--ink); cursor: pointer; }
+body.teacher #app { zoom: 1.18; } .addup td { padding: 8px 10px; vertical-align: top; } .addup tr:last-child td { border-top: 2px solid var(--ink); } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } body.teacher .tstep .mirror { zoom: 0.9; } .tckey { font-weight: 700; color: var(--accent); font-size: 15px; text-transform: none; } body.teacher .tcsay { font-size: 21px; line-height: 1.35; } body.teacher .walk span, body.teacher .tips li { font-size: 17px; } body.teacher details.card { padding: 12px 16px; } body.teacher details.card > summary { font-weight: 700; color: var(--ink); cursor: pointer; }
 .board { background: #fff; border: 3px solid #8a8f98; border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 0 4px #f1f3f6; overflow-x: auto; } .board table { border-collapse: collapse; width: 100%; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; } .board th { text-align: left; border-bottom: 2px solid var(--ink); padding: 4px 10px; color: var(--ink); } .board td { padding: 5px 10px; border-bottom: 1px dashed #c9ced6; color: #5d6673; } .board svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; } .boardcap { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 .twopanels { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-items: start; } .panel { border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); } .panel + .panel { border-color: var(--accent); } .ptag { font-weight: 800; font-size: 1.1rem; margin: 0 0 2px; color: var(--ink); } .panel + .panel .ptag { color: var(--accent); } .psub { margin: 4px 0 8px; font-size: .95rem; color: var(--muted); } .proj .ptag { font-size: 30px; } .proj .psub { font-size: 21px; }
 .bigq { font-family: var(--display); font-size: 30px; font-weight: 800; margin: 18px 0 6px; } .bigrow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 150px; gap: 16px; align-items: center; font-size: 26px; margin: 8px 0; } .bigrow b { font-size: 30px; } .bigtrack { background: #e6e9ee; height: 36px; border-radius: 8px; overflow: hidden; } .bigtrack i { display: block; height: 100%; background: var(--accent); border-radius: 8px; } .bigtrack i.hot { background: var(--hot); } .bigsub { font-size: 22px; color: var(--muted); margin: 0; } .proj .bigtable td, .proj .bigtable th { font-size: 27px; padding: 16px 14px; text-align: left; } .proj .bigtable th { color: var(--muted); font-size: 22px; } .bigline { font-size: 28px; }
@@ -253,6 +253,9 @@ const clean = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").replace(/
 const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
 const eyeMean = () => 10 * S.eye.filter(USES).length; /* the group's own ten calls: share that uses AI, in % */
 const eyeAns = () => S.eye.filter(ANSW).length;
+const est100 = (y) => ANS_YES + Math.round((N_SIL * y) / 10); /* the 38 answers plus ten calls to silent firms: each call stands for 6.2 silent firms */
+const ownEst = () => est100(S.eye.filter(USES).length);
+const PER_CALL = N_SIL / 10;
 const kr = (n) => Math.round(n) + " kr";
 const sek = (n) => "SEK " + String(Math.round(Math.abs(n) / 1000) * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const CC = ["n1", "n2", "a1", "a2", "b1", "b2", "c1", "c2"];
@@ -327,7 +330,7 @@ const Q_OVERALL = "Overall, how satisfied are you with the lunch options near ca
 function surveyItems(form) {
   const A = form === 1;
   return [
-    { k: "price", q: A ? "Most students say that lunch prices near campus are far too high. Do you agree?" : "How do you find lunch prices near campus?", o: A ? ["Yes", "No"] : ["Too high", "Not too high"] },
+    { k: "price", q: A ? "Do you agree that lunch prices near campus are far too high?" : "How do you find lunch prices near campus?", o: A ? ["Yes", "No"] : ["Too high", "Not too high"] },
     { k: "screen", q: "On a normal weekday, how much time do you spend on social media and streaming?", o: A ? SCALE_LOW : SCALE_HIGH },
     { k: A ? "worst" : "overall", q: A ? Q_WORST : Q_OVERALL, o: [1, 2, 3, 4, 5, 6, 7] },
     { k: A ? "overall" : "worst", q: A ? Q_OVERALL : Q_WORST, o: [1, 2, 3, 4, 5, 6, 7] },
@@ -392,11 +395,11 @@ function countBars() { return ccOk() ? barsFor(S.cc, true) : ""; }
 let JUSTREV = false;
 function firmGrid(mode) { /* "pick": the scribe chooses ten firms to phone; "show": read only; "calls": the group's ten and every lottery draw have been phoned, the latest draw is framed */
   const last = S.draws.length ? S.draws[S.draws.length - 1].idx : [], known = new Set(mode === "calls" ? S.eye.concat(...S.draws.map((d) => d.idx)) : []);
-  const label = mode === "pick" ? " Tap ten firms to phone; tap again to undo." : mode === "calls" ? " AI = uses AI. no = does not. Thick frame: your ten calls. Red frame: the latest lottery." : "";
+  const label = mode === "pick" ? " Tap ten white firms to phone; tap again to undo." : mode === "calls" ? " AI = uses AI. no = does not. Thick frame: your ten calls. Red frame: the latest lottery." : "";
   return `<div class="table-top"><p class="rowlabel">The 100 firms on the list. Yellow with ✉ = answered the email survey (${N_ANS} firms). White = stayed silent (${N_SIL} firms).${label}</p><div class="receipts">${FIRMS.map((i) => {
     const k = known.has(i), mine = S.eye.includes(i);
     const cls = (ANSW(i) ? " ans" : "") + (mode !== "calls" && mine ? " on" : "") + (k ? (USES(i) ? " yes" : " no") : "") + (mode === "calls" && mine ? " mine" : "") + (mode === "calls" && last.includes(i) ? " drawn" : "");
-    return `<button type="button" class="rc${cls}" ${mode === "pick" ? `data-rc="${i}"` : "disabled"}><small>${i + 1}</small>${k ? (USES(i) ? "AI" : "no") : ANSW(i) ? "✉" : "&nbsp;"}</button>`;
+    return `<button type="button" class="rc${cls}" ${mode === "pick" && !ANSW(i) ? `data-rc="${i}"` : "disabled"}><small>${i + 1}</small>${k ? (USES(i) ? "AI" : "no") : ANSW(i) ? "✉" : "&nbsp;"}</button>`;
   }).join("")}</div></div>`;
 }
 function truthReveal() { /* checkpoint 3: first the 38 answers, then one button that lets the 62 silent firms speak */
@@ -415,55 +418,61 @@ function truthReveal() { /* checkpoint 3: first the 38 answers, then one button 
 }
 function numberLine(showTruth) { /* 0 to 100%: the 38 answers, the group's ten calls, its lotteries and, at the end, all 100 firms. Lines are labelled in the picture; the two marks have a legend with the same shape and colour. */
   const X = (v) => 22 + v * 2.96, BASE = 132, R = 6, seen = {};
-  const dots = S.draws.map((d) => { const l = (seen[d.mean] = (seen[d.mean] || 0) + 1) - 1; return `<circle cx="${X(d.mean)}" cy="${BASE - R - 1 - l * 13}" r="${R}" fill="var(--accent)"><title>A lottery: ${d.mean / 10} of 10</title></circle>`; }).join("");
+  const dots = S.draws.map((d) => { const l = (seen[d.mean] = (seen[d.mean] || 0) + 1) - 1; return `<circle cx="${X(d.mean)}" cy="${BASE - R - 1 - l * 13}" r="${R}" fill="var(--accent)"><title>Estimate after a lottery: ${d.mean}%</title></circle>`; }).join("");
   const own = S.eye.length === 10 && !follower() && S.at >= SCREENS.indexOf("p2b");
-  const oy = own ? BASE - 8 - (seen[eyeMean()] || 0) * 13 : 0, ox = own ? X(eyeMean()) : 0;
+  const oy = own ? BASE - 8 - (seen[ownEst()] || 0) * 13 : 0, ox = own ? X(ownEst()) : 0;
   const diamond = (x, y, s) => `<path d="M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z" fill="var(--note-line)" stroke="var(--ink)" stroke-width="1.5"/>`;
   const ticks = [0, 25, 50, 75, 100].map((v) => `<line x1="${X(v)}" y1="${BASE}" x2="${X(v)}" y2="${BASE + 4}" stroke="var(--muted)"/><text x="${X(v)}" y="${BASE + 17}" text-anchor="middle" fill="var(--muted)">${v}%</text>`).join("");
-  return `<figure class="nl"><svg viewBox="0 0 340 172" role="img" aria-label="Share of firms that use AI, from 0 to 100 percent. The ${N_ANS} answers: ${CLAIM} percent.${showTruth ? " All 100 firms: " + TRUE_MEAN + " percent." : ""}${own ? " Your ten calls: " + eyeMean() + " percent." : ""} Your lotteries: ${S.draws.map((d) => d.mean).join(", ")} percent."><g font-size="11.5" fill="var(--ink)">
+  return `<figure class="nl"><svg viewBox="0 0 340 172" role="img" aria-label="Share of firms that use AI, from 0 to 100 percent. The ${N_ANS} answers: ${CLAIM} percent.${showTruth ? " All 100 firms: " + TRUE_MEAN + " percent." : ""}${own ? " Estimate with your ten calls: " + ownEst() + " percent." : ""} Estimates with your lotteries: ${S.draws.map((d) => d.mean).join(", ")} percent."><g font-size="11.5" fill="var(--ink)">
     <line x1="${X(CLAIM)}" y1="32" x2="${X(CLAIM)}" y2="${BASE}" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${X(CLAIM)}" y="27" text-anchor="middle" fill="var(--hot)" font-weight="700">the ${N_ANS} answers: ${CLAIM}%</text>
     ${showTruth ? `<line x1="${X(TRUE_MEAN)}" y1="16" x2="${X(TRUE_MEAN)}" y2="${BASE}" stroke="var(--ink)" stroke-width="2.5"/><text x="${X(TRUE_MEAN)}" y="11" text-anchor="middle" font-weight="700">all 100 firms: ${TRUE_MEAN}%</text>` : ""}
-    <line x1="${X(0)}" y1="${BASE}" x2="${X(100)}" y2="${BASE}" stroke="var(--muted)"/>${ticks}<text x="${X(100)}" y="${BASE + 34}" text-anchor="end" fill="var(--muted)">share of firms that use AI</text>
+    <line x1="${X(0)}" y1="${BASE}" x2="${X(100)}" y2="${BASE}" stroke="var(--muted)"/>${ticks}<text x="${X(100)}" y="${BASE + 34}" text-anchor="end" fill="var(--muted)">estimate: share of all 100 firms that use AI</text>
     ${dots}${own ? diamond(ox, oy, 7) : ""}</g></svg>
     <figcaption class="small" style="display:flex;flex-wrap:wrap;gap:4px 18px">
-      <span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><circle cx="7" cy="7" r="6" fill="var(--accent)"/></svg> blue dot = one lottery of ten firms</span>
-      ${own ? `<span style="white-space:nowrap"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px">${diamond(8, 8, 6.5)}</svg> yellow diamond = your own ten calls</span>` : ""}</figcaption></figure>`;
+      <span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><circle cx="7" cy="7" r="6" fill="var(--accent)"/></svg> blue dot = estimate with one lottery of ten silent firms</span>
+      ${own ? `<span style="white-space:nowrap"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px">${diamond(8, 8, 6.5)}</svg> yellow diamond = estimate with your own ten calls</span>` : ""}</figcaption></figure>`;
 }
 function ownRead() { /* shown after checkpoint 3: reads the group's own numbers, whatever they are */
   if (S.eye.length !== 10 || !S.draws.length) return "";
-  const r = eyeAns(), x = eyeMean() / 10, ms = S.draws.map((d) => d.mean / 10), closer = S.draws.filter((d) => Math.abs(d.mean - TRUE_MEAN) < Math.abs(CLAIM - TRUE_MEAN)).length;
-  const mix = r <= 1 ? `You phoned ${r === 0 ? "only" : "almost only"} firms that had stayed silent, and <b>${x} of your 10</b> use AI. That is what the silent firms look like: very different from the ${N_ANS} that answered.`
-    : r >= 8 ? `You phoned ${r === 10 ? "only" : "mostly"} firms that had already answered, and <b>${x} of your 10</b> use AI. You heard the story of the ${N_ANS} once more.`
-    : `You phoned ${r} firms that had answered and ${10 - r} that had stayed silent, and <b>${x} of your 10</b> use AI.`;
-  return `<div class="card stack"><h3 style="margin:0">So what? How to read your numbers</h3>
-    <p><b>1. Your ten calls.</b> ${mix} On the whole list, about 4 of every 10 firms answered and 6 stayed silent: whom you phone decides what you hear.</p>
-    <p><b>2. Your five lotteries.</b> They gave ${ms.join(", ")} of 10. <b>${closer} of the five</b> came closer to ${TRUE_MEAN}% than the ${N_ANS} answers did. A lottery does not ask who answered: every firm has the same chance.</p>
-    <p><b>3. Your estimate.</b> Before the calls you said <b>${esc(S.a.est)} of 100</b>. The ${N_ANS} answers said ${CLAIM}; all 100 firms say ${TRUE_MEAN}. A number that is given first tends to pull later guesses towards it.</p></div>`;
+  const x = S.eye.filter(USES).length, ms = S.draws.map((d) => d.mean), closer = S.draws.filter((d) => Math.abs(d.mean - TRUE_MEAN) < Math.abs(CLAIM - TRUE_MEAN)).length;
+  return `<div class="card stack"><h3 style="margin:0">How to read your numbers</h3>
+    <p><b>1. Your ten calls.</b> ${x} of your 10 silent firms use AI. Added to the ${N_ANS} answers, that gave <b>${ownEst()}%</b>. The ${N_ANS} answers alone said ${CLAIM}%.</p>
+    <p><b>2. Your five lotteries.</b> They gave ${ms.join("%, ")}%. <b>${closer} of the five</b> are closer to the true ${TRUE_MEAN}% than ${CLAIM}% is. They differ from each other: that is sampling error, and it is small next to the gap between ${CLAIM} and ${TRUE_MEAN}.</p>
+    <p><b>3. Your estimate before the calls.</b> You said <b>${esc(S.a.est)} of 100</b>. A number that is given first, here ${CLAIM}, tends to pull later guesses towards it.</p></div>`;
 }
-function lotteryChart() { /* 100 lotteries of ten firms from these 100: how many AI users each one finds (exact chances, rounded) */
-  const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; }, K = TRUE_MEAN;
-  const P = Array.from({ length: 11 }, (x, k) => (100 * C(K, k) * C(100 - K, 10 - k)) / C(100, 10)), X = (k) => 30 + k * 27, BASE = 150, H = 4.4;
-  const N = P.map(Math.floor); P.map((p, k) => [p - Math.floor(p), k]).sort((u, v) => v[0] - u[0] || u[1] - v[1]).slice(0, 100 - N.reduce((s, x) => s + x, 0)).forEach(([r, k]) => N[k]++); /* whole lotteries that add up to 100 */
-  const bars = P.map((p, k) => `<rect x="${X(k)}" y="${BASE - Math.max(1, p * H)}" width="22" height="${Math.max(1, p * H)}" fill="${k >= 8 ? "var(--hot)" : k >= 3 && k <= 6 ? "var(--accent)" : "var(--muted)"}"/><text x="${X(k) + 11}" y="${BASE - Math.max(1, p * H) - 4}" text-anchor="middle" font-weight="700">${N[k]}</text><text x="${X(k) + 11}" y="${BASE + 15}" text-anchor="middle">${k}</text>`).join("");
-  return `<figure class="nl"><svg viewBox="0 0 340 196" role="img" aria-label="Of 100 lotteries of ten firms, about 82 find 3 to 6 AI users and about 2 find 8 or more."><g font-size="11.5" fill="var(--ink)">${bars}
-    <line x1="24" y1="${BASE}" x2="330" y2="${BASE}" stroke="var(--muted)"/><text x="177" y="${BASE + 32}" text-anchor="middle" fill="var(--muted)">AI users among the ten firms of one lottery</text><text x="24" y="12" fill="var(--muted)">number of lotteries, out of 100</text></g></svg>
-    <figcaption class="small" style="display:flex;flex-wrap:wrap;gap:4px 18px"><span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><rect width="14" height="14" fill="var(--accent)"/></svg> blue = 3 to 6 users: about 82 lotteries</span><span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><rect width="14" height="14" fill="var(--hot)"/></svg> red = 8 or more: about 2 lotteries</span></figcaption></figure>`;
+function addUp(y, who) { /* the 38 answers and ten calls to silent firms, put together in three lines */
+  const r = Math.round(PER_CALL * y);
+  return `<div class="recap-wrap"><table class="recap addup"><tbody>
+    <tr><td>The ${N_ANS} firms that answered</td><td><b>${ANS_YES}</b> use AI</td><td class="small">known from the survey</td></tr>
+    <tr><td>The ${N_SIL} silent firms</td><td>about <b>${r}</b> use AI</td><td class="small">${who}: ${y} of 10. Each call counts for ${PER_CALL} firms (${N_SIL} ÷ 10): ${y} × ${PER_CALL} ≈ ${r}</td></tr>
+    <tr><td><b>All 100 firms</b></td><td><b>${ANS_YES + r}</b> use AI: <b>${ANS_YES + r}%</b></td><td class="small">${ANS_YES} + ${r}</td></tr></tbody></table></div>`;
+}
+function lotteryChart() { /* 100 lotteries of ten silent firms: the estimate for all 100 firms that each one gives (exact chances, rounded) */
+  const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; }, K = SIL_YES, M = 7;
+  const P = Array.from({ length: M + 1 }, (x, k) => (100 * C(K, k) * C(N_SIL - K, 10 - k)) / C(N_SIL, 10)), X = (k) => 34 + k * 37, BASE = 150, H = 3.6;
+  const N = P.map(Math.floor); P.map((p, k) => [p - Math.floor(p), k]).sort((u, v) => v[0] - u[0] || u[1] - v[1]).slice(0, Math.max(0, 100 - N.reduce((s, x) => s + x, 0))).forEach(([r, k]) => N[k]++);
+  const near = (k) => Math.abs(est100(k) - TRUE_MEAN) <= 10;
+  const bars = P.map((p, k) => `<rect x="${X(k)}" y="${BASE - Math.max(1, N[k] * H)}" width="28" height="${Math.max(1, N[k] * H)}" fill="${near(k) ? "var(--accent)" : "var(--muted)"}"/><text x="${X(k) + 14}" y="${BASE - Math.max(1, N[k] * H) - 4}" text-anchor="middle" font-weight="700">${N[k]}</text><text x="${X(k) + 14}" y="${BASE + 15}" text-anchor="middle">${est100(k)}%</text>`).join("");
+  const inNear = N.reduce((s, n, k) => s + (near(k) ? n : 0), 0);
+  return `<figure class="nl"><svg viewBox="0 0 340 196" role="img" aria-label="Of 100 lotteries of ten silent firms, about ${inNear} give an estimate within 10 points of the true ${TRUE_MEAN} percent, and none comes near ${CLAIM} percent."><g font-size="11.5" fill="var(--ink)">${bars}
+    <line x1="24" y1="${BASE}" x2="330" y2="${BASE}" stroke="var(--muted)"/><text x="177" y="${BASE + 32}" text-anchor="middle" fill="var(--muted)">estimate for all 100 firms after one lottery</text><text x="24" y="12" fill="var(--muted)">number of lotteries, out of 100</text></g></svg>
+    <figcaption class="small" style="display:flex;flex-wrap:wrap;gap:4px 18px"><span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><rect width="14" height="14" fill="var(--accent)"/></svg> blue = within 10 points of the true ${TRUE_MEAN}%: about ${inNear} lotteries</span><span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><rect width="14" height="14" fill="var(--muted)"/></svg> grey = further away</span></figcaption>
+    <p class="small">About <b>${inNear} of the 100 lotteries</b> land within 10 points of the true ${TRUE_MEAN}%. None comes near the ${CLAIM}% of the survey.</p></figure>`;
 }
 function lesson2() { /* last screen only, after both parts are locked */
   return `<div class="card stack"><h2>What Part 2 shows</h2>
     <p><b>The one idea:</b> a survey describes the ones who answered. Whether they resemble the ones who stayed silent is another question, and the number alone cannot answer it.</p>
     <p><b>1. Who answers is not chance.</b> Firms with something to show were glad to answer: two of three AI users did, and only one of seven non-users. So ${ANS_YES} of ${N_ANS} answers said yes, while ${TRUE_MEAN} of all 100 firms use AI.</p>
     <p><b>2. More of the same does not help.</b> The same survey sent to 1,000 more firms would most likely give about ${CLAIM}% again: more answers, still tilted towards yes in the same way.</p>
-    <p><b>3. Ten firms chosen by lottery, and phoned until they answer, beat ${N_ANS} that volunteered.</b> Imagine 100 such lotteries of ten firms. The picture shows how many AI users they find.</p>${lotteryChart()}
-    <p>In about <b>82 of the 100 lotteries</b> you find 3, 4, 5 or 6 AI users among the ten, close to the true 4.5. In only about <b>2 of the 100</b> you find 8 or more, which is what the ${N_ANS} answers pointed to.</p>
-    <div class="locked"><b>For Maja and Arvid</b>Write "${CLAIM}% of the ${N_ANS} firms that answered", say that ${N_SIL} did not answer, and phone a lottery sample of the silent firms before saying anything about all firms. Their case company is not behind: fewer than half of the firms use AI.</div>
+    <p><b>3. Ten calls to silent firms, chosen by lottery, repair most of it.</b> Add them to the ${N_ANS} answers, with each call counting for ${PER_CALL} silent firms. Imagine 100 such lotteries:</p>${lotteryChart()}
+    <div class="locked"><b>For Maja and Arvid</b>Write "${CLAIM}% of the ${N_ANS} firms that answered", say that ${N_SIL} did not answer, phone a lottery sample of the silent firms and add their answers to the ${N_ANS} before saying anything about all firms. Their case company is not behind: fewer than half of the firms use AI.</div>
     <p><b>The two parts together:</b> Part 1 was about <b>how you ask</b>. Part 2 is about <b>who answers</b>. Either one can change a result without anyone noticing.</p></div>`;
 }
 function notesText() {
   const A = S.a;
   return ["The Lunch Survey, Session 2: " + S.group, "", "PART 1: the two forms", "Differences we found: " + (A.p1diff || ""), "Our predictions: prices " + (A.predA || "") + "; screen time " + (A.predB || "") + "; satisfaction " + (A.predC || "") + " (" + (A.predSure == null ? "" : A.predSure) + "% sure)",
     S.cw ? "Class count: shown on the big screen" : "", "What we saw: " + (A.p1see || ""), "Our advice to the owner: " + (A.p1advice || ""), "",
-    "PART 2: eight in ten", "Our first advice on the sentence: " + (A.close || "") + " (" + (A.closeSure == null ? "" : A.closeSure) + "% sure)", "Our estimate: " + (A.est == null ? "" : A.est) + " of the 100 firms use AI", "Our ten calls: " + (S.eye.length === 10 ? eyeMean() / 10 + " of 10 use AI" : ""), "Our lotteries: " + S.draws.map((d) => d.mean / 10).join(", ") + " of 10", "The " + N_ANS + " answers: " + CLAIM + "%. All 100 firms: " + TRUE_MEAN + "%",
+    "PART 2: eight in ten", "Our first advice on the sentence: " + (A.close || "") + " (" + (A.closeSure == null ? "" : A.closeSure) + "% sure)", "Our estimate: " + (A.est == null ? "" : A.est) + " of the 100 firms use AI", "Our ten calls to silent firms: " + (S.eye.length === 10 ? S.eye.filter(USES).length + " of 10 use AI, so our estimate for all 100 firms was " + ownEst() + "%" : ""), "Our estimates after the five lotteries: " + S.draws.map((d) => d.mean + "%").join(", "), "The " + N_ANS + " answers: " + CLAIM + "%. All 100 firms: " + TRUE_MEAN + "%",
     "What we saw: " + (A.p2see || ""), "Why AI users answered more often: " + (A.p2compare || ""), "Our advice: " + (A.method || "") + " (" + (A.methodSure == null ? "" : A.methodSure) + "% sure)"].join("\n");
 }
 
@@ -512,7 +521,7 @@ const view = {
   p1b: () => ({ where: "Part 1, step 2", html: `
     <h2>Part 1. Your predictions</h2>
     <p>Your teacher is going to count how the class answered on each form. Before that, predict what the count will show.</p>
-    <p class="step">Step 2. For each line, on which form do you expect the higher share of the class?</p>
+    <p class="step">Step 2. For each line, which form do you expect to have a higher percentage of agreement with the statement?</p>
     ${ROWS.map(([q, pk, label, how]) => choiceQ(pk, label, PRED)).join("")}
     ${sureQ("predSure", "How sure are you about your three predictions, from 0 to 100%?")}
     <button class="go" data-next disabled>Lock our predictions and go to checkpoint 1</button>
@@ -542,12 +551,12 @@ const view = {
     <p>You are the opponents at a master's thesis seminar. Maja and Arvid present their result.</p>
     <div class="quote"><div class="who">Maja and Arvid, two master's students</div>"We sent our survey to all <b>100 manufacturing firms</b> on the industry association's list. We asked: <i>Does your company use AI in its daily operations?</i> <b>${N_ANS} firms answered, and ${ANS_YES} of them said yes.</b> So we write in our thesis: <b>'${CLAIM}% of manufacturing firms use AI in their daily operations.'</b> Our case company is clearly behind."</div>
     <p class="step">Step 1. Their sentence: '${CLAIM}% of manufacturing firms use AI in their daily operations.'</p>
-    ${choiceQ("close", "What do you advise them about this sentence?", CLOSE)}
+    ${choiceQ("close", "What do you advise them about their sentence?", CLOSE)}
     ${sureQ("closeSure", "How sure are you, from 0 to 100%?")}
     <p class="step">Step 2. Think about all 100 firms on the list, not only the ${N_ANS} that answered.</p>
     ${RO || follower() ? `<div class="locked"><b>Our estimate: how many of the 100 firms use AI</b>${follower() ? "Your scribe types the number. Agree on it together." : esc(S.a.est == null ? "" : S.a.est) + " of 100"}</div>`
       : `<div><label for="est">Your estimate: how many of the 100 firms use AI in their daily operations?</label><input id="est" type="text" inputmode="numeric" maxlength="3" autocomplete="off" style="max-width:8rem" value="${esc(S.a.est == null ? "" : S.a.est)}" placeholder="0 to 100"></div>`}
-    <p class="step">Step 3. Before the seminar ends you may phone ten firms. Choose the ten you would phone.</p>
+    <p class="step">Step 3. The ${N_ANS} answers are in. Before the seminar ends you may phone ten of the ${N_SIL} silent firms and add what they say. Choose the ten.</p>
     ${firmGrid(follower() || RO ? "show" : "pick")}
     ${follower() ? `<div class="locked"><b>Your scribe taps the ten firms</b>Decide together whom to phone.</div>` : `<div class="stats"><div class="stat" id="eyeout">Chosen: <b>${S.eye.length} of 10</b></div></div>`}
     <button class="go" data-next disabled>Lock our answers and go to checkpoint 2</button>
@@ -557,14 +566,13 @@ const view = {
   p2b: () => ({ where: "Part 2, step 4", html: `
     <h2>Part 2. Checkpoint 2</h2>
     <div class="envelope stack"><div class="tag">Checkpoint 2: the phone calls</div>
-      <p>You phoned your ten firms. Each of them told you whether it uses AI in its daily operations.</p>
-      ${follower() ? "" : `<div class="stats"><div class="stat">Your ten calls<b>${eyeMean() / 10} of 10 use AI</b>You phoned ${eyeAns()} that had answered the survey and ${10 - eyeAns()} that had stayed silent.</div></div>`}
-      <p>There is a second way to choose whom to phone: <b>let chance decide</b>. In a lottery, every firm on the list has the same chance of being drawn, whether it answered the survey or not.</p>
-      <p>Phone ten firms chosen by lottery, five times.</p></div>
+      <p>You phoned your ten silent firms. <b>${S.eye.filter(USES).length} of the 10</b> use AI. Now add them to the ${N_ANS} answers:</p>
+      ${follower() ? "" : addUp(S.eye.filter(USES).length, "your ten calls")}
+      <p>You chose your ten yourselves. A second way: <b>let chance choose</b> the ten silent firms. Do it five times, to see how much the estimate moves.</p></div>
     ${firmGrid(follower() ? "show" : "calls")}
-    ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the five lotteries on your scribe's screen.</div>` : `<div class="stack"><div class="choices">${RO || S.draws.length >= 5 ? "" : `<button class="go" data-draw>Phone ten firms chosen by lottery (${S.draws.length + 1} of 5)</button>`}</div>
-      <div class="stats"><div class="stat">Firms that use AI in each lottery of ten: <b>${S.draws.length ? S.draws.map((d) => d.mean / 10).join(", ") : "none yet"}</b>The ${N_ANS} answers said ${CLAIM}%: that would be about 8 of 10.</div></div>${numberLine(false)}</div>`}
-    <p class="step">Step 4. Look at your ten calls and your five lotteries next to the ${CLAIM}% of the ${N_ANS} answers.</p>
+    ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the five lotteries on your scribe's screen.</div>` : `<div class="stack"><div class="choices">${RO || S.draws.length >= 5 ? "" : `<button class="go" data-draw>Phone ten silent firms chosen by lottery (${S.draws.length + 1} of 5)</button>`}</div>
+      <div class="stats"><div class="stat">Estimate for all 100 firms after each lottery: <b>${S.draws.length ? S.draws.map((d) => d.mean + "%").join(", ") : "none yet"}</b>${S.draws.length ? `Latest lottery: ${S.draws[S.draws.length - 1].y} of 10 silent firms use AI, so ${ANS_YES} + ${Math.round(PER_CALL * S.draws[S.draws.length - 1].y)} = ${S.draws[S.draws.length - 1].mean} of 100.` : `The ${N_ANS} answers alone said ${CLAIM}%.`}</div></div>${numberLine(false)}</div>`}
+    <p class="step">Step 4. Look at your six estimates next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>
     ${textQ("p2see", "What do you see?")}
     <button class="go" data-next disabled>Lock our answer and go to checkpoint 3</button>`,
     ready: () => S.draws.length >= 5 && filled("p2see") }),
@@ -574,7 +582,7 @@ const view = {
     <div class="envelope stack"><div class="tag">Checkpoint 3: all 100 firms</div>${truthReveal()}</div>
     ${S.rev || RO || follower() ? `${follower() ? "" : `${numberLine(true)}${ownRead()}`}
     <p class="step">Step 5. The ${N_ANS} answers said ${CLAIM}%. All 100 firms say ${TRUE_MEAN}%.</p>
-    <p>On the board, your teacher wrote two numbers for each group: its estimate and its first lottery. Look at them too.</p>
+    <p>The board has two numbers for each group: its estimate before the calls and its estimate after the first lottery. Look at them too.</p>
     ${textQ("p2compare", "Two of three AI users answered the survey, but only one of seven non-users. Why do you think that is?")}
     <p class="step">Step 6. Maja and Arvid hand in their thesis in two weeks.</p>
     ${choiceQ("method", "What do you advise them to do?", METHODS)}
@@ -589,15 +597,15 @@ const view = {
     <p>Your group's answers are locked on your scribe's device. One of you fetches the password from a teacher. Only your scribe's device can type it.</p>
     <div class="card stack"><label for="gate">When ${ENV[nxt]} is open, your scribe's screen shows a screen code. Type it here.</label><input id="gate" type="text" inputmode="numeric" maxlength="4" placeholder="4 digits" autocomplete="off">
       <button class="go" data-gate disabled>Open ${ENV[nxt]}</button><p class="small" id="gatemsg" role="status"></p></div>` };
-    const ours = nxt === "p1c" ? `<p>Our prediction for the opinion question about lunch prices: <b>${esc(S.a.predA)}</b>, ${S.a.predSure}% sure.</p>` : nxt === "p2b" ? `<p>Our estimate: <b>${esc(S.a.est)} of the 100 firms</b> use AI.</p>` : `<p>Our first lottery: <b>${S.draws.length ? S.draws[0].mean / 10 : ""} of 10</b> use AI.</p>`;
-    const tell = nxt === "p1c" ? "tells the teacher your group's prediction for the opinion question about lunch prices: which form gets more answers that the prices are too high, and how sure you are" : nxt === "p2b" ? "tells the teacher your group's estimate: how many of the 100 firms use AI" : "tells the teacher how many of the ten firms in your first lottery use AI";
+    const ours = nxt === "p1c" ? `<p>Our predictions. Lunch prices: <b>${esc(S.a.predA)}</b>. Screen time: <b>${esc(S.a.predB)}</b>. Satisfaction: <b>${esc(S.a.predC)}</b>. ${S.a.predSure}% sure.</p>` : nxt === "p2b" ? `<p>Our estimate: <b>${esc(S.a.est)} of the 100 firms</b> use AI.</p>` : `<p>Our estimate after the first lottery: <b>${S.draws.length ? S.draws[0].mean : ""} of the 100 firms</b> use AI.</p>`;
+    const tell = nxt === "p1c" ? "writes your group's three predictions on the board, one for each line (LS-1, same or LS-2), and how sure you are" : nxt === "p2b" ? "writes your group's estimate on the board: how many of the 100 firms use AI" : "writes on the board your estimate for all 100 firms after the first lottery";
     return { where: "Checkpoint", html: `
     <h1>Fetch ${ENV[nxt]}</h1>
     <p>Your answers so far are locked. The next checkpoint opens with a password that only a teacher has.</p>
     <div class="envelope stack"><div class="tag">Take this to a teacher</div>
       <p style="font-size:22px;font-family:var(--display)">Group code <b>${esc(S.salt)}</b> · ${ENV[nxt]}</p>
       ${ours}
-      <p><b>One</b> of you walks to a teacher, says the group code and the checkpoint, and ${tell}. The teacher gives you a password: one word. Remember it and bring it back.</p></div>
+      <p><b>One</b> of you walks to the board and ${tell}. Then say the group code and the checkpoint to a teacher. The teacher gives you a password: one word. Remember it and bring it back.</p></div>
     <div class="card stack"><label for="pw">Password for ${ENV[nxt]}</label><input id="pw" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="one word">
       <button class="go" data-open disabled>Open ${ENV[nxt]}</button><p class="small" id="pwmsg" role="status"></p></div>` };
   },
@@ -705,7 +713,7 @@ function classPart2(s) { /* everything in tables: nothing to read in running tex
     <div class="recap-wrap"><table class="recap classres"><thead><tr><th>What the dots show (the true number is ${TRUE_MEAN})</th><th>How many</th></tr></thead><tbody>
     <tr><td><b>Estimates above the true ${TRUE_MEAN}</b></td><td>${e ? `${s.eyeHigh} of ${e} groups` : "no answers"}</td></tr>
     <tr><td><b>Estimates closer to the survey's ${CLAIM} than to the true ${TRUE_MEAN}</b></td><td>${e ? `${s.eyeNear} of ${e} groups` : "no answers"}</td></tr>
-    <tr><td><b>Lotteries of ten firms closer to the truth than the survey's ${CLAIM}%</b></td><td>${l ? `${s.lotCloser} of ${l} lotteries` : "no answers"}</td></tr></tbody></table></div>
+    <tr><td><b>Estimates after a lottery of ten silent firms that are closer to the truth than the survey's ${CLAIM}%</b></td><td>${l ? `${s.lotCloser} of ${l} lotteries` : "no answers"}</td></tr></tbody></table></div>
     <div class="recap-wrap"><table class="recap classres"><thead><tr><th>Advice before the calls: the sentence "${CLAIM}% of firms use AI"</th>${CLOSE.map((c) => `<th>${c}</th>`).join("")}<th>How sure (average)</th></tr></thead><tbody>
     <tr><td><b>Groups</b></td>${s.believed.map((c) => `<td>${c} of ${s.n}</td>`).join("")}<td>${pc(s.cs)}</td></tr></tbody></table></div>
     <div class="recap-wrap"><table class="recap classres"><thead><tr><th>Advice at the end: what to do</th>${METHODS.map((m) => `<th>${m}</th>`).join("")}<th>How sure (average)</th></tr></thead><tbody>
@@ -726,7 +734,7 @@ function bigP1(s) {
 }
 function bigP2(s) {
   const l = s.lot.length;
-  return `${s.eye.length || l ? dotPlot(s) : ""}${l ? `<p class="bigline"><b>${s.lotCloser} of ${l}</b> lotteries of ten firms landed closer to the truth than the survey did.</p>` : ""}`;
+  return `${s.eye.length || l ? dotPlot(s) : ""}${l ? `<p class="bigline"><b>${s.lotCloser} of ${l}</b> estimates after a lottery of ten silent firms landed closer to the truth than the survey did.</p>` : ""}`;
 }
 const classOut = () => (CR.sum ? `<div class="envelope stack"><div class="tag">Class results: ${CR.sum.n} groups</div>${CR.sum.dup ? `<p class="small">${CR.sum.dup} group code${CR.sum.dup > 1 ? "s were" : " was"} sent more than once; the later row was used.</p>` : ""}
     <h3 class="tchead">Part 1: the predictions (panel 1) next to the class count (panel 2)</h3>${classPart1(CR.sum)}<p><button class="go" data-cproj="p1">Show Part 1 on the big screen</button></p>
@@ -736,12 +744,12 @@ const SURVEY_ADDR = "tek780.github.io/labs/session2-survey.html", LAB_ADDR = "te
 const countSteps = () => `<div class="stack">
     <p><b>Eight counts:</b> four for form LS-1, then the same four for LS-2. Each time: <b>say</b>, <b>count</b> those standing, <b>type</b>. 3 to 5 minutes. The phones tell participants when to stand.</p>
     <div class="recap-wrap"><table class="recap keytable"><thead><tr><th>What differs</th><th>Form LS-1</th><th>Form LS-2</th><th>Who stands, on both forms</th></tr></thead><tbody>
-      <tr><td><b>Lunch prices</b> (question 1)</td><td>Leading: "Most students say … far too high. Do you agree?" Yes / No</td><td>Neutral: "How do you find lunch prices?" Too high / Not too high</td><td>Those who find prices <b>too high</b></td></tr>
+      <tr><td><b>Lunch prices</b> (question 1)</td><td>Leading: "Do you agree that lunch prices … are far too high?" Yes / No</td><td>Neutral: "How do you find lunch prices?" Too high / Not too high</td><td>Those who find prices <b>too high</b></td></tr>
       <tr><td><b>Screen time</b> (question 2)</td><td>Low scale: "More than 2½ hours" is the <b>last</b> box</td><td>High scale: "Up to 2½ hours" is the <b>first</b> box</td><td>Those with <b>more than 2½ hours</b></td></tr>
       <tr><td><b>Satisfaction</b> with the lunch options, 1 to 7</td><td>Asked <b>after</b> "your worst lunch" (question 4)</td><td>Asked <b>before</b> "your worst lunch" (question 3)</td><td>Those who chose <b>4 or lower</b></td></tr></tbody></table></div>
     ${[1, 2].map((f) => `<h3 class="tchead">Form LS-${f}: counts ${(f - 1) * 4 + 1} to ${f * 4}</h3><div class="tcsteps">${[
       ["n", `"Everyone with form LS-${f}, stand up."`, `all participants with form LS-${f}`, f === 1 ? "the form number is at the bottom of each survey slip" : "the participants with form LS-1 stay seated"],
-      ["a", f === 1 ? `"Question 1 said: most students say lunch prices are far too high, do you agree? Stay standing if you answered Yes. The others sit down."` : `"Question 1 asked: how do you find lunch prices? Stay standing if you answered Too high. The others sit down."`, "those still standing", f === 1 ? "leading question · standing = Yes, prices are too high" : "neutral question · standing = prices are too high"],
+      ["a", f === 1 ? `"Question 1 asked: do you agree that lunch prices near campus are far too high? Stay standing if you answered Yes. The others sit down."` : `"Question 1 asked: how do you find lunch prices? Stay standing if you answered Too high. The others sit down."`, "those still standing", f === 1 ? "leading question · standing = Yes, prices are too high" : "neutral question · standing = prices are too high"],
       ["b", f === 1 ? `"Everyone sit down. Question 2, time on social media and streaming. Stand up if you ticked the last box: more than 2½ hours."` : `"Everyone sit down. Question 2, time on social media and streaming. Stand up if you ticked any box except the first: more than 2½ hours."`, "those standing", f === 1 ? "low scale · last box = more than 2½ hours" : "high scale · every box except the first = more than 2½ hours"],
       ["c", `"Everyone sit down. Question ${f === 1 ? 4 : 3}, your satisfaction with the lunch options overall, from 1 to 7. Stand up if you chose 4 or lower."`, "those standing, then say \"Thank you, sit down.\"", f === 1 ? "asked after \"your worst lunch\" · standing = 4 or lower" : "asked before \"your worst lunch\" · standing = 4 or lower"],
     ].map(([q, say, count, key], i) => `<div class="tcstep"><span class="tcnum">${(f - 1) * 4 + i + 1}</span><label for="tc-${q}${f}"><span class="tckey">${["Everyone", "Lunch prices", "Screen time", "Satisfaction"][i]}: ${key}</span><span class="tcsay"><b>Say:</b> ${say}</span><span class="tccount"><b>Count:</b> ${count}</span></label><input id="tc-${q}${f}" data-tc="${q}${f}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(S.tc[q + f] == null ? "" : S.tc[q + f])}" aria-label="Count ${(f - 1) * 4 + i + 1}, form LS-${f}"></div>`).join("")}</div>`).join("")}
@@ -756,13 +764,13 @@ const teacherKey = () => `<div class="card stack entrynote codes"><h2>Codes</h2>
   <p class="small">Password: the row for the last digit of the group code, the column for the checkpoint.</p></div>
 <div class="card"><h2>What happens, in order</h2>
   ${tstep(1, "The survey", "Start of the session, on the survey slide", `<p><b>Show:</b> ${SURVEY_ADDR}</p><p><b>Say:</b> "${atob("c3VydmV5")}"</p><p>Everyone answers alone on a phone, 2 to 3 minutes. Do not say that there are two forms.</p>`)}
-  ${tstep(2, "Start the lab", "Round 3, on the lab slide", `<p><b>Draw board 1:</b></p>${sketch(["Group", "Which form?", "Sure"], [["MASK", "LS-1", "70%"], ["TEAM", "same", "50%"], ["…", "", ""]], "Board 1, for Part 1. Grey rows are examples: one row for each group.")}
+  ${tstep(2, "Start the lab", "Round 3, on the lab slide", `<p><b>Draw board 1</b> (empty; the groups fill it in):</p>${sketch(["Group", "Lunch prices", "Screen time", "Satisfaction", "Sure"], [["MASK", "LS-1", "LS-2", "same", "70%"], ["TEAM", "LS-1", "same", "LS-1", "50%"], ["…", "", "", "", ""]], "Board 1, for Part 1. Each cell: which form gets the higher share, LS-1, same or LS-2. Grey rows are examples.")}
     <p><b>Show:</b> ${LAB_ADDR}</p><p><b>Say:</b> "${LAB_WORD}"</p><p>Groups of four or five, one laptop. Every phone stays open on the survey slip.</p><p><b>First 2 to 3 minutes:</b> walk around. Each group needs one writer.</p>`)}
-  ${tstep(3, "Checkpoint 1", "Groups come to you one at a time, after about 8 minutes", `<p><b>Ask:</b> "Lunch prices too high: which form gets more, LS-1, the same or LS-2? How sure are you?"</p><p><b>Write:</b> the answer and the percentage on board 1.</p><p><b>Give:</b> the password, column Checkpoint 1. No comment on the answer.</p>`)}
+  ${tstep(3, "Checkpoint 1", "Groups come forward one at a time, after about 8 minutes", `<p><b>The group's member writes</b> one row on board 1: the three predictions and how sure.</p><p><b>You give:</b> the password, column Checkpoint 1. No comment on the answers.</p>`)}
   ${tstep(4, "The class count", "When every group has passed checkpoint 1", countSteps())}
-  ${tstep(5, "Draw board 2", "While the groups write, after the class count", sketch(["Group", "Estimate (of 100)", "First lottery × 10"], [["MASK", "75", "40"], ["TEAM", "60", "50"], ["…", "", ""]], "Board 2, for Part 2. Checkpoint 2 fills the estimate, checkpoint 3 the first lottery."))}
-  ${tstep(6, "Checkpoint 2", "Groups come one at a time, in Part 2", `<p><b>Ask:</b> "How many of the 100 firms does your group think use AI?"</p><p><b>Write:</b> the number on board 2, under Estimate.</p><p><b>Give:</b> the password, column Checkpoint 2. No comment.</p>`)}
-  ${tstep(7, "Checkpoint 3", "A few minutes later, after the group's five lotteries", `<p><b>Ask:</b> "In your first lottery, how many of the ten firms use AI?"</p><p><b>Write:</b> that number times ten on board 2. Example: 4 of 10 becomes 40.</p><p><b>Give:</b> the password, column Checkpoint 3. No comment.</p>`)}
+  ${tstep(5, "Draw board 2", "While the groups write, after the class count", sketch(["Group", "Estimate before the calls (of 100)", "Estimate after the first lottery (of 100)"], [["MASK", "75", "42"], ["TEAM", "60", "49"], ["…", "", ""]], "Board 2, for Part 2 (empty; the groups fill it in). Grey rows are examples."))}
+  ${tstep(6, "Checkpoint 2", "Groups come forward one at a time, in Part 2", `<p><b>The group's member writes</b> on board 2: the estimate, how many of the 100 firms use AI.</p><p><b>You give:</b> the password, column Checkpoint 2. No comment.</p>`)}
+  ${tstep(7, "Checkpoint 3", "A few minutes later, after the group's five lotteries", `<p><b>The group's member writes</b> on board 2: the estimate after the first lottery. The page shows the number.</p><p><b>You give:</b> the password, column Checkpoint 3. No comment.</p>`)}
   ${tstep(8, "End of the lab", "After 30 to 40 minutes", `<p>Each group sends its case file from the last page.</p><p><b>If asked whether an answer is right:</b> "Pass the checkpoint and see."</p><p><b>A group still in Part 1 after 18 minutes:</b> "Lock your answers and move on to Part 2."</p>`)}
   ${tstep(9, "After the lab: the class results", "Before the reflection", `<p>In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p>
     <label for="cpaste">Paste the Excel rows here</label><textarea id="cpaste" rows="3" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea>
@@ -870,7 +878,7 @@ app.addEventListener("click", (e) => {
   if (t.hasAttribute("data-lab-skip")) { S.lab = true; save(); render(true); return; }
   if (t.dataset.choice) { S.a[t.dataset.choice] = t.dataset.val; save(); app.querySelectorAll(`[data-choice="${t.dataset.choice}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === t))); refresh(); return; }
   if (t.dataset.rc != null) {
-    const i = Number(t.dataset.rc), k = S.eye.indexOf(i);
+    const i = Number(t.dataset.rc), k = S.eye.indexOf(i); if (ANSW(i)) return;
     if (k >= 0) S.eye.splice(k, 1); else if (S.eye.length < 10) S.eye.push(i);
     save(); t.classList.toggle("on", S.eye.includes(i));
     const out = app.querySelector("#eyeout"); if (out) out.innerHTML = `Chosen: <b>${S.eye.length} of 10</b>`;
@@ -883,8 +891,8 @@ app.addEventListener("click", (e) => {
     return;
   }
   if (t.hasAttribute("data-draw")) {
-    if (S.draws.length < 5) { const pool = FIRMS.slice(); for (let k = pool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [pool[k], pool[r]] = [pool[r], pool[k]]; }
-      const idx = pool.slice(0, 10).sort((x, y) => x - y); S.draws.push({ idx, mean: 10 * idx.filter(USES).length }); save(); render(false); }
+    if (S.draws.length < 5) { const pool = FIRMS.filter((i) => !ANSW(i)); for (let k = pool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [pool[k], pool[r]] = [pool[r], pool[k]]; }
+      const idx = pool.slice(0, 10).sort((x, y) => x - y); S.draws.push({ idx, y: idx.filter(USES).length, mean: est100(idx.filter(USES).length) }); save(); render(false); }
     return;
   }
   if (t.dataset.start === "scribe") { S.role = "scribe"; S.group = app.querySelector("#group").value.trim(); S.salt = String(100 + Math.floor(Math.random() * 900)); go(); return; }
@@ -947,7 +955,7 @@ render(false);
     [() => S.at >= 4, "Part 1 is closed", "You saw what the question did to the answers."],
     [() => S.at >= 5, "Ten firms chosen to phone", "Your own sample is on the table."],
     [() => S.draws && S.draws.length >= 5, "Five lotteries drawn", "Chance has had its say five times."],
-    [() => S.at >= 6 && near(), "One of your lotteries landed within 5 points of all 100 firms", ""],
+    [() => S.at >= 6 && near(), "One of your lottery estimates landed within 5 points of the truth", ""],
     [() => S.at >= 6 && !!S.rev, "The silent firms heard", "You have seen who answered and who did not."],
     [() => S.at >= 7, "Both parts are closed", "Your advice to Maja and Arvid is ready."],
   ];
