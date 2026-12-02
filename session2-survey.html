@@ -440,12 +440,13 @@ function ownRead() { /* shown after checkpoint 3: reads the group's own numbers,
     <p><b>2. Your five lotteries.</b> They gave ${ms.join("%, ")}%. <b>${closer} of the five</b> are closer to the true ${TRUE_MEAN}% than ${CLAIM}% is. They differ from each other: that is sampling error, and it is small next to the gap between ${CLAIM} and ${TRUE_MEAN}.</p>
     <p><b>3. Your estimate before the calls.</b> You said <b>${esc(S.a.est)} of 100</b>. A number that is given first, here ${CLAIM}, tends to pull later guesses towards it.</p></div>`;
 }
-function addUp(y, who) { /* the 38 answers and ten calls to silent firms, put together in three lines */
-  const r = Math.round(PER_CALL * y);
+function addUp(y, who) { /* the 38 answers and ten calls to silent firms, put together step by step */
+  const r = Math.round(PER_CALL * y), pc = y * 10;
   return `<div class="recap-wrap"><table class="recap addup"><tbody>
-    <tr><td>The ${N_ANS} firms that answered</td><td><b>${ANS_YES}</b> use AI</td><td class="small">known from the survey</td></tr>
-    <tr><td>The ${N_SIL} silent firms</td><td>about <b>${r}</b> use AI</td><td class="small">${who}: ${y} of 10. Each call counts for ${PER_CALL} firms (${N_SIL} ÷ 10): ${y} × ${PER_CALL} ≈ ${r}</td></tr>
-    <tr><td><b>All 100 firms</b></td><td><b>${ANS_YES + r}</b> use AI: <b>${ANS_YES + r}%</b></td><td class="small">${ANS_YES} + ${r}</td></tr></tbody></table></div>`;
+    <tr><td><b>1.</b> ${who}</td><td><b>${y} of 10</b> use AI</td><td class="small">that is ${pc}% of the firms you phoned</td></tr>
+    <tr><td><b>2.</b> The ${N_SIL} silent firms</td><td>estimate: <b>${r} of ${N_SIL}</b> use AI</td><td class="small">you phoned only 10 of the ${N_SIL}. If the other ${N_SIL - 10} are like your ten: ${pc}% of ${N_SIL} ≈ ${r}</td></tr>
+    <tr><td><b>3.</b> The ${N_ANS} firms that answered</td><td><b>${ANS_YES} of ${N_ANS}</b> use AI</td><td class="small">known from the survey</td></tr>
+    <tr><td><b>4. All 100 firms</b></td><td>estimate: <b>${ANS_YES + r} of 100</b> use AI (<b>${ANS_YES + r}%</b>)</td><td class="small">${r} + ${ANS_YES} = ${ANS_YES + r}</td></tr></tbody></table></div><p class="small">Lines 2 and 4 are estimates. What all 100 firms say comes at checkpoint 3.</p>`;
 }
 function lotteryChart() { /* 100 lotteries of ten silent firms: the estimate for all 100 firms that each one gives (exact chances, rounded) */
   const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; }, K = SIL_YES, M = 7;
@@ -566,12 +567,12 @@ const view = {
   p2b: () => ({ where: "Part 2, step 4", html: `
     <h2>Part 2. Checkpoint 2</h2>
     <div class="envelope stack"><div class="tag">Checkpoint 2: the phone calls</div>
-      <p>You phoned your ten silent firms. <b>${S.eye.filter(USES).length} of the 10</b> use AI. Now add them to the ${N_ANS} answers:</p>
-      ${follower() ? "" : addUp(S.eye.filter(USES).length, "your ten calls")}
+      <p>You phoned your ten silent firms. <b>${S.eye.filter(USES).length} of the 10</b> use AI. Your ten stand for all ${N_SIL} silent firms. Step by step:</p>
+      ${follower() ? "" : addUp(S.eye.filter(USES).length, "Your ten calls")}
       <p>You chose your ten yourselves. A second way: <b>let chance choose</b> the ten silent firms. Do it five times, to see how much the estimate moves.</p></div>
     ${firmGrid(follower() ? "show" : "calls")}
     ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the five lotteries on your scribe's screen.</div>` : `<div class="stack"><div class="choices">${RO || S.draws.length >= 5 ? "" : `<button class="go" data-draw>Phone ten silent firms chosen by lottery (${S.draws.length + 1} of 5)</button>`}</div>
-      <div class="stats"><div class="stat">Estimate for all 100 firms after each lottery: <b>${S.draws.length ? S.draws.map((d) => d.mean + "%").join(", ") : "none yet"}</b>${S.draws.length ? `Latest lottery: ${S.draws[S.draws.length - 1].y} of 10 silent firms use AI, so ${ANS_YES} + ${Math.round(PER_CALL * S.draws[S.draws.length - 1].y)} = ${S.draws[S.draws.length - 1].mean} of 100.` : `The ${N_ANS} answers alone said ${CLAIM}%.`}</div></div>${numberLine(false)}</div>`}
+      <div class="stats"><div class="stat">Estimate for all 100 firms after each lottery: <b>${S.draws.length ? S.draws.map((d) => d.mean + "%").join(", ") : "none yet"}</b>${S.draws.length ? `Latest lottery: ${S.draws[S.draws.length - 1].y} of 10 silent firms use AI (${S.draws[S.draws.length - 1].y * 10}%). ${S.draws[S.draws.length - 1].y * 10}% of ${N_SIL} ≈ ${Math.round(PER_CALL * S.draws[S.draws.length - 1].y)} silent firms. Add the ${ANS_YES} from the survey: ${S.draws[S.draws.length - 1].mean} of 100.` : `The ${N_ANS} answers alone said ${CLAIM}%.`}</div></div>${numberLine(false)}</div>`}
     <p class="step">Step 4. Look at your six estimates next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>
     ${textQ("p2see", "What do you see?")}
     <button class="go" data-next disabled>Lock our answer and go to checkpoint 3</button>`,
