@@ -588,8 +588,8 @@ const view = {
     ${firmGrid(follower() ? "show" : "calls")}
     ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the five lotteries on your scribe's screen.</div>` : `<div class="stack"><div class="choices">${RO || S.draws.length >= 5 ? "" : `<button class="go" data-draw>Phone ten silent firms chosen by lottery (${S.draws.length + 1} of 5)</button>`}</div>
       ${estTable()}${numberLine(false)}</div>`}
-    <p class="step">Step 4. Look at your six estimates (column C) next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>
-    ${textQ("p2see", "What do you see?")}
+    ${RO || follower() || S.draws.length >= 5 ? `<p class="step">Step 4. Look at your six estimates (column C) next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>
+    ${textQ("p2see", "What do you see?")}` : `<div class="locked"><b>Step 4 opens after the fifth lottery</b>${S.draws.length} of 5 lotteries done. Press the lottery button ${5 - S.draws.length} more time${5 - S.draws.length === 1 ? "" : "s"}.</div>`}
     <button class="go" data-next disabled>Lock our answer and go to checkpoint 3</button>`,
     ready: () => S.draws.length >= 5 && filled("p2see") }),
 
