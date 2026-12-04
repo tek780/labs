@@ -875,7 +875,7 @@ app.addEventListener("paste", (e) => {
   const t = e.target; if (!t) return;
   if (t.id === "spaste") { e.preventDefault(); const c = surveyCounts((e.clipboardData || window.clipboardData).getData("text"));
     if (!c) { app.querySelector("#smsg").textContent = "No survey answers found. Copy the rows from the Excel file of the survey Form (not the lab Form)."; return; }
-    S.tc = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, String(v)])); save(); render(false); const m = app.querySelector("#smsg"); if (m) m.textContent = "Read " + (c.n1 + c.n2) + " answers: " + c.n1 + " with form LS-1, " + c.n2 + " with form LS-2."; return; }
+    S.tc = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, String(v)])); save(); render(false); const m = app.querySelector("#smsg"); if (m) m.textContent = "Read " + (c.n1 + c.n2) + " answer" + (c.n1 + c.n2 === 1 ? "" : "s") + ": " + c.n1 + " with form LS-1, " + c.n2 + " with form LS-2." + (c.n1 && c.n2 ? "" : " The big-screen button appears when both forms have at least one answer: the result compares the two forms."); return; }
   if (t.id !== "cpaste") return;
   e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text"); const sum = classResults(text);
   if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found. " + pasteHelp(text); return; }
