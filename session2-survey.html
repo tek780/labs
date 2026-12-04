@@ -219,14 +219,15 @@ body.teacher #app { zoom: 1.18; } .addup td { padding: 8px 10px; vertical-align:
 `; document.head.appendChild(st); })();
 const LUNCHES = 25000;
 const MODE = "survey"; /* "survey": the lunch survey, on each participant's phone. "lab": the lab, on the group's laptop or phone. */
+const SURVEY_FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ZXoUKW1T-UO4AuChtc-dv4SG9gvTFfxJkQXWBLPPwb1UN0w0S1lENVY4UjJGRDJLNEFUVlFYTU1aTS4u&rcd98e3824d484d10b250b70842291f0d=Q1&rb4fff0f829214071a871e88f12fb3295=Q2&r8b6d8ac029b84cf0ad4d27b3c165e8de=Q3&r1035a9c063bc4dd48d47e0b5f0c0b27c=Q4"; /* pre-filled link of the Form "Session 2 - Lunch survey answers", with Q1 to Q4 in its four questions */
 const KEY = MODE === "survey" ? "lunchsurvey-s2-v1" : "casefiles-s2-v2";
 /* Paste the pre-filled Microsoft Forms link here (dummy answers Q1 ... Q28). Empty = offer "Copy our case file" instead. */
 const FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ZXoUKW1T-UO4AuChtc-dv4SG9gvTFfxJkQXWBLPPwb1URTJLTFNKUTI1MlhFQTNGSFdaVVZLNDkxUi4u&rad24921ec80a48fc934be31801ff376d=Q1&r592f42b31b5d46cea13042e9f2ef8808=Q2&r1c16d9e0e0ec497b8b7fe7068b8f6560=Q3&r15aaa74a65de45688ee8fc73308305ef=Q4&r33da5116e2ea46edae0226c2b90c921f=Q5&rdcf97c9e88554398931d07dc7d04c9b0=Q6&r56d11a9bf8174e6bad70e39a279a232e=Q7&rb181761f7cf74a05a7615f36ad1c8420=Q8&r9daab44681744fa2973ddd310388339b=Q9&rc678423f49584b128b3b5482bcc37436=Q10&ra4a20cb7f90a4e2d94739da0fd2f1c6b=Q11&rc7cf8c6183da4206ae7ba9dc567dabaa=Q12&r809b4c962ee24a32bc5406299c91c262=Q13&r93a783cfb20b47c49cd06a157419c739=Q14&r5bbe3f2dcde0450e95b102234379a0f9=Q15&r6e9788b6617f40808c0fbe2d941ca402=Q16&rd6c6ff63cc77447f9c55a69e0e447341=Q17&r650ca7118aaf4aa8833cae060ef38fb0=Q18&rc46f4c25bc454c72a280f97974f1e297=Q19&r8b258130b6fa484a836844352bf5f3ed=Q20&r976cacbc2b85496082d6bf23360f37ff=Q21&rb2232907ef744be7899ec32df542d747=Q22&rb3da839e95b746bea383409fed541d93=Q23&r93ad76f129a646719418fd6714a0ae6a=Q24&r992121a51dca4bc381034187fc90eb0f=Q25&re00e1665593d48a08029a2aed7450185=Q26&re290dd3442674fb89179df36505654c2=Q27&r6da5cf2539e14ce58fbfe050ab6d1666=Q28";
 const LAB_WORD = "lunch";
 const CLASS_WORD = "count";
 const SCREENS = ["intro", "p1a", "p1b", "p1c", "p2a", "p2b", "p2c", "end"];
-const GATED = ["p1c", "p2b", "p2c"];
-const ENV = { p1c: "checkpoint 1", p2b: "checkpoint 2", p2c: "checkpoint 3" };
+const GATED = ["p2c"];
+const ENV = { p2c: "the checkpoint" };
 /* Teacher key: row = last digit of the group code, column = checkpoint. All passwords are keywords of quantitative research. */
 const WORDS = [["variable", "sample", "mean"], ["hypothesis", "population", "median"], ["validity", "survey", "variance"], ["reliability", "scale", "correlation"], ["causality", "experiment", "regression"],
   ["measurement", "random", "outlier"], ["replication", "bias", "histogram"], ["indicator", "census", "scatter"], ["theory", "interval", "ratio"], ["deduction", "nominal", "ordinal"]];
@@ -294,12 +295,12 @@ function decodeCounts(text) {
   return v === 0n && validCounts(out) && encodeCounts(out) === s ? out : null;
 }
 const showCode = (code) => code.replace(/(.{3})(?=.)/g, "$1-");
-const TEXT = [2, 8, 9, 15, 16]; /* positions of the free-text answers */
+const TEXT = [2, 9, 16]; /* positions of the free-text answers */
 const LINK_BUDGET = 6000;
 const FIELDS = () => {
   const cc = S.cw ? "Shown on the big screen; the teacher keeps the counts" : "";
-  const f = [S.group, S.salt, S.a.p1diff, S.a.predA, S.a.predB, S.a.predC, S.a.predSure, cc, S.a.p1see, S.a.p1advice,
-    S.eye.map((i) => i + 1).join(" "), S.a.est == null ? "" : S.a.est, S.a.close, S.a.closeSure, S.draws.map((d) => d.mean).join(" "), S.a.p2see, S.a.p2compare, S.a.method, S.a.methodSure,
+  const f = [S.group, S.salt, S.a.p1diff, S.a.predA, S.a.predB, S.a.predC, S.a.predSure, cc, "", S.a.p1advice,
+    "", S.a.est == null ? "" : S.a.est, S.a.close, S.a.closeSure, S.draws.map((d) => d.mean).join(" "), "", S.a.p2compare, S.a.method, S.a.methodSure,
     minutes("p1a", "p2a"), minutes("p2a", "end"), seconds("p1a", "fetch-p1c"), seconds("p2a", "fetch-p2b"), seconds("fetch-p1c", "opened-p1c"), seconds("fetch-p2b", "opened-p2b"), seconds("fetch-p2c", "opened-p2c"),
     (S.tries.p1c || 0) + (S.tries.p2b || 0) + (S.tries.p2c || 0)].map(clean);
   const size = () => f.reduce((n, v) => n + encodeURIComponent(v).length, 0);
@@ -348,6 +349,21 @@ function slipView() { /* survey page only: the participant's own answers */
   const rows = surveyItems(S.form).map((it, n) => `<tr><td>${n + 1}. ${it.q}</td><td><b>${esc(S.sv[it.k])}</b>${it.extra ? "<br>at least " + esc(S.sv.times) + " times a month" : ""}</td></tr>`).join("");
   return `<div class="recap-wrap"><table class="recap"><tbody>${rows}</tbody></table></div><p class="small" style="text-align:right">LS-${S.form}</p>`;
 }
+function surveyFields() { const A = S.form === 1; return ["LS-" + S.form, S.sv.price === (A ? "Yes" : "Too high") ? "yes" : "no", (A ? S.sv.screen === SCALE_LOW[5] : S.sv.screen !== SCALE_HIGH[0]) ? "yes" : "no", String(S.sv.overall)]; }
+function surveyLink() {
+  if (!SURVEY_FORM_URL) return "";
+  const f = surveyFields(), [base, query] = SURVEY_FORM_URL.split("?");
+  return base + "?" + (query || "").split("&").map((p) => { const i = p.indexOf("="); if (i < 0) return p; const m = decodeURIComponent(p.slice(i + 1)).match(/^("?)Q(\d+)("?)$/); return m && f[m[2] - 1] !== undefined ? p.slice(0, i + 1) + encodeURIComponent(m[1] + f[m[2] - 1] + m[3]) : p; }).join("&");
+}
+function surveyCounts(text) { /* facilitator: rows of the survey Form's Excel file -> the eight class counts */
+  const c = { n1: 0, n2: 0, a1: 0, a2: 0, b1: 0, b2: 0, c1: 0, c2: 0 }, yn = (v) => /^(yes|no)$/i.test(v || "");
+  String(text).split(/\r?\n/).forEach((line) => {
+    const row = line.split("\t").map((x) => x.trim().replace(/^"|"$/g, ""));
+    const i = row.findIndex((x, k) => /^LS-[12]$/i.test(x) && yn(row[k + 1]) && yn(row[k + 2]) && /^[1-7]$/.test(row[k + 3] || "")); if (i < 0) return;
+    const f = row[i].slice(-1); c["n" + f]++; if (/^yes$/i.test(row[i + 1])) c["a" + f]++; if (/^yes$/i.test(row[i + 2])) c["b" + f]++; if (Number(row[i + 3]) <= 4) c["c" + f]++;
+  });
+  return c.n1 + c.n2 ? c : null;
+}
 function standView() { /* survey page only: what this participant does at each of the teacher's four calls */
   const A = S.form === 1, a = S.sv.price === (A ? "Yes" : "Too high"), b = A ? S.sv.screen === SCALE_LOW[5] : S.sv.screen !== SCALE_HIGH[0], c = Number(S.sv.overall) <= 4;
   const act = (on, yes, no) => `<span class="${on ? "do" : ""}">${on ? yes : no}</span>`;
@@ -395,7 +411,7 @@ function countBars() { return ccOk() ? barsFor(S.cc, true) : ""; }
 let JUSTREV = false;
 function firmGrid(mode) { /* "pick": the scribe chooses ten firms to phone; "show": read only; "calls": the group's ten and every lottery draw have been phoned, the latest draw is framed */
   const last = S.draws.length ? S.draws[S.draws.length - 1].idx : [], known = new Set(mode === "calls" ? S.eye.concat(...S.draws.map((d) => d.idx)) : []);
-  const label = mode === "pick" ? " Tap ten white firms to phone; tap again to undo." : mode === "calls" ? " AI = uses AI. no = does not. Thick frame: your ten calls. Red frame: the latest lottery." : "";
+  const label = mode === "pick" ? " Tap ten white firms to phone; tap again to undo." : mode === "calls" ? " AI = uses AI. no = does not. Red frame: the latest lottery." : "";
   return `<div class="table-top"><p class="rowlabel">The 100 firms on the list. Yellow with ✉ = answered the email survey (${N_ANS} firms). White = stayed silent (${N_SIL} firms).${label}</p><div class="receipts">${FIRMS.map((i) => {
     const k = known.has(i), mine = S.eye.includes(i);
     const cls = (ANSW(i) ? " ans" : "") + (mode !== "calls" && mine ? " on" : "") + (k ? (USES(i) ? " yes" : " no") : "") + (mode === "calls" && mine ? " mine" : "") + (mode === "calls" && last.includes(i) ? " drawn" : "");
@@ -419,7 +435,7 @@ function truthReveal(shown) { /* checkpoint 3: first the 38 answers, then one bu
 function numberLine(showTruth) { /* 0 to 100%: the 38 answers, the group's ten calls, its lotteries and, at the end, all 100 firms. Lines are labelled in the picture; the two marks have a legend with the same shape and colour. */
   const X = (v) => 22 + v * 2.96, BASE = 132, R = 6, seen = {};
   const dots = S.draws.map((d) => { const l = (seen[d.mean] = (seen[d.mean] || 0) + 1) - 1; return `<circle cx="${X(d.mean)}" cy="${BASE - R - 1 - l * 13}" r="${R}" fill="var(--accent)"><title>Estimate after a lottery: ${d.mean}%</title></circle>`; }).join("");
-  const own = S.eye.length === 10 && !follower() && S.at >= SCREENS.indexOf("p2b");
+  const own = false;
   const oy = own ? BASE - 8 - (seen[ownEst()] || 0) * 13 : 0, ox = own ? X(ownEst()) : 0;
   const diamond = (x, y, s) => `<path d="M${x} ${y - s} L${x + s} ${y} L${x} ${y + s} L${x - s} ${y} Z" fill="var(--note-line)" stroke="var(--ink)" stroke-width="1.5"/>`;
   const ticks = [0, 25, 50, 75, 100].map((v) => `<line x1="${X(v)}" y1="${BASE}" x2="${X(v)}" y2="${BASE + 4}" stroke="var(--muted)"/><text x="${X(v)}" y="${BASE + 17}" text-anchor="middle" fill="var(--muted)">${v}%</text>`).join("");
@@ -432,19 +448,17 @@ function numberLine(showTruth) { /* 0 to 100%: the 38 answers, the group's ten c
       <span style="white-space:nowrap"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px"><circle cx="7" cy="7" r="6" fill="var(--accent)"/></svg> blue dot = estimate with one lottery of ten silent firms</span>
       ${own ? `<span style="white-space:nowrap"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-3px">${diamond(8, 8, 6.5)}</svg> yellow diamond = estimate with your own ten calls</span>` : ""}</figcaption></figure>`;
 }
-function ownRead() { /* shown after checkpoint 3: reads the group's own numbers, whatever they are */
-  if (S.eye.length !== 10 || !S.draws.length) return "";
-  const ms = S.draws.map((d) => d.mean), lo = Math.min(...ms), hi = Math.max(...ms), est = Number(S.a.est), own = ownEst();
+function ownRead() { /* shown after the checkpoint: the group's own numbers against the truth */
+  if (!S.draws.length) return "";
+  const ms = S.draws.map((d) => d.mean), lo = Math.min(...ms), hi = Math.max(...ms), est = Number(S.a.est);
   const off = (v) => { const d = v - TRUE_MEAN; return d === 0 ? "exactly right" : Math.abs(d) + " too " + (d > 0 ? "high" : "low"); };
   const row = (name, v, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${name}</td><td><b>${v}%</b></td><td>${off(v)}</td></tr>`;
   return `<div class="card stack"><h3 style="margin:0">How to read your numbers</h3>
     <div class="recap-wrap"><table class="recap readtable"><thead><tr><th>Where the number comes from</th><th>Share of the 100 firms that use AI</th><th>Against the true ${TRUE_MEAN}%</th></tr></thead><tbody>
-    ${row("The " + N_ANS + " answers alone", CLAIM, "hotrow")}${isNaN(est) ? "" : row("Your estimate before any calls", est)}${row("The answers + your own ten calls", own)}${S.draws.map((d, k) => row("The answers + lottery " + (k + 1), d.mean)).join("")}</tbody></table></div>
-    <p><b>1. The missing information was in the silent firms.</b> Every row with ten calls is closer to ${TRUE_MEAN}% than the ${N_ANS} answers alone${[own].concat(ms).every((v) => Math.abs(v - TRUE_MEAN) < CLAIM - TRUE_MEAN) ? "" : ", or nearly every row"}. Ten calls to firms that had not answered did more than 1,000 more answers of the same kind would do.</p>
-    <p><b>2. The lotteries do not agree with each other.</b> Yours run from ${lo}% to ${hi}%. Nothing changed but which ten firms chance picked. This is <b>sampling error</b>: it goes both ways, above and below, and it shrinks with more calls.</p>
-    <p><b>3. The ${N_ANS} answers were wrong in one direction.</b> ${CLAIM - TRUE_MEAN} points too high, and more answers of the same kind would stay too high. This is <b>non-response bias</b>: it does not shrink with more answers.</p>
-    <p><b>4. Your own ten or the lottery?</b> Your own ten gave ${own}%. A choice made by hand can lean without anyone noticing, and nobody can check it afterwards. A lottery cannot lean.</p>
-    ${isNaN(est) || Math.abs(est - CLAIM) >= Math.abs(est - TRUE_MEAN) ? "" : `<p><b>5. Your first estimate, ${est}, stayed close to ${CLAIM}.</b> A number that is given first tends to pull later guesses towards it.</p>`}</div>`;
+    ${row("The " + N_ANS + " answers alone", CLAIM, "hotrow")}${isNaN(est) ? "" : row("Your estimate before any calls", est)}${S.draws.map((d, k) => row("The answers + lottery " + (k + 1), d.mean)).join("")}</tbody></table></div>
+    <p><b>The ${N_ANS} answers were wrong in one direction:</b> ${CLAIM - TRUE_MEAN} points too high, and more answers of the same kind would stay too high. This is <b>non-response bias</b>.</p>
+    <p><b>The lotteries do not agree with each other:</b> yours run from ${lo}% to ${hi}%, above and below ${TRUE_MEAN}%. This is <b>sampling error</b>. More calls make it smaller.</p>
+    ${isNaN(est) || Math.abs(est - CLAIM) >= Math.abs(est - TRUE_MEAN) ? "" : `<p><b>Your first estimate, ${est}, stayed close to ${CLAIM}.</b> A number that is given first tends to pull later guesses towards it.</p>`}</div>`;
 }
 function addUp(y, who) { /* the 38 answers and ten calls to silent firms, put together step by step */
   const r = Math.round(PER_CALL * y), pc = y * 10;
@@ -452,15 +466,15 @@ function addUp(y, who) { /* the 38 answers and ten calls to silent firms, put to
     <tr><td><b>1.</b> ${who}</td><td><b>${y} of 10</b> use AI</td><td class="small">that is ${pc}% of the firms you phoned</td></tr>
     <tr><td><b>2.</b> The ${N_SIL} silent firms</td><td>estimate: <b>${r} of ${N_SIL}</b> use AI</td><td class="small">you phoned only 10 of the ${N_SIL}. If the other ${N_SIL - 10} are like your ten: ${pc}% of ${N_SIL} ≈ ${r}</td></tr>
     <tr><td><b>3.</b> The ${N_ANS} firms that answered</td><td><b>${ANS_YES} of ${N_ANS}</b> use AI</td><td class="small">known from the survey</td></tr>
-    <tr><td><b>4. All 100 firms</b></td><td>estimate: <b>${ANS_YES + r} of 100</b> use AI (<b>${ANS_YES + r}%</b>)</td><td class="small">${r} + ${ANS_YES} = ${ANS_YES + r}</td></tr></tbody></table></div><p class="small">Lines 2 and 4 are estimates. What all 100 firms say comes at checkpoint 3.</p>`;
+    <tr><td><b>4. All 100 firms</b></td><td>estimate: <b>${ANS_YES + r} of 100</b> use AI (<b>${ANS_YES + r}%</b>)</td><td class="small">${r} + ${ANS_YES} = ${ANS_YES + r}</td></tr></tbody></table></div><p class="small">Lines 2 and 4 are estimates. What all 100 firms say comes after the checkpoint.</p>`;
 }
 function estBar(r) { /* 0 to 100 firms: the 30 known from the survey, then the silent firms estimated from ten calls */
   return `<svg class="estbar" viewBox="0 0 200 14" role="img" aria-label="${ANS_YES} known from the survey plus ${r} estimated: ${ANS_YES + r} of 100"><rect x="0" y="1" width="200" height="12" fill="none" stroke="var(--muted)" stroke-width=".8"/><rect x="0" y="1" width="${ANS_YES * 2}" height="12" fill="var(--ink)"/><rect x="${ANS_YES * 2}" y="1" width="${r * 2}" height="12" fill="var(--accent)"/></svg>`;
 }
 function estTable() { /* one row for each set of ten calls: the group's own ten, then every lottery, all worked out the same way */
   const row = (who, y, last) => { const r = Math.round(PER_CALL * y); return `<tr${last ? ' class="latest"' : ""}><td>${who}</td><td><b>${y} of 10</b> (${y * 10}%)</td><td>${y * 10}% of ${N_SIL} ≈ <b>${r}</b></td><td>${r} + ${ANS_YES} = <b>${ANS_YES + r}%</b>${estBar(r)}</td></tr>`; };
-  return `<div class="recap-wrap"><table class="recap esttable"><thead><tr><th>Who chose the ten silent firms</th><th>A. Of the ten phoned, use AI</th><th>B. So, of all ${N_SIL} silent firms</th><th>C. Add the ${ANS_YES} AI users among the ${N_ANS} answers: estimate for all 100</th></tr></thead><tbody>
-    ${row("You", S.eye.filter(USES).length, false)}${S.draws.map((d, k) => row("Lottery " + (k + 1), d.y, k === S.draws.length - 1 && S.draws.length < 5)).join("")}</tbody></table></div>
+  return `<div class="recap-wrap"><table class="recap esttable"><thead><tr><th>Ten silent firms chosen by</th><th>A. Of the ten phoned, use AI</th><th>B. So, of all ${N_SIL} silent firms</th><th>C. Add the ${ANS_YES} AI users among the ${N_ANS} answers: estimate for all 100</th></tr></thead><tbody>
+    ${S.draws.map((d, k) => row("Lottery " + (k + 1), d.y, false)).join("")}</tbody></table></div>
     <p class="small"><svg width="14" height="12" viewBox="0 0 14 12" style="vertical-align:-1px"><rect width="14" height="12" fill="var(--ink)"/></svg> dark = the ${ANS_YES} AI users known from the survey · <svg width="14" height="12" viewBox="0 0 14 12" style="vertical-align:-1px"><rect width="14" height="12" fill="var(--accent)"/></svg> blue = AI users among the silent firms, estimated from ten calls · the full bar = 100 firms</p>`;
 }
 function lotteryChart() { /* 100 lotteries of ten silent firms: the estimate for all 100 firms that each one gives (exact chances, rounded) */
@@ -487,9 +501,9 @@ function lesson2() { /* last screen only, after both parts are locked */
 function notesText() {
   const A = S.a;
   return ["The Lunch Survey, Session 2: " + S.group, "", "PART 1: the two forms", "Differences we found: " + (A.p1diff || ""), "Our predictions: prices " + (A.predA || "") + "; screen time " + (A.predB || "") + "; satisfaction " + (A.predC || "") + " (" + (A.predSure == null ? "" : A.predSure) + "% sure)",
-    S.cw ? "Class count: shown on the big screen" : "", "What we saw: " + (A.p1see || ""), "Our advice to the owner: " + (A.p1advice || ""), "",
-    "PART 2: eight in ten", "Our first advice on the sentence: " + (A.close || "") + " (" + (A.closeSure == null ? "" : A.closeSure) + "% sure)", "Our estimate: " + (A.est == null ? "" : A.est) + " of the 100 firms use AI", "Our ten calls to silent firms: " + (S.eye.length === 10 ? S.eye.filter(USES).length + " of 10 use AI, so our estimate for all 100 firms was " + ownEst() + "%" : ""), "Our estimates after the five lotteries: " + S.draws.map((d) => d.mean + "%").join(", "), "The " + N_ANS + " answers: " + CLAIM + "%. All 100 firms: " + TRUE_MEAN + "%",
-    "What we saw: " + (A.p2see || ""), "Why AI users answered more often: " + (A.p2compare || ""), "Our advice: " + (A.method || "") + " (" + (A.methodSure == null ? "" : A.methodSure) + "% sure)"].join("\n");
+    S.cw ? "Class count: shown on the big screen" : "", "Our advice to the owner: " + (A.p1advice || ""), "",
+    "PART 2: eight in ten", "Our first advice on the sentence: " + (A.close || "") + " (" + (A.closeSure == null ? "" : A.closeSure) + "% sure)", "Our estimate: " + (A.est == null ? "" : A.est) + " of the 100 firms use AI", "Our estimates after the five lotteries: " + S.draws.map((d) => d.mean + "%").join(", "), "The " + N_ANS + " answers: " + CLAIM + "%. All 100 firms: " + TRUE_MEAN + "%",
+    "Why AI users answered more often: " + (A.p2compare || ""), "Our advice: " + (A.method || "") + " (" + (A.methodSure == null ? "" : A.methodSure) + "% sure)"].join("\n");
 }
 
 /* ---------- screens ---------- */
@@ -506,8 +520,9 @@ const view = {
   receipt: () => ({ where: "Lunch survey", html: `
     <h1>Thank you</h1>
     <p>Your answers are kept on this phone. <b>Keep this page open, or take a screenshot now:</b> you will look at your answers again in the lab, later today.</p>
+    ${surveyLink() ? `<div class="card stack"><h2>One last step: send your answers</h2><p>Anonymous. The class result is shown in the lab.</p><a class="go" href="${esc(surveyLink())}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Send my answers</a><p class="small">A form opens with your answers filled in. Press <b>Submit</b> there, then come back to this page.</p></div>` : ""}
     <div class="card stack"><h2>My survey slip</h2>${slipView()}</div>
-    <details class="slip"><summary>In the lab: the class count. Open this when your teacher says so</summary><div class="stack" style="margin-top:10px">${standView()}</div></details>` }),
+    <details class="slip"><summary>Only if your teacher counts the class by hand: when to stand up</summary><div class="stack" style="margin-top:10px">${standView()}</div></details>` }),
   intro: () => ({ where: "Start", html: `
     <h1>The Lunch Survey</h1>
     <p>Work as a group of four or five. <b>One device writes and sends</b> the group's answers: a laptop is best. Everyone keeps their own phone next to them, open on the survey page with "My survey slip". Talk first, then write.</p>
@@ -515,7 +530,7 @@ const view = {
       <h2>Is this the device that writes for your group?</h2>
       <div><label for="group">Yes: choose a name for your group</label><input id="group" type="text" maxlength="40" value="${esc(S.group)}" placeholder="Your own choice" autocomplete="off"><p class="hint">An idea: build the name from the first letters of everyone's first names.</p></div>
       <button class="go" data-start="scribe" disabled>Start our group's case file</button>
-      <p class="hint">The lab has checkpoints. At each one, your group's answers are locked and one of you fetches a password from a teacher. The password opens the next step. One case file per group is accepted.</p>
+      <p class="hint">The lab has two stops. In Part 1 the whole class gets one word from the teacher. In Part 2 there is one checkpoint: your answers are locked and one of you fetches a password from a teacher. One case file per group is accepted.</p>
     </div>
     <div class="card stack">
       <h2>No: I am following along</h2>
@@ -540,28 +555,25 @@ const view = {
     <p class="step">Step 2. For each line, which form do you expect to have a higher percentage of agreement with the statement?</p>
     ${ROWS.map(([q, pk, label, how]) => choiceQ(pk, label, PRED)).join("")}
     ${sureQ("predSure", "How sure are you about your three predictions, from 0 to 100%?")}
-    <button class="go" data-next disabled>Lock our predictions and go to checkpoint 1</button>
+    <button class="go" data-next disabled>Lock our predictions and go to the class count</button>
     ${follower() ? "" : '<p class="hint">After this you cannot change what you wrote in steps 1 and 2.</p>'}
     <details><summary>Show the two forms again</summary>${bothForms()}</details>`,
     ready: () => S.a.predA && S.a.predB && S.a.predC && S.a.predSure != null }),
 
-  p1c: () => ({ where: "Part 1, steps 3 to 5", html: `
-    <h2>Part 1. Checkpoint 1</h2>
-    <div class="envelope stack"><div class="tag">Checkpoint 1: the class count</div>
-      <p>Your teacher now counts the class, one form at a time. Take your phone: on the survey page, open "In the lab: the class count". It tells you when to stand up.</p>
-      <p>When the count is done, your teacher shows the class result on the big screen and gives the whole class one word.</p></div>
+  p1c: () => ({ where: "Part 1, steps 3 and 4", html: `
+    <h2>Part 1. The class count</h2>
+    <div class="envelope stack"><div class="tag">The class count</div>
+      <p>Your predictions are locked. Your teacher now puts the class result on the big screen: for each line, the share on form LS-1 and on form LS-2. Then the whole class gets one word.</p></div>
     <p class="step">Step 3. When the count is done, look at the class result on the big screen.${follower() ? "" : " Type the class word here to continue."}</p>
-    ${RO || follower() ? "" : S.cw ? `<div class="locked"><b>Class word accepted</b>The class result is on the big screen. Use it for steps 4 and 5.</div>` : `<div class="card stack"><label for="classcode">Class word from your teacher</label><input id="classcode" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false">
+    ${RO || follower() ? "" : S.cw ? `<div class="locked"><b>Class word accepted</b>The class result is on the big screen. Use it for step 4.</div>` : `<div class="card stack"><label for="classcode">Class word from your teacher</label><input id="classcode" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false">
       <button class="go" data-classcode disabled>Continue</button><p class="small" id="ccmsg" role="status"></p></div>`}
-    ${S.cw || RO || follower() ? `<p class="step">Step 4. Look at the shares on the two forms, on the big screen.</p>
-    ${textQ("p1see", "What do you see? If the two forms differ, what do you think produced the difference? If they do not, what could explain that?")}
-    <p class="step">Step 5. A restaurant owner near campus wants to print form LS-1 and hand it to 500 of her guests next week.</p>
+    ${S.cw || RO || follower() ? `<p class="step">Step 4. Look at the shares on the two forms, on the big screen. A restaurant owner near campus wants to print form LS-1 and hand it to 500 of her guests next week.</p>
     <details class="slip" data-ls1><summary>Show form LS-1</summary><div style="margin-top:10px">${formView(1, false)}</div></details>
-    ${textQ("p1advice", "What do you advise her?")}
-    <button class="go" data-next disabled>Lock our answers and start Part 2</button>` : `<div class="locked"><b>Steps 4 and 5 open after the class word</b>They are about the class result, so they wait until it is on the big screen.</div>`}`,
-    ready: () => S.cw && filled("p1see") && filled("p1advice") }),
+    ${textQ("p1advice", "What do you advise her, and why?")}
+    <button class="go" data-next disabled>Lock our answer and start Part 2</button>` : `<div class="locked"><b>Step 4 opens after the class word</b>It is about the class result, so it waits until that is on the big screen.</div>`}`,
+    ready: () => S.cw && filled("p1advice") }),
 
-  p2a: () => ({ where: "Part 2, steps 1 to 3", html: `
+  p2a: () => ({ where: "Part 2, steps 1 and 2", html: `
     ${star("Part 1 is closed", "First milestone reached. One more part to go.", 1)}
     <h1>Part 2. Eight in ten</h1>
     <p>You are the opponents at a master's thesis seminar. Maja and Arvid present their result.</p>
@@ -572,38 +584,34 @@ const view = {
     <p class="step">Step 2. Think about all 100 firms on the list, not only the ${N_ANS} that answered.</p>
     ${RO || follower() ? `<div class="locked"><b>Our estimate: how many of the 100 firms use AI</b>${follower() ? "Your scribe types the number. Agree on it together." : esc(S.a.est == null ? "" : S.a.est) + " of 100"}</div>`
       : `<div><label for="est">Your estimate: how many of the 100 firms use AI in their daily operations?</label><input id="est" type="text" inputmode="numeric" maxlength="3" autocomplete="off" style="max-width:8rem" value="${esc(S.a.est == null ? "" : S.a.est)}" placeholder="0 to 100"></div>`}
-    <p class="step">Step 3. The ${N_ANS} answers are in. Before the seminar ends you may phone ten of the ${N_SIL} silent firms and add what they say. Choose the ten.</p>
-    ${firmGrid(follower() || RO ? "show" : "pick")}
-    ${follower() ? `<div class="locked"><b>Your scribe taps the ten firms</b>Decide together whom to phone.</div>` : `<div class="stats"><div class="stat" id="eyeout">Chosen: <b>${S.eye.length} of 10</b></div></div>`}
-    <button class="go" data-next disabled>Lock our answers and go to checkpoint 2</button>
-    ${follower() ? "" : '<p class="hint">After this you cannot change your advice, your estimate or your ten firms.</p>'}`,
-    ready: () => S.a.close && S.a.closeSure != null && S.a.est != null && S.a.est !== "" && S.eye.length === 10 }),
+    <button class="go" data-next disabled>Lock our answers and phone the silent firms</button>
+    ${follower() ? "" : '<p class="hint">After this you cannot change your advice or your estimate.</p>'}`,
+    ready: () => S.a.close && S.a.closeSure != null && S.a.est != null && S.a.est !== "" }),
 
-  p2b: () => ({ where: "Part 2, step 4", html: `
-    <h2>Part 2. Checkpoint 2</h2>
-    <div class="envelope stack"><div class="tag">Checkpoint 2: the phone calls</div>
-      <p>You phoned your ten silent firms. <b>${S.eye.filter(USES).length} of the 10</b> use AI. Your ten stand for all ${N_SIL} silent firms. Step by step:</p>
-      ${follower() ? "" : addUp(S.eye.filter(USES).length, "Your ten calls")}
-      <p>You chose your ten yourselves. Now <b>let chance choose</b>: a lottery draws ten of the same ${N_SIL} silent firms. The ${N_ANS} firms that answered are never drawn: their answers are already in. Do it five times and compare with your own ten.</p></div>
+  p2b: () => ({ where: "Part 2, step 3", html: `
+    <h2>Part 2. Ten phone calls</h2>
+    <p class="step">Step 3. The ${N_ANS} answers are in. Before the seminar ends there is time to phone ten of the ${N_SIL} silent firms and add what they say. A lottery chooses the ten.</p>
+    <p>The ${N_ANS} firms that answered are never drawn: their answers are already in.</p>
     ${firmGrid(follower() ? "show" : "calls")}
-    ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the five lotteries on your scribe's screen.</div>` : `<div class="stack"><div class="choices">${RO || S.draws.length >= 5 ? "" : `<button class="go" data-draw>Phone ten silent firms chosen by lottery (${S.draws.length + 1} of 5)</button>`}</div>
-      ${estTable()}${numberLine(false)}</div>`}
-    ${RO || follower() || S.draws.length >= 5 ? `<p class="step">Step 4. Look at your six estimates (column C) next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>
-    ${textQ("p2see", "What do you see?")}` : `<div class="locked"><b>Step 4 opens after the fifth lottery</b>${S.draws.length} of 5 lotteries done. Press the lottery button ${5 - S.draws.length} more time${5 - S.draws.length === 1 ? "" : "s"}.</div>`}
-    <button class="go" data-next disabled>Lock our answer and go to checkpoint 3</button>`,
-    ready: () => S.draws.length >= 5 && filled("p2see") }),
+    ${follower() ? `<div class="locked"><b>Your scribe draws</b>Watch the lotteries on your scribe's screen.</div>` : `<div class="stack">
+      ${RO || S.draws.length ? "" : `<div class="choices"><button class="go" data-draw>Phone ten silent firms chosen by lottery</button></div>`}
+      ${S.draws.length ? `<p>The lottery chose ten silent firms. <b>${S.draws[0].y} of the 10</b> use AI. The ten stand for all ${N_SIL} silent firms. Step by step:</p>${addUp(S.draws[0].y, "The ten calls")}` : ""}
+      ${S.draws.length && S.draws.length < 5 && !RO ? `<p>One lottery is one roll of the dice. <b>Do it four more times</b> to see how much the estimate moves.</p><div class="choices"><button class="go" data-draw4>Run four more lotteries</button></div>` : ""}
+      ${S.draws.length >= 5 ? `${estTable()}${numberLine(false)}<p>Look at your five estimates (column C) next to the ${CLAIM}% of the ${N_ANS} answers alone.</p>` : ""}</div>`}
+    <button class="go" data-next disabled>Lock and go to the checkpoint</button>`,
+    ready: () => S.draws.length >= 5 }),
 
-  p2c: () => ({ where: "Part 2, steps 5 and 6", html: `
-    <h2>Part 2. Checkpoint 3</h2>
-    <div class="envelope stack"><div class="tag">Checkpoint 3: all 100 firms</div>${truthReveal()}</div>
+  p2c: () => ({ where: "Part 2, steps 4 and 5", html: `
+    <h2>Part 2. All 100 firms</h2>
+    <div class="envelope stack"><div class="tag">The checkpoint: all 100 firms</div>${truthReveal()}</div>
     ${S.rev || RO || follower() ? `${follower() ? "" : `${numberLine(true)}${ownRead()}`}
-    <p class="step">Step 5. The ${N_ANS} answers said ${CLAIM}%. All 100 firms say ${TRUE_MEAN}%.</p>
+    <p class="step">Step 4. The ${N_ANS} answers said ${CLAIM}%. All 100 firms say ${TRUE_MEAN}%.</p>
     <p>Look at board 2. Each group wrote two numbers: (1) its estimate <b>before the calls</b>, when it knew only the ${N_ANS} answers, and (2) its estimate <b>after the first lottery</b>. Which column is closer to ${TRUE_MEAN}?</p>
     ${textQ("p2compare", "Two of three AI users answered the survey, but only one of seven non-users. Why do you think that is?")}
-    <p class="step">Step 6. Next, Maja and Arvid run the same survey in another industry: 100 new firms. They expect about 40 answers again. This time there is no funding to phone every silent firm.</p>
+    <p class="step">Step 5. Next, Maja and Arvid run the same survey in another industry: 100 new firms. They expect about 40 answers again. This time there is no funding to phone every silent firm.</p>
     ${choiceQ("method", "What do you advise them to plan for?", METHODS)}
     ${sureQ("methodSure", "How sure are you, from 0 to 100%?")}
-    <button class="go" data-next disabled>Lock our advice and finish</button>` : `<div class="locked"><b>Steps 5 and 6 open after the silent firms</b>Press the button above first.</div>`}`,
+    <button class="go" data-next disabled>Lock our advice and finish</button>` : `<div class="locked"><b>Steps 4 and 5 open after the silent firms</b>Press the button above first.</div>`}`,
     ready: () => !!S.rev && filled("p2compare") && S.a.method && S.a.methodSure != null }),
 
   pickup: () => {
@@ -613,15 +621,15 @@ const view = {
     <p>Your group's answers are locked on your scribe's device. One of you fetches the password from a teacher. Only your scribe's device can type it.</p>
     <div class="card stack"><label for="gate">When ${ENV[nxt]} is open, your scribe's screen shows a screen code. Type it here.</label><input id="gate" type="text" inputmode="numeric" maxlength="4" placeholder="4 digits" autocomplete="off">
       <button class="go" data-gate disabled>Open ${ENV[nxt]}</button><p class="small" id="gatemsg" role="status"></p></div>` };
-    const ours = nxt === "p1c" ? `<p>Our predictions. Lunch prices: <b>${esc(S.a.predA)}</b>. Screen time: <b>${esc(S.a.predB)}</b>. Satisfaction: <b>${esc(S.a.predC)}</b>. ${S.a.predSure}% sure.</p>` : nxt === "p2b" ? `<p>Our estimate: <b>${esc(S.a.est)} of the 100 firms</b> use AI.</p>` : `<p>Our estimate after the first lottery: <b>${S.draws.length ? S.draws[0].mean : ""} of the 100 firms</b> use AI.</p>`;
-    const tell = nxt === "p1c" ? "writes your group's three predictions on the board, one for each line (LS-1, same or LS-2), and how sure you are" : nxt === "p2b" ? "writes your group's estimate on the board: how many of the 100 firms use AI" : "writes on the board your estimate for all 100 firms after the first lottery";
+    const ours = `<p>Our estimate before the calls: <b>${esc(S.a.est)} of the 100 firms</b> use AI.<br>Our estimate after the first lottery: <b>${S.draws.length ? S.draws[0].mean : ""} of the 100 firms</b>.</p>`;
+    const tell = "writes these two numbers on the board, next to your group's name";
     return { where: "Checkpoint", html: `
-    <h1>Fetch ${ENV[nxt]}</h1>
-    <p>Your answers so far are locked. The next checkpoint opens with a password that only a teacher has.</p>
+    <h1>The checkpoint</h1>
+    <p>Your answers so far are locked. The checkpoint opens with a password that only a teacher has.</p>
     <div class="envelope stack"><div class="tag">Take this to a teacher</div>
-      <p style="font-size:22px;font-family:var(--display)">Group code <b>${esc(S.salt)}</b> · ${ENV[nxt]}</p>
+      <p style="font-size:22px;font-family:var(--display)">Group code <b>${esc(S.salt)}</b></p>
       ${ours}
-      <p><b>One</b> of you walks to the board and ${tell}. Then say the group code and the checkpoint to a teacher. The teacher gives you a password: one word. Remember it and bring it back.</p></div>
+      <p><b>One</b> of you walks to the board and ${tell}. Then say the group code to a teacher. The teacher gives you a password: one word. Remember it and bring it back.</p></div>
     <div class="card stack"><label for="pw">Password for ${ENV[nxt]}</label><input id="pw" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="one word">
       <button class="go" data-open disabled>Open ${ENV[nxt]}</button><p class="small" id="pwmsg" role="status"></p></div>` };
   },
@@ -648,16 +656,16 @@ const view = {
     <h1>Your case file</h1>
     <p>${esc(S.group)}: keep this screen open. Your teacher will ask what each group found.</p>
     <div class="card recap-wrap"><table class="recap"><thead><tr><th></th><th>Before the checkpoint</th><th>After the checkpoint</th></tr></thead><tbody>
-      <tr><td><b>Part 1: the opinion question about lunch prices</b></td><td>We predicted: ${esc(S.a.predA)}<br><span class="small">${S.a.predSure}% sure about our three predictions</span></td><td>${S.a.p1see ? "We saw: " + esc(S.a.p1see) : ""}</td></tr>
-      <tr><td><b>Part 2: eight in ten</b></td><td>Our estimate: ${esc(S.a.est)} of 100 use AI<br><span class="small">Our advice on the sentence: ${esc(S.a.close)} (${S.a.closeSure}% sure)</span></td><td>All 100 firms: ${TRUE_MEAN} use AI<br><span class="small">Our ten calls: ${eyeMean() / 10} of 10. Our lotteries: ${S.draws.map((d) => d.mean / 10).join(", ")} of 10</span></td></tr></tbody></table></div>
+      <tr><td><b>Part 1: the opinion question about lunch prices</b></td><td>We predicted: ${esc(S.a.predA)}<br><span class="small">${S.a.predSure}% sure about our three predictions</span></td><td>${S.a.p1advice ? "Our advice to the owner: " + esc(S.a.p1advice) : ""}</td></tr>
+      <tr><td><b>Part 2: eight in ten</b></td><td>Our estimate: ${esc(S.a.est)} of 100 use AI<br><span class="small">Our advice on the sentence: ${esc(S.a.close)} (${S.a.closeSure}% sure)</span></td><td>All 100 firms: ${TRUE_MEAN} use AI<br><span class="small">Our five lottery estimates: ${S.draws.map((d) => d.mean + "%").join(", ")}</span></td></tr></tbody></table></div>
     ${send}
     ${prompts}
     ${countBars()}
     ${numberLine(true)}
     <div class="card stack"><h2>Share your notes with the whole group</h2><p>Copy the group's notes and paste them into your group's chat, so that everyone has what you wrote.</p><button class="go secondary" data-notes>Copy our notes</button><p class="small" id="notesmsg" role="status"></p></div>
     <details><summary>Your notes</summary><div class="stack" style="margin-top:10px">
-      ${lockedLine("Part 1, the differences you found", S.a.p1diff)}${lockedLine("Part 1, what you saw in the class count", S.a.p1see)}${lockedLine("Part 1, your advice to the owner", S.a.p1advice)}
-      ${lockedLine("Part 2, what you saw in the calls and the lotteries", S.a.p2see)}${lockedLine("Part 2, why AI users answered more often", S.a.p2compare)}${lockedLine("Part 2, your advice", (S.a.method || "") + " (" + S.a.methodSure + "% sure)")}</div></details>
+      ${lockedLine("Part 1, the differences you found", S.a.p1diff)}${lockedLine("Part 1, your advice to the owner", S.a.p1advice)}
+      ${lockedLine("Part 2, why AI users answered more often", S.a.p2compare)}${lockedLine("Part 2, your advice", (S.a.method || "") + " (" + S.a.methodSure + "% sure)")}</div></details>
     <details><summary>Start again with an empty case file</summary><p style="margin:10px 0">This deletes everything your group has written on this device. Your survey slip is kept.</p><button class="go secondary" data-rerole>Delete and start again</button></details>` };
   },
 };
@@ -776,22 +784,21 @@ const sketch = (heads, rows, cap) => `<div class="board"><table><tr>${heads.map(
 const tstep = (n, title, when, body) => `<div class="tstep"><div class="tnum">${n}</div><div class="tbody"><h3>${title}</h3><p class="twhen">${when}</p>${body}</div></div>`;
 const teacherKey = () => `<div class="card stack entrynote codes"><h2>Codes</h2>
   <div class="codewords"><span>Survey page, phones: <b>${atob("c3VydmV5")}</b></span><span>Lab page, laptops: <b>${LAB_WORD}</b></span><span>After the class count: <b>${CLASS_WORD}</b></span></div>
-  <div class="recap-wrap"><table class="recap keytable"><thead><tr><th>Group code ends in</th><th>Checkpoint 1</th><th>Checkpoint 2</th><th>Checkpoint 3</th></tr></thead><tbody>${WORDS.map((w, k) => `<tr><td><b>${k}</b></td><td>${w[0]}</td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join("")}</tbody></table></div>
-  <p class="small">Password: the row for the last digit of the group code, the column for the checkpoint.</p></div>
+  <div class="recap-wrap"><table class="recap keytable"><thead><tr><th>Group code ends in</th>${[0, 1, 2, 3, 4].map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody><tr><td><b>Password</b></td>${WORDS.slice(0, 5).map((w) => `<td>${w[0]}</td>`).join("")}</tr></tbody><thead><tr><th>Group code ends in</th>${[5, 6, 7, 8, 9].map((k) => `<th>${k}</th>`).join("")}</tr></thead><tbody><tr><td><b>Password</b></td>${WORDS.slice(5).map((w) => `<td>${w[0]}</td>`).join("")}</tr></tbody></table></div>
+  <p class="small">One checkpoint, in Part 2. Password: the column for the last digit of the group code.</p></div>
 <div class="card"><h2>What happens, in order</h2>
-  ${tstep(1, "The survey", "Start of the session, on the survey slide", `<p><b>Show:</b> ${SURVEY_ADDR}</p><p><b>Say:</b> "${atob("c3VydmV5")}"</p><p>Everyone answers alone on a phone, 2 to 3 minutes. Do not say that there are two forms.</p>`)}
-  ${tstep(2, "Start the lab", "Round 3, on the lab slide", `<p><b>Draw board 1</b> (empty; the groups fill it in):</p>${`<p class="boardtop">Board 1 · Which form gets the higher share? Write LS-1, LS-2 or same.</p>` + sketch(["Group", "Prices too high", "Screen time over 2½ h", "Satisfaction 4 or lower", "Sure (%)"], [["MASK", "LS-1", "LS-2", "same", "70"], ["TEAM", "LS-1", "same", "LS-1", "50"], ["…", "", "", "", ""]], "Write the question line above the table too. Grey rows are examples.")}
-    <p><b>Show:</b> ${LAB_ADDR}</p><p><b>Say:</b> "${LAB_WORD}"</p><p>Groups of four or five, one laptop. Every phone stays open on the survey slip.</p><p><b>First 2 to 3 minutes:</b> walk around. Each group needs one writer.</p>`)}
-  ${tstep(3, "Checkpoint 1", "Groups come forward one at a time, after about 8 minutes", `<p><b>The group's member writes</b> one row on board 1: the three predictions and how sure.</p><p><b>You give:</b> the password, column Checkpoint 1. No comment on the answers.</p>`)}
-  ${tstep(4, "The class count", "When every group has passed checkpoint 1", countSteps())}
-  ${tstep(5, "Draw board 2", "While the groups write, after the class count", `<p class="boardtop">Board 2 · How many of the 100 firms use AI?</p>` + sketch(["Group", "Before the calls", "After the first lottery"], [["MASK", "75", "42"], ["TEAM", "60", "49"], ["…", "", ""]], "Empty; the groups fill it in. Grey rows are examples."))}
-  ${tstep(6, "Checkpoint 2", "Groups come forward one at a time, in Part 2", `<p><b>The group's member writes</b> on board 2: the estimate, how many of the 100 firms use AI.</p><p><b>You give:</b> the password, column Checkpoint 2. No comment.</p>`)}
-  ${tstep(7, "Checkpoint 3", "A few minutes later, after the group's five lotteries", `<p><b>The group's member writes</b> on board 2: the estimate after the first lottery. The page shows the number.</p><p><b>You give:</b> the password, column Checkpoint 3. No comment.</p><p><b>What the groups then see</b> (checkpoint 3, after they press "Now hear the ${N_SIL} silent firms"):</p><div class="card stack mirror">${truthReveal(true)}</div>`)}
-  ${tstep(8, "End of the lab", "After 30 to 35 minutes", `<p>Each group sends its case file from the last page.</p><p><b>If asked whether an answer is right:</b> "Pass the checkpoint and see."</p><p><b>A group still in Part 1 after 18 minutes:</b> "Lock your answers and move on to Part 2."</p>`)}
-  ${tstep(9, "After the lab: the class results", "Before the reflection", `<p>In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p>
+  ${tstep(1, "The survey", "Start of the session, on the survey slide", `<p><b>Show:</b> ${SURVEY_ADDR}</p><p><b>Say:</b> "${atob("c3VydmV5")}"</p><p>Everyone answers alone on a phone, 2 to 3 minutes. Do not say that there are two forms.</p>${SURVEY_FORM_URL ? `<p><b>Then:</b> "Press Send my answers, and Submit in the form that opens." This replaces the count by hand.</p>` : `<p class="small">No survey Form is connected yet, so the class is counted by hand in step 3.</p>`}`)}
+  ${tstep(2, "Start the lab", "Round 3, on the lab slide", `<p><b>Show:</b> ${LAB_ADDR}</p><p><b>Say:</b> "${LAB_WORD}"</p><p>Groups of four or five, one laptop. Every phone stays open on the survey slip.</p><p><b>First 2 to 3 minutes:</b> walk around. Each group needs one writer.</p><p><b>No board and no password in Part 1.</b> The groups lock their three predictions on the page and wait for the class result.</p>`)}
+  ${tstep(3, "The class count", "About 6 minutes into the lab, when most groups have locked their predictions", `${SURVEY_FORM_URL ? `<p>In the survey Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below. The eight counts fill in by themselves.</p>
+    <label for="spaste">Paste the rows of the survey Form here</label><textarea id="spaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="smsg" role="status"></p>
+    <p class="small">If the Form did not work, count by hand: the eight steps below. If it worked, they are already filled in.</p>${countSteps()}` : countSteps()}`)}
+  ${tstep(4, "Draw board 2", "While the groups write their advice to the owner", `<p class="boardtop">Board · How many of the 100 firms use AI?</p>` + sketch(["Group", "Before the calls", "After the first lottery"], [["MASK", "75", "42"], ["TEAM", "60", "49"], ["…", "", ""]], "Empty; the groups fill it in. Grey rows are examples."))}
+  ${tstep(5, "The checkpoint", "Groups come forward one at a time, about 10 minutes into Part 2", `<p><b>The group's member writes</b> two numbers on the board: the estimate before the calls and the estimate after the first lottery. The page shows both.</p><p><b>You give:</b> the password for the last digit of the group code. No comment.</p><p><b>What the groups then see</b> (after they press "Now hear the ${N_SIL} silent firms"):</p><div class="card stack mirror">${truthReveal(true)}</div>`)}
+  ${tstep(6, "End of the lab", "After 30 to 35 minutes", `<p>Each group sends its case file from the last page.</p><p><b>If asked whether an answer is right:</b> "Pass the checkpoint and see."</p><p><b>A group still in Part 1 after 15 minutes:</b> "Lock your answer and move on to Part 2."</p>`)}
+  ${tstep(7, "After the lab: the class results", "Before the reflection", `<p>In the lab Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p>
     <label for="cpaste">Paste the Excel rows here</label><textarea id="cpaste" rows="3" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea>
     <p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}
-  ${tstep(10, "The discussion", "In the reflection: the groups have these two questions on their last page", `<p><b>Ask 1:</b> "Chance decided who got which form. If the shares differ in our class, what in the two forms could explain it? If they do not differ, what could explain that?"</p>
+  ${tstep(8, "The discussion", "In the reflection: the groups have these two questions on their last page", `<p><b>Ask 1:</b> "Chance decided who got which form. If the shares differ in our class, what in the two forms could explain it? If they do not differ, what could explain that?"</p>
     <p><b>Ask 2:</b> "In your own thesis, who is likely not to answer your survey, or to say no to an interview? How might they differ from those who say yes?"</p>
     <p><b>What the groups see on their last page:</b></p><div class="card stack mirror">${lesson2()}</div>`)}</div>
 <details class="card"><summary>For reference: the two survey forms</summary>${bothForms()}</details>`;
@@ -865,7 +872,11 @@ app.addEventListener("pointerup", (e) => { if (e.target.dataset && e.target.data
 app.addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const b = e.target.id === "pw" ? app.querySelector("[data-open]") : e.target.id === "gate" ? app.querySelector("[data-gate]") : e.target.id === "labword" ? app.querySelector("[data-lab]") : e.target.id === "classcode" ? app.querySelector("[data-classcode]") : null; if (b && !b.disabled) b.click(); });
 function resetLab() { const keep = { form: S.form, sv: S.sv, handed: S.handed, lab: true, tc: S.tc }; S = Object.assign(blank(), keep); save(); render(true); }
 app.addEventListener("paste", (e) => {
-  const t = e.target; if (!t || t.id !== "cpaste") return;
+  const t = e.target; if (!t) return;
+  if (t.id === "spaste") { e.preventDefault(); const c = surveyCounts((e.clipboardData || window.clipboardData).getData("text"));
+    if (!c) { app.querySelector("#smsg").textContent = "No survey answers found. Copy the rows from the Excel file of the survey Form (not the lab Form)."; return; }
+    S.tc = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, String(v)])); save(); render(false); const m = app.querySelector("#smsg"); if (m) m.textContent = "Read " + (c.n1 + c.n2) + " answers: " + c.n1 + " with form LS-1, " + c.n2 + " with form LS-2."; return; }
+  if (t.id !== "cpaste") return;
   e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text"); const sum = classResults(text);
   if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found. " + pasteHelp(text); return; }
   CR.sum = sum; saveCR(); app.querySelector("#cmsg").textContent = "Read " + sum.n + " group" + (sum.n === 1 ? "" : "s") + "."; app.querySelector("#cout").innerHTML = classOut();
@@ -906,16 +917,16 @@ app.addEventListener("click", (e) => {
     if (b) { let v = CLAIM; const tick = () => { v -= 1; b.textContent = v + "%"; if (v > TRUE_MEAN) setTimeout(tick, 2100 / (CLAIM - TRUE_MEAN)); else if (cap) cap.textContent = "of all 100 firms use AI"; }; setTimeout(tick, 250); }
     return;
   }
-  if (t.hasAttribute("data-draw")) {
-    if (S.draws.length < 5) { const pool = FIRMS.filter((i) => !ANSW(i)); for (let k = pool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [pool[k], pool[r]] = [pool[r], pool[k]]; }
-      const idx = pool.slice(0, 10).sort((x, y) => x - y); S.draws.push({ idx, y: idx.filter(USES).length, mean: est100(idx.filter(USES).length) }); save(); render(false); }
-    return;
+  if (t.hasAttribute("data-draw") || t.hasAttribute("data-draw4")) {
+    for (let rounds = t.hasAttribute("data-draw4") ? 5 - S.draws.length : 1; rounds > 0 && S.draws.length < 5; rounds--) { const pool = FIRMS.filter((i) => !ANSW(i)); for (let k = pool.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [pool[k], pool[r]] = [pool[r], pool[k]]; }
+      const idx = pool.slice(0, 10).sort((x, y) => x - y); S.draws.push({ idx, y: idx.filter(USES).length, mean: est100(idx.filter(USES).length) }); }
+    save(); render(false); return;
   }
   if (t.dataset.start === "scribe") { S.role = "scribe"; S.group = app.querySelector("#group").value.trim(); S.salt = String(100 + Math.floor(Math.random() * 900)); go(); return; }
   if (t.dataset.start === "follow") { S.role = "follow"; S.salt = app.querySelector("#join").value.trim(); go(); return; }
   if (t.hasAttribute("data-open")) {
     if (norm(app.querySelector("#pw").value) === password(S.pick)) { stamp("opened-" + S.pick); go(); }
-    else { S.tries[S.pick] = (S.tries[S.pick] || 0) + 1; save(); app.querySelector("#pwmsg").textContent = "That password does not open this checkpoint. Check the group code and the checkpoint with your teacher."; }
+    else { S.tries[S.pick] = (S.tries[S.pick] || 0) + 1; save(); app.querySelector("#pwmsg").textContent = "That password does not open the checkpoint. Check the group code with your teacher."; }
     return;
   }
   if (t.hasAttribute("data-gate")) {
