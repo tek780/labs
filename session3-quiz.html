@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow working column, one step on screen at a time; the cards sit in a ruled "table top" panel. */
+:root {
+  --bg: #F3F5F8; --surface: #FFFFFF; --ink: #18222F; --muted: #5B6878; --line: #D5DBE3;
+  --accent: #1F4E79; --accent-ink: #FFFFFF; --hot: #B5402A; --soft: #E6ECF3; --note: #FFF6DA; --note-line: #E3C96B;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11161D; --surface: #1A222C; --ink: #E8EDF3; --muted: #9BA8B8; --line: #334050;
+    --accent: #7FB2E0; --accent-ink: #0E1620; --hot: #EE8A72; --soft: #232E3B; --note: #2E2A18; --note-line: #7A6A2A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11161D; --surface: #1A222C; --ink: #E8EDF3; --muted: #9BA8B8; --line: #334050;
+  --accent: #7FB2E0; --accent-ink: #0E1620; --hot: #EE8A72; --soft: #232E3B; --note: #2E2A18; --note-line: #7A6A2A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--accent); }
+.where { color: var(--muted); font-size: 15px; }
+.track { display: flex; gap: 4px; }
+.track span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.track span.done { background: var(--accent); }
+.track span.now { background: var(--hot); }
+h1 { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 21px; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.quote { background: var(--note); border: 1px solid var(--note-line); border-radius: 10px; padding: 14px 16px; }
+.quote .who { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.envelope { border: 2px dashed var(--hot); border-radius: 10px; padding: 16px; background: var(--surface); }
+.envelope .tag { font-family: var(--display); color: var(--hot); font-weight: 700; margin-bottom: 6px; }
+.step { font-weight: 700; }
+.mins { color: var(--muted); font-weight: 400; font-size: 15px; }
+label { font-weight: 700; display: block; margin-bottom: 6px; }
+textarea { width: 100%; min-height: 64px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+input[type=text] { width: 100%; max-width: 360px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+textarea:focus-visible, button:focus-visible, input:focus-visible, a.go:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { font: inherit; padding: 12px 16px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; flex: 1 1 220px; text-align: left; }
+.choice[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); font-weight: 700; }
+.sure { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sure input[type=range] { flex: 1 1 220px; accent-color: var(--accent); }
+.sure output { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 4.5ch; }
+a.go { display: inline-block; }
+.go { font: inherit; font-weight: 700; padding: 13px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-ink); cursor: pointer; align-self: flex-start; }
+.go[disabled] { background: var(--line); color: var(--muted); cursor: not-allowed; }
+.go.secondary { background: var(--surface); color: var(--accent); border: 2px solid var(--accent); }
+.hint { color: var(--muted); font-size: 15px; }
+.table-top { background: var(--soft); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.rowlabel { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 6px; }
+.rowlabel.hot { color: var(--hot); }
+.weeks { display: flex; gap: 4px; align-items: flex-end; min-width: max-content; }
+.week { width: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 2px; text-align: center; font-size: 12.5px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.week b { display: block; font-family: var(--display); font-size: 17px; color: var(--accent); }
+.week.hot { border-color: var(--hot); } .week.hot b { color: var(--hot); }
+.week .bar { height: 70px; display: flex; align-items: flex-end; justify-content: center; margin: 4px 0; }
+.week .bar i { display: block; width: 18px; background: var(--accent); border-radius: 3px 3px 0 0; }
+.week.hot .bar i { background: var(--hot); }
+.week small { display: block; color: var(--muted); font-size: 11px; }
+.piles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 8px; min-width: max-content; }
+.pile { display: flex; flex-direction: column; gap: 6px; }
+.pile h3 { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.guest { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.guest b { font-size: 16px; }
+.guest.reg { border-color: var(--hot); border-width: 2px; }
+.guest .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 9px; background: var(--hot); color: var(--surface); margin-left: 4px; }
+.guest.other { color: var(--muted); }
+.pile .foot { font-size: 14px; text-align: center; font-weight: 700; padding-top: 4px; border-top: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+.pile .foot span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.loose { display: flex; flex-wrap: wrap; gap: 6px; }
+.loose .guest { width: 118px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1 1 200px; background: var(--soft); border-radius: 8px; padding: 12px; }
+.stat b { font-family: var(--display); font-size: 30px; display: block; font-variant-numeric: tabular-nums; }
+table.recap { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.recap th, table.recap td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.recap th { color: var(--muted); font-size: 14px; }
+.recap-wrap { overflow-x: auto; }
+.milestone { display: flex; align-items: center; gap: 14px; background: var(--note); border: 1px solid var(--note-line); border-radius: 10px; padding: 12px 16px; }
+.milestone .stars { color: #E0A100; display: flex; flex: none; }
+.research { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: 15px; }
+.research b:first-child { display: block; font-family: var(--display); font-size: 16px; color: var(--accent); margin-bottom: 2px; }
+.lookbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--note); border: 1px solid var(--note-line); border-radius: 10px; padding: 10px 14px; }
+.lookbar span { display: flex; flex-wrap: wrap; gap: 8px; }
+.lookbar .go { padding: 9px 14px; }
+.sendbox { border: 3px solid var(--hot); border-radius: 10px; padding: 18px; background: var(--surface); }
+.sendsteps { margin: 0; padding-left: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 8px; }
+.sendsteps li { counter-increment: s; position: relative; padding: 10px 12px 10px 48px; border-radius: 8px; background: var(--soft); }
+.sendsteps li::before { content: counter(s); position: absolute; left: 12px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--muted); color: var(--surface); font-weight: 700; text-align: center; line-height: 26px; }
+.sendsteps li.now { background: var(--note); outline: 2px solid var(--hot); }
+.sendsteps li.now::before { background: var(--hot); }
+.sendsteps li.done::before { content: "\2713"; background: var(--accent); color: var(--accent-ink); }
+.keytable th, .keytable td { padding: 6px 6px; font-size: 14px; } .keytable td:first-child { width: 22%; }
+body.wide main { max-width: 1200px; } .proj p { max-width: none; }
+.walk { display: grid; gap: 3px; padding: 10px 12px; background: var(--soft); border-radius: 8px; font-size: 15px; color: var(--ink); }
+.walk > b { font-family: var(--display); color: var(--accent); }
+.tips { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink); }
+.classres td, .classres th { font-size: 15px; } .classres th:first-child, .classres td:first-child { width: 26%; } .classres .big { font-size: 1.35em; }
+.crh { margin: 14px 0 0; } .crq { margin: 2px 0 6px; color: var(--muted); } .crm { margin: 6px 0 0; }
+.proj .crh { font-size: 32px; } .proj .crq { font-size: 24px; }
+.proj h1 { font-size: 40px; } .proj .classres td, .proj .classres th { font-size: 26px; padding: 16px 14px; } .proj p { font-size: 24px; }
+.proj .ask { font-family: var(--display); font-weight: 700; font-size: 28px; border-left: 8px solid var(--accent); padding: 14px 18px; background: var(--soft); border-radius: 0 8px 8px 0; }
+.locked { border-left: 0; background: var(--soft); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.locked b { color: var(--muted); font-size: 13px; display: block; }
+details { font-size: 15px; color: var(--muted); }
+details button { font: inherit; }
+.small { font-size: 14px; color: var(--muted); }
+@media (max-width: 480px) { h1 { font-size: 25px; } body { font-size: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .week, .guest { transition: border-color .2s; } }
+select { width: 100%; font: inherit; padding: .6rem .7rem; border: 1.5px solid #c9ced6; border-radius: 10px; background: #fff; }
+.simbars { display: flex; gap: .5rem; align-items: flex-end; height: 170px; padding-top: .5rem; }
+.simcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: .9rem; }
+.simcol i { display: block; width: 100%; background: #9aa1ab; border-radius: 6px 6px 0 0; }
+.simcol.hot i { background: #d9622b; } .simcol b { margin-top: .25rem; } .simcol.hot span { font-weight: 700; color: #b24a1a; }
+.gpair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .7rem; }
+.gblock { background: #fff; border: 1.5px solid #c9ced6; border-radius: 10px; padding: .5rem .6rem; } .gblock p { margin: .2rem 0; }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: .3rem 0; } .dots i { aspect-ratio: 1; border-radius: 50%; background: #c3c8d0; } .dots i.yes { background: #1e7b34; }
+.starrow { display: flex; justify-content: flex-end; margin: 6px 0 2px; }
+.starbadge { display: inline-block; background: #fff7e0; border: 1.5px solid #e2b93b; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: .2rem .7rem; font-size: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.startoast { position: fixed; left: 50%; top: 3.2rem; transform: translateX(-50%); z-index: 50; background: #1f4e79; color: #fff; border-radius: 12px; padding: .7rem 1.1rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 90vw; text-align: center; animation: toastin .35s ease-out, toastout .5s ease-in 3.2s forwards; }
+.startoast small { display: block; font-weight: 400; opacity: .9; margin-top: .15rem; }
+.startoast .st { color: #ffd54a; font-size: 1.3rem; letter-spacing: .1em; }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toastout { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .startoast { animation: toastout .01s linear 3.5s forwards; } }
+.feedback { background: #fff7e0; border: 1.5px solid #e2b93b; border-radius: 12px; padding: .9rem 1rem; }
+.feedback h2 { margin: 0 0 .4rem; font-size: 1.15rem; color: #7a5a00; } .feedback p { margin: .35rem 0; }
+.feedback .st { color: #e0a800; font-size: 1.6rem; letter-spacing: .12em; } .feedback .st i { color: #d9d3bd; font-style: normal; }
+.fbline { display: flex; gap: .5rem; align-items: baseline; } .fbline b.ok { color: #1e7b34; } .fbline b.no { color: #b24a1a; }
+.rank { text-align: center; background: #fff7e0; border: 1.5px solid #e2b93b; border-radius: 14px; padding: 1rem; } .rank .st { color: #e0a800; font-size: 1.8rem; letter-spacing: .1em; } .rank .st i { color: #d9d3bd; font-style: normal; } .rank b { font-size: 1.3rem; display: block; margin-top: .3rem; }
+.rank .st { font-size: 1.25rem; letter-spacing: 0; display: block; line-height: 1.3; word-break: break-all; }
+header.top { padding-right: 5.6rem; }
+.startoast { left: auto; right: 1rem; top: 1rem; transform: none; animation: tin .35s ease-out, tout .5s ease-in 5s forwards; }
+@keyframes tin { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes tout { to { opacity: 0; visibility: hidden; } }
+.draft { background: #fff; border: 1.5px solid #1f4e79; border-left: 7px solid #1f4e79; border-radius: 10px; padding: .2rem 1rem .6rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.draft p { font-size: 1.12rem; margin: .6rem 0; }
+.drafthead { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-size: .9rem; color: #1f4e79; font-weight: 700; border-bottom: 1px solid #d5d9df; padding: .5rem 0 .4rem; }
+.draftfoot { font-size: .9rem; color: #b24a1a; font-weight: 700; }
+.client { font-weight: 700; color: #1f4e79; margin: 0; }
+.outbox { display: grid; gap: 4px; }
+.obrow { display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; background: #fff; border: 1.5px solid #d5d9df; border-radius: 8px; padding: .35rem .6rem; }
+.obrow .obn { font-weight: 700; color: #6b7280; } .obrow .obs { font-size: .9rem; color: #6b7280; }
+.obrow.now { border-color: #1f4e79; } .obrow.now .obs { color: #1f4e79; font-weight: 700; }
+.obrow.sent .obs { color: #1e7b34; font-weight: 700; } .obrow.stopped .obs { color: #b24a1a; font-weight: 700; }
+ol.how { margin: 0; padding-left: 1.3rem; } ol.how li { margin: .3rem 0; }
+.twonum { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; text-align: center; } .twonum b { display: block; font-size: 2.6rem; line-height: 1; color: #1f4e79; } .twonum span { font-size: .95rem; }
+table.jout td, table.jout th { text-align: left; }
+details.mirrorbox { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5rem .8rem; margin: .5rem 0; } details.mirrorbox summary { cursor: pointer; font-weight: 700; } details.mirrorbox > * + * { margin-top: .7rem; }
+.cpic { display: grid; gap: 6px; } .cprow { display: grid; grid-template-columns: 1.3fr 1fr 1fr 5rem; gap: .8rem; align-items: center; font-size: 1.15rem; border-bottom: 1px solid #d5d9df; padding: .25rem 0; }
+.cphead { font-size: .95rem; color: #6b7280; font-weight: 700; }
+.cdots { display: flex; flex-wrap: wrap; gap: 4px; } .cdots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #c3c8d0; } .cdots i.on { background: #1f4e79; border-color: #1f4e79; }
+.cok { color: #1e7b34; font-weight: 700; } .cno { color: #b24a1a; font-weight: 700; }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; margin: 1rem 0; }
+.pod { display: flex; flex-direction: column; align-items: center; width: 28%; } .pname { font-weight: 700; font-size: 1.5rem; text-align: center; word-break: break-word; } .pscore { font-size: 1.2rem; color: #1f4e79; font-weight: 700; }
+.pblock { width: 100%; border: 2px solid #1f4e79; border-bottom: 0; border-radius: 10px 10px 0 0; text-align: center; font-size: 2.2rem; font-weight: 700; color: #1f4e79; margin-top: .3rem; }
+.p1 .pblock { height: 150px; } .p2 .pblock { height: 105px; } .p3 .pblock { height: 70px; }
+table.lb td, table.lb th { font-size: 1.25rem; }
+.tline { height: 10px; background: #e3e6eb; border-radius: 6px; overflow: hidden; } #tbar { height: 100%; width: 100%; background: #1f4e79; transition: width .2s linear; }
+.tleft { margin: .2rem 0 0; font-weight: 700; color: #1f4e79; } .qtext { font-size: 1.2rem; line-height: 1.35; }
+.qopts { display: grid; grid-template-columns: 1fr; } .choice.right { border-color: #1e7b34; box-shadow: inset 0 0 0 2px #1e7b34; } .choice.wrong { border-color: #b24a1a; box-shadow: inset 0 0 0 2px #b24a1a; }
+.qrev { border-bottom: 1px solid #d5d9df; padding: .3rem 0; } .qrev p { margin: .2rem 0; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* Session 3: the individual quiz. Ten questions, 30 seconds each, points for right and fast answers. */
+const KEY = "humancheck-quiz-v1";
+const QUIZ_FORM_URL = "";   /* pre-filled link of the quiz Form (6 fields, Q1..Q6) */
+const LIMIT = 30;
+const QS = [
+  ["A report says two programmes differ by 12 points on average. Which of the following best describes what you need before you believe it?", ["The highest single score in each group", "The spread in each group and the number of people", "More decimals in the two averages", "The name of the software that was used"], 1, "A gap means little without the spread and the group size: they decide how easily chance gives such a gap."],
+  ["A test of the difference between two groups gives p = 0.23. Which of the following best describes what that says?", ["If there were no real difference, a gap this large would still appear about 23 times in 100", "There is a 23% chance that the programme works", "23% of the people improved", "The difference between the groups is 23%"], 0, "A p-value answers: how often would chance alone give a result like this one?"],
+  ["Twenty-five nurses rate their workload before and after a new schedule. Which of the following tests best fits?", ["Independent-samples t-test", "Chi-square test", "Paired-samples t-test", "ANOVA"], 2, "The same people are measured twice, so each person is compared with himself or herself."],
+  ["An ANOVA across four suppliers gives p < .001. Which of the following best describes what you know now?", ["Every supplier differs from every other supplier", "The first supplier is the best one", "The differences are large", "The suppliers are not all equal; a post-hoc test shows which differ"], 3, "The ANOVA only says that not all are equal. The post-hoc test finds the pairs."],
+  ["Workload and creativity correlate r = 0.02. Which of the following is the safest conclusion?", ["Workload does not affect creativity", "There is no straight-line relationship; a plot shows whether there is another shape", "The sample is too small", "Workload reduces creativity"], 1, "A correlation near zero rules out a straight line, nothing else. Plot first."],
+  ["Two questions are answered on a scale from 1 to 7. Which of the following measures best fits their relationship?", ["Spearman's rho", "The difference between the two averages", "A paired t-test", "The standard deviation"], 0, "Ratings are ordered categories. Spearman's rho uses only the order."],
+  ["Hospital A has a higher death rate than hospital B overall, but a lower one among mild cases and among severe cases. Which of the following best explains this?", ["A calculation error", "Hospital B is the better hospital", "Hospital A treats many more severe cases", "The samples are too small"], 2, "Severity decides where patients go and how they do: a third variable that turns the total around."],
+  ["In a regression with three predictors, the coefficient of training hours is 0.4. Which of the following best describes it?", ["Training explains 40% of the outcome", "The correlation between training and the outcome is 0.4", "The outcome rises 0.4 per hour, whatever the other predictors are", "The outcome rises 0.4 per hour, for people who are equal on the other two predictors"], 3, "Each coefficient holds the other predictors constant."],
+  ["A predictor correlates about zero with the outcome, but has a strong coefficient in a regression with two other predictors. Which of the following best describes what to do?", ["Keep it: its effect shows once the other predictors are held constant", "Drop it: the correlation is zero", "Report only the correlation", "Run the regression again without the others"], 0, "Two opposite paths can cancel in a simple correlation. The model separates them."],
+  ["\"Does the share of customers who renew differ between three regions?\" Which of the following tools best fits?", ["ANOVA", "Chi-square test", "Paired-samples t-test", "Correlation"], 1, "Renew or not, and region, are both categories: counts in a table, tested with chi-square."],
+];
+let S = { at: -1, name: "", ans: [], pts: [], secs: [], t0: 0, sent: null };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const clean = (v) => (v == null ? "" : String(v)).replace(/\s+/g, " ").replace(/"/g, "'").trim();
+function checkCode(list) { let h = 5381; for (const c of list.join("|")) h = (h * 33 + c.charCodeAt(0)) % 2147483647; return h.toString(36).toUpperCase(); }
+const app = document.getElementById("app");
+const total = () => S.pts.reduce((a, b) => a + b, 0), rightN = () => S.pts.filter((p) => p > 0).length;
+const FIELDS = () => { const f = [S.name, total(), rightN(), QS.map((q, i) => (S.ans[i] == null || S.ans[i] < 0 ? "-" : "ABCD"[S.ans[i]])).join(""), Math.round(S.secs.reduce((a, b) => a + b, 0))].map(clean); f.push(checkCode(f)); return f; };
+function formLink() { const f = FIELDS(); let u = QUIZ_FORM_URL; for (let i = f.length; i >= 1; i--) u = u.replace(new RegExp("=Q" + i + "(?=&|$)"), "=" + encodeURIComponent(f[i - 1])); return u; }
+let timer = null;
+function answer(k) { /* k = -1 when the time ran out */
+  if (S.ans[S.at] != null) return; clearInterval(timer); const used = Math.min(LIMIT, (Date.now() - S.t0) / 1000), ok = k === QS[S.at][2];
+  S.ans[S.at] = k; S.secs[S.at] = used; S.pts[S.at] = ok ? Math.round(500 + 500 * (1 - used / LIMIT)) : 0; save(); render();
+}
+function tick() { const left = Math.max(0, LIMIT - (Date.now() - S.t0) / 1000), bar = document.getElementById("tbar"), num = document.getElementById("tnum"); if (bar) bar.style.width = (100 * left) / LIMIT + "%"; if (num) num.textContent = Math.ceil(left); if (left <= 0) answer(-1); }
+function render() {
+  clearInterval(timer);
+  const head = `<header class="top"><span class="brand">The quiz</span><span class="where">${S.name ? esc(S.name) + " · " + total() + " points" : ""}</span></header>`;
+  if (S.at < 0) { app.innerHTML = `${head}<div class="stack"><h1>Ten questions</h1><div class="card stack"><p>Each on your own phone. You have <b>30 seconds</b> for each question.</p><p>A right answer gives 500 points, plus up to 500 for speed. A wrong answer gives 0. The clock runs only while a question is open.</p></div><div><label for="nick">Your name on the leaderboard</label><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(S.name)}"><p class="hint">At least two characters. A nickname is fine.</p></div><p><button type="button" class="go" data-start ${S.name.trim().length >= 2 ? "" : "disabled"}>Start question 1</button></p></div>`; return; }
+  if (S.at >= QS.length) { const n = total();
+    app.innerHTML = `${head}<div class="stack"><h1>Done</h1><div class="rank"><b style="font-size:2.4rem">${n}</b>points · ${rightN()} of 10 right</div>
+      <div class="sendbox stack">${QUIZ_FORM_URL ? `<p><b>Last step: send your score.</b> The button opens a form with your score filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with my score</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are on the leaderboard.</p>` : ""}` : `<p><b>Show this screen to your teacher.</b> Check code: ${FIELDS()[5]}</p>`}</div>
+      <div class="card stack"><h2>Your answers</h2>${QS.map((q, i) => `<div class="qrev"><p><b>${i + 1}. ${S.pts[i] > 0 ? "✓" : "✗"}</b> ${q[0]}</p><p class="small"><b>${q[1][q[2]]}.</b> ${q[3]}</p></div>`).join("")}</div></div>`; return; }
+  const q = QS[S.at], done = S.ans[S.at] != null;
+  app.innerHTML = `${head}<div class="track" aria-hidden="true">${QS.map((x, i) => `<span class="${i < S.at ? "done" : i === S.at ? "now" : ""}"></span>`).join("")}</div><div class="stack"><p class="small">Question ${S.at + 1} of 10</p>
+    ${done ? "" : `<div class="tline"><div id="tbar"></div></div><p class="tleft"><span id="tnum">${LIMIT}</span> seconds</p>`}
+    <h2 class="qtext">${q[0]}</h2><div class="choices qopts">${q[1].map((o, i) => `<button type="button" class="choice ${done ? (i === q[2] ? "right" : i === S.ans[S.at] ? "wrong" : "") : ""}" data-ans="${i}" ${done ? "disabled" : ""} aria-pressed="${S.ans[S.at] === i}">${o}</button>`).join("")}</div>
+    ${done ? `<div class="feedback"><h2>${S.pts[S.at] > 0 ? "Right: +" + S.pts[S.at] + " points" : S.ans[S.at] < 0 ? "Time is up: 0 points" : "Not this time: 0 points"}</h2><p>${q[3]}</p></div><p><button type="button" class="go" data-nextq>${S.at === QS.length - 1 ? "See my score" : "Next question"}</button></p>` : ""}</div>`;
+  if (!done) { if (!S.t0) { S.t0 = Date.now(); save(); } tick(); timer = setInterval(tick, 200); }
+}
+app.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.hasAttribute("data-start")) { S.at = 0; S.t0 = Date.now(); save(); render(); window.scrollTo(0, 0); }
+  else if (t.dataset.ans != null && !t.disabled) answer(Number(t.dataset.ans));
+  else if (t.hasAttribute("data-nextq")) { S.at++; S.t0 = Date.now(); save(); render(); window.scrollTo(0, 0); }
+  else if (t.hasAttribute("data-sent")) { S.sent = Date.now(); save(); setTimeout(render, 300); }
+});
+app.addEventListener("input", (e) => { const t = e.target; if (t.id === "nick") { t.value = t.value.replace(/[\t\n"<>|]/g, "").slice(0, 20); S.name = t.value.trim(); save(); const b = app.querySelector("[data-start]"); if (b) b.disabled = S.name.length < 2; } });
+/* entry lock */
+const QUIZ_CODE = atob("cG9kaXVt"), LKEY = KEY + "-open";
+let OPENED = false; try { OPENED = localStorage.getItem(LKEY) === "1"; } catch (e) {}
+const _render = render;
+render = function () {
+  if (OPENED) { _render(); return; }
+  app.innerHTML = `<section class="stack"><h1>The quiz</h1><div class="card stack"><h2>This page opens in class</h2><p>Your teacher gives the code when it is time to start.</p><div><label for="entrycode">Quiz code</label><input id="entrycode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word"></div><button class="go" data-entry>Open the quiz</button><p class="small" id="entrymsg" role="status"></p></div></section>`;
+};
+function tryEntry() { const el = app.querySelector("#entrycode"); if (!el) return; if (el.value.toLowerCase().replace(/[^a-z]/g, "") === QUIZ_CODE) { OPENED = true; try { localStorage.setItem(LKEY, "1"); } catch (e) {} render(); return; } app.querySelector("#entrymsg").textContent = el.value.trim() ? "That is not the quiz code." : "Type the quiz code first."; }
+app.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-entry]")) tryEntry(); });
+app.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "entrycode") tryEntry(); });
+render();
+
+</script>
+</body>
+</html>

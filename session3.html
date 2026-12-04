@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Inbox</title>
+<title>The Human Check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
@@ -113,7 +113,9 @@ body.wide main { max-width: 1200px; } .proj p { max-width: none; }
 .walk { display: grid; gap: 3px; padding: 10px 12px; background: var(--soft); border-radius: 8px; font-size: 15px; color: var(--ink); }
 .walk > b { font-family: var(--display); color: var(--accent); }
 .tips { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink); }
-.classres td, .classres th { font-size: 15px; }
+.classres td, .classres th { font-size: 15px; } .classres th:first-child, .classres td:first-child { width: 26%; } .classres .big { font-size: 1.35em; }
+.crh { margin: 14px 0 0; } .crq { margin: 2px 0 6px; color: var(--muted); } .crm { margin: 6px 0 0; }
+.proj .crh { font-size: 32px; } .proj .crq { font-size: 24px; }
 .proj h1 { font-size: 40px; } .proj .classres td, .proj .classres th { font-size: 26px; padding: 16px 14px; } .proj p { font-size: 24px; }
 .proj .ask { font-family: var(--display); font-weight: 700; font-size: 28px; border-left: 8px solid var(--accent); padding: 14px 18px; background: var(--soft); border-radius: 0 8px 8px 0; }
 .locked { border-left: 0; background: var(--soft); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
@@ -133,17 +135,12 @@ select { width: 100%; font: inherit; padding: .6rem .7rem; border: 1.5px solid #
 .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: .3rem 0; } .dots i { aspect-ratio: 1; border-radius: 50%; background: #c3c8d0; } .dots i.yes { background: #1e7b34; }
 .starrow { display: flex; justify-content: flex-end; margin: 6px 0 2px; }
 .starbadge { display: inline-block; background: #fff7e0; border: 1.5px solid #e2b93b; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: .2rem .7rem; font-size: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-.startoast { position: fixed; right: 16px; left: auto; top: 3.2rem; z-index: 50; background: #1f4e79; color: #fff; border-radius: 12px; padding: .7rem 1.1rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: min(21rem, 62vw); text-align: left; animation: toastin .35s ease-out, toastout .5s ease-in 5s forwards; font-size: 1.1rem; cursor: pointer; }
+.startoast { position: fixed; left: 50%; top: 3.2rem; transform: translateX(-50%); z-index: 50; background: #1f4e79; color: #fff; border-radius: 12px; padding: .7rem 1.1rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.25); max-width: 90vw; text-align: center; animation: toastin .35s ease-out, toastout .5s ease-in 3.2s forwards; }
 .startoast small { display: block; font-weight: 400; opacity: .9; margin-top: .15rem; }
 .startoast .st { color: #ffd54a; font-size: 1.3rem; letter-spacing: .1em; }
-@keyframes toastin { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .tnum { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; } .tbody h3 { margin: 4px 0 0; font-size: 1.2rem; } .twhen { margin: 0 0 8px; color: var(--muted); font-size: .92rem; } .tbody p { margin: 5px 0; } .codewords { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 1.05rem; } .codewords b { font-size: 1.4rem; font-family: var(--display); } .codes .keytable td, .codes .keytable th { padding: 5px 10px; } body.teacher .tbody p { font-size: 17px; line-height: 1.45; } .bigsub { font-size: 24px; color: var(--muted); margin: 0; } body.teacher .tstep .card { zoom: 0.9; } .bigpoint { font-size: 30px; line-height: 1.3; margin: 14px 0; } .bigpoint b { display: inline-block; min-width: 2.2em; height: 2.2em; line-height: 2.2em; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; margin-right: 14px; font-size: 24px; } body.teacher .walk span { font-size: 19px; }
-.board { background: #fff; border: 3px solid #8a8f98; border-radius: 10px; padding: 12px 14px; box-shadow: inset 0 0 0 4px #f1f3f6; overflow-x: auto; }
-.board table { border-collapse: collapse; width: 100%; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 16px; } .board th { text-align: left; border-bottom: 2px solid var(--ink); padding: 4px 10px; color: var(--ink); } .board td { padding: 5px 10px; border-bottom: 1px dashed #c9ced6; color: #5d6673; }
-.board svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; }
-.boardcap { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toastout { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .startoast { animation: toastout .01s linear 5.5s forwards; } }
+@media (prefers-reduced-motion: reduce) { .startoast { animation: toastout .01s linear 3.5s forwards; } }
 .feedback { background: #fff7e0; border: 1.5px solid #e2b93b; border-radius: 12px; padding: .9rem 1rem; }
 .feedback h2 { margin: 0 0 .4rem; font-size: 1.15rem; color: #7a5a00; } .feedback p { margin: .35rem 0; }
 .feedback .st { color: #e0a800; font-size: 1.6rem; letter-spacing: .12em; } .feedback .st i { color: #d9d3bd; font-style: normal; }
@@ -151,29 +148,142 @@ body.teacher #app { zoom: 1.18; } .tstep { display: grid; grid-template-columns:
 .rank { text-align: center; background: #fff7e0; border: 1.5px solid #e2b93b; border-radius: 14px; padding: 1rem; } .rank .st { color: #e0a800; font-size: 1.8rem; letter-spacing: .1em; } .rank .st i { color: #d9d3bd; font-style: normal; } .rank b { font-size: 1.3rem; display: block; margin-top: .3rem; }
 .rank .st { font-size: 1.25rem; letter-spacing: 0; display: block; line-height: 1.3; word-break: break-all; }
 header.top { padding-right: 5.6rem; }
+.startoast { left: auto; right: 1rem; top: 1rem; transform: none; animation: tin .35s ease-out, tout .5s ease-in 5s forwards; }
+@keyframes tin { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes tout { to { opacity: 0; visibility: hidden; } }
+.draft { background: #fff; border: 1.5px solid #1f4e79; border-left: 7px solid #1f4e79; border-radius: 10px; padding: .2rem 1rem .6rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.draft p { font-size: 1.12rem; margin: .6rem 0; }
+.drafthead { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-size: .9rem; color: #1f4e79; font-weight: 700; border-bottom: 1px solid #d5d9df; padding: .5rem 0 .4rem; }
+.draftfoot { font-size: .9rem; color: #b24a1a; font-weight: 700; }
+.client { font-weight: 700; color: #1f4e79; margin: 0; }
+.outbox { display: grid; gap: 4px; }
+.obrow { display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; align-items: center; background: #fff; border: 1.5px solid #d5d9df; border-radius: 8px; padding: .35rem .6rem; }
+.obrow .obn { font-weight: 700; color: #6b7280; } .obrow .obs { font-size: .9rem; color: #6b7280; }
+.obrow.now { border-color: #1f4e79; } .obrow.now .obs { color: #1f4e79; font-weight: 700; }
+.obrow.sent .obs { color: #1e7b34; font-weight: 700; } .obrow.stopped .obs { color: #b24a1a; font-weight: 700; }
+ol.how { margin: 0; padding-left: 1.3rem; } ol.how li { margin: .3rem 0; }
+.twonum { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; text-align: center; } .twonum b { display: block; font-size: 2.6rem; line-height: 1; color: #1f4e79; } .twonum span { font-size: .95rem; }
+table.jout td, table.jout th { text-align: left; }
+details.mirrorbox { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5rem .8rem; margin: .5rem 0; } details.mirrorbox summary { cursor: pointer; font-weight: 700; } details.mirrorbox > * + * { margin-top: .7rem; }
+.cpic { display: grid; gap: 6px; } .cprow { display: grid; grid-template-columns: 1.3fr 1fr 1fr 5rem; gap: .8rem; align-items: center; font-size: 1.15rem; border-bottom: 1px solid #d5d9df; padding: .25rem 0; }
+.cphead { font-size: .95rem; color: #6b7280; font-weight: 700; }
+.cdots { display: flex; flex-wrap: wrap; gap: 4px; } .cdots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #c3c8d0; } .cdots i.on { background: #1f4e79; border-color: #1f4e79; }
+.cok { color: #1e7b34; font-weight: 700; } .cno { color: #b24a1a; font-weight: 700; }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; margin: 1rem 0; }
+.pod { display: flex; flex-direction: column; align-items: center; width: 28%; } .pname { font-weight: 700; font-size: 1.5rem; text-align: center; word-break: break-word; } .pscore { font-size: 1.2rem; color: #1f4e79; font-weight: 700; }
+.pblock { width: 100%; border: 2px solid #1f4e79; border-bottom: 0; border-radius: 10px 10px 0 0; text-align: center; font-size: 2.2rem; font-weight: 700; color: #1f4e79; margin-top: .3rem; }
+.p1 .pblock { height: 150px; } .p2 .pblock { height: 105px; } .p3 .pblock { height: 70px; }
+table.lb td, table.lb th { font-size: 1.25rem; }
+.tline { height: 10px; background: #e3e6eb; border-radius: 6px; overflow: hidden; } #tbar { height: 100%; width: 100%; background: #1f4e79; transition: width .2s linear; }
+.tleft { margin: .2rem 0 0; font-weight: 700; color: #1f4e79; } .qtext { font-size: 1.2rem; line-height: 1.35; }
+.qopts { display: grid; grid-template-columns: 1fr; } .choice.right { border-color: #1e7b34; box-shadow: inset 0 0 0 2px #1e7b34; } .choice.wrong { border-color: #b24a1a; box-shadow: inset 0 0 0 2px #b24a1a; }
+.qrev { border-bottom: 1px solid #d5d9df; padding: .3rem 0; } .qrev p { margin: .2rem 0; }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-/* Session 3 lab: The Inbox. One step on screen at a time; an answer is locked before the next step opens. */
-const KEY = "inbox-s3-v7";
-/* Paste the pre-filled Microsoft Forms link here (dummy answers Q1 ... Q22). Empty = offer "Copy our case file" instead. */
-const FORM_URL = "";
-const CLASS_WORD = "deal";
-const MENU = { "New process": [3, 3, 3, 3, 3, 3, 7, 7, 7, 7], "Old process": [4, 4, 4, 4, 4, 4, 4, 4, 3, 5] };
-/* 100 orders: [on time, all] per order type and supplier. Supplier B wins within both types and loses overall. */
-const G3 = { own: { Counter: [32, 40], Table: [9, 10] }, party: { Counter: [3, 10], Table: [16, 40] } };
-const SVC = { Counter: "Supplier A", Table: "Supplier B" };
-const WORDS7 = ["Very dissatisfied", "Dissatisfied", "Somewhat dissatisfied", "Neither", "Somewhat satisfied", "Satisfied", "Very satisfied"];
-const SCALE = `<p class="hint"><b>The answer scale:</b> ${WORDS7.map((w, i) => (i + 1) + " = " + w).join(" · ")}</p>`;
-const TOOLS = ["Independent t-test", "Paired t-test", "ANOVA", "Chi-square test", "Correlation", "Multiple regression"];
-const ASKS = ["Are web-shop customers more satisfied than customers of the physical stores?", "Did the same 30 operators work faster after the training than before?", "Does delivery time differ between our five warehouses?",
-  "Are rush orders late more often than standard orders (late: yes or no)?", "Do suppliers with a higher audit score also have fewer defects?", "Which matters most for customer satisfaction: price, delivery time or product quality, each with the others held constant?"];
-const KEYS4 = [0, 1, 2, 3, 4, 5];
-const SCREENS = ["intro", "t1a", "t1b", "t2a", "t2b", "t3a", "t3b", "t4", "memo", "end"];
-const NAMES = { intro: "Start", t1a: "Ticket 1", t1b: "Ticket 1", t2a: "Ticket 2", t2b: "Ticket 2", t3a: "Ticket 3", t3b: "Ticket 3", t4: "Ticket 4", memo: "Memo", end: "Case file" };
-let S = { at: 0, a: {}, group: "", t: {}, sim: null, pic: false, word: false, sent: null, fbd: {}, starsSeen: 0 };
+"use strict";
+/* Session 3 lab: The Human Check. Eight AI drafts, checked with JASP, in parallel with rounds 2 to 4. */
+const KEY = "humancheck-s3-v1";
+const FORM_URL = "";       /* pre-filled link of the lab Form (13 fields, Q1..Q13) */
+const QUIZ_URL = "session3-quiz.html";
+const D = {"c1":{"A":[30,45,55,65,72,80,85,90,95,100,110,120,135,150,168],"F":[75,76,77,78,78,79,80,81,82,82,83,84,85,85,85]},"c2":[[62.0,64.3],[66.2,71.0],[58.2,61.8],[49.5,53.6],[55.6,64.2],[48.1,52.2],[62.8,68.8],[80.8,88.9],[55.1,59.7],[53.3,59.0],[68.9,75.1],[67.0,73.1],[63.5,66.5],[49.0,55.2],[61.6,70.9],[71.7,74.0],[43.2,51.2],[55.6,61.9],[35.4,39.8],[43.9,54.7],[36.2,44.0],[58.7,61.8],[44.3,50.4],[65.8,73.2],[64.2,69.7],[59.4,67.0],[26.8,32.6],[54.5,62.1],[61.3,70.8],[63.6,68.0]],"c3":[["Classic",39.88,1.48],["Open plan",40.91,1.82],["Modern",41.95,1.65],["Boutique",42.97,1.62],["Concept",44.55,1.68]],"c4":[[0.0,45.0],[1.3,48.1],[2.5,48.6],[3.8,48.9],[5.1,52.3],[6.3,52.7],[7.6,57.8],[8.9,63.6],[10.1,59.9],[11.4,61.3],[12.7,66.4],[13.9,67.6],[15.2,68.5],[16.5,67.0],[17.7,71.2],[19.0,74.8],[20.3,70.0],[21.5,74.0],[22.8,71.0],[24.1,74.0],[25.3,73.5],[26.6,79.4],[27.8,77.4],[29.1,83.0],[30.4,83.5],[31.6,83.4],[32.9,77.2],[34.2,83.9],[35.4,86.0],[36.7,87.2],[38.0,82.8],[39.2,86.5],[40.5,85.4],[41.8,86.4],[43.0,92.3],[44.3,87.0],[45.6,89.5],[46.8,92.5],[48.1,88.2],[49.4,89.7],[50.6,90.3],[51.9,90.1],[53.2,86.1],[54.4,89.9],[55.7,93.5],[57.0,84.5],[58.2,91.4],[59.5,88.7],[60.8,86.0],[62.0,93.4],[63.3,89.1],[64.6,82.6],[65.8,85.7],[67.1,86.5],[68.4,83.4],[69.6,85.1],[70.9,81.9],[72.2,83.2],[73.4,84.4],[74.7,77.0],[75.9,78.5],[77.2,75.3],[78.5,75.8],[79.7,70.5],[81.0,70.9],[82.3,70.7],[83.5,72.4],[84.8,71.6],[86.1,62.6],[87.3,62.5],[88.6,65.1],[89.9,55.4],[91.1,58.1],[92.4,57.3],[93.7,59.4],[94.9,55.7],[96.2,50.6],[97.5,48.3],[98.7,46.5],[100.0,49.6]],"c5":[[0,0,1,1,0,7,0],[0,1,1,7,1,4,0],[0,0,0,1,9,6,0],[0,0,0,0,3,6,0],[0,1,1,0,1,22,4],[1,1,1,0,0,7,28],[1,3,1,0,0,0,20]],"c8":[["fee clarity",0.59,0.43],["support resolution time",0.51,0.39],["app reliability",0.49,0.32],["app speed",0.48,0.13],["security features",0.55,0.12],["support friendliness",0.46,0.1],["branch access",0.06,0.05],["atm network",0.07,0.04],["product breadth",-0.02,0.03],["marketing emails",-0.09,-0.01]]};
+const SEND = "Send it as it is", STOP = "Do not send it";
+const PROBLEMS = ["Nothing is wrong: the analysis fits the question and the data", "The difference could easily be chance", "The test does not fit how the data were collected", "The measure assumes a straight line, and the pattern is not one",
+  "The measure does not fit the type of data", "A third variable is hidden inside the total", "A variable was judged alone, although the variables overlap"];
+const WORDS = ["YW5jaG9y", "YnJpZGdl", "Y2FuZGxl", "ZGVzZXJ0", "ZW5naW5l", "Zm9yZXN0", "Z2FyZGVu", "aGFtbWVy"].map((w) => atob(w));
+const BLUE = "#1f4e79", ORANGE = "#b24a1a", GREY = "#8a919c";
+/* ---------- pictures ---------- */
+const sc = (v, a, b, x0, x1) => x0 + ((v - a) / (b - a)) * (x1 - x0);
+const svg = (w, h, label, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" style="width:100%;height:auto;max-width:${w}px">${inner}</svg>`;
+const tx = (x, y, t, o) => `<text x="${x}" y="${y}" font-size="${(o && o.s) || 15}" fill="${(o && o.c) || "var(--ink)"}" text-anchor="${(o && o.a) || "start"}" ${o && o.b ? 'font-weight="700"' : ""}>${t}</text>`;
+const axis = (a, b, step, x0, x1, y, unit) => { let h = `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/>`; for (let v = a; v <= b + 1e-9; v += step) { const x = sc(v, a, b, x0, x1); h += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 6}" stroke="var(--ink)"/>` + tx(x, y + 22, v, { a: "middle", s: 13 }); } return h + (unit ? tx(x1, y + 40, unit, { a: "end", s: 13, c: GREY }) : ""); };
+const PIC = {
+  c1() { const row = (v, y, col, name) => tx(8, y + 5, name, { b: 1 }) + v.map((x, i) => `<circle cx="${sc(x, 20, 180, 130, 620)}" cy="${y - (v.indexOf(x) !== i ? 13 : 0)}" r="6" fill="${col}" opacity=".85"/>`).join("") + `<line x1="${sc(v.reduce((a, b) => a + b, 0) / v.length, 20, 180, 130, 620)}" y1="${y - 24}" x2="${sc(v.reduce((a, b) => a + b, 0) / v.length, 20, 180, 130, 620)}" y2="${y + 14}" stroke="var(--ink)" stroke-width="2.5"/>`;
+    return svg(640, 200, "Revenue of each graduate. Accelerate is spread from 30 to 168; Foundations sits between 75 and 85.", row(D.c1.A, 50, ORANGE, "Accelerate") + row(D.c1.F, 115, BLUE, "Foundations") + axis(20, 180, 20, 130, 620, 145, "revenue ($k), one dot per graduate, line = average")); },
+  c2() { const y = (v) => sc(v, 30, 90, 215, 25); return svg(640, 250, "Thirty lines, one per manager, from the score before to the score after. Every line goes up.", D.c2.map((p) => `<line x1="210" y1="${y(p[0])}" x2="470" y2="${y(p[1])}" stroke="${BLUE}" stroke-width="1.5" opacity=".7"/><circle cx="210" cy="${y(p[0])}" r="3.5" fill="${BLUE}"/><circle cx="470" cy="${y(p[1])}" r="3.5" fill="${BLUE}"/>`).join("") + tx(210, 240, "Before", { a: "middle", b: 1 }) + tx(470, 240, "After", { a: "middle", b: 1 }) + [30, 50, 70, 90].map((v) => tx(150, y(v) + 5, v, { a: "end", s: 13 })).join("") + tx(500, 60, "30 of 30 lines go up", { b: 1, c: BLUE }) + tx(500, 82, "average +6.0 points", { s: 14 })); },
+  c3() { const y = (v) => sc(v, 37, 47, 190, 20); return svg(640, 240, "Average weekly revenue of the five layouts with their spread, from Classic, the lowest, to Concept, the highest.", [38, 40, 42, 44, 46].map((v) => `<line x1="70" y1="${y(v)}" x2="620" y2="${y(v)}" stroke="#d5d9df"/>` + tx(60, y(v) + 5, v, { a: "end", s: 13 })).join("") + D.c3.map((g, i) => { const x = 125 + i * 115, last = i === D.c3.length - 1; return `<line x1="${x}" y1="${y(g[1] - g[2])}" x2="${x}" y2="${y(g[1] + g[2])}" stroke="${last ? ORANGE : BLUE}" stroke-width="3"/><circle cx="${x}" cy="${y(g[1])}" r="8" fill="${last ? ORANGE : BLUE}"/>` + tx(x, 215, g[0], { a: "middle", b: last }) + tx(x + 14, y(g[1]) + 5, g[1].toFixed(1), { s: 13 }); }).join("") + tx(70, 236, "weekly revenue ($k): dot = average, line = one standard deviation", { s: 13, c: GREY })); },
+  c4() { const x = (v) => sc(v, 0, 100, 70, 620), y = (v) => sc(v, 40, 100, 200, 15); return svg(640, 250, "Scatter plot of stress and performance. Performance rises until a stress level near 55 and then falls: an upside-down U.", D.c4.map((p) => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${BLUE}" opacity=".8"/>`).join("") + `<line x1="${x(0)}" y1="${y(73.4)}" x2="${x(100)}" y2="${y(74.8)}" stroke="${ORANGE}" stroke-width="2.5" stroke-dasharray="7 5"/>` + tx(x(100), y(74.8) - 8, "the straight line: r = 0.04", { a: "end", c: ORANGE, b: 1, s: 14 }) + axis(0, 100, 20, 70, 620, 205, "stress level") + [40, 60, 80, 100].map((v) => tx(60, y(v) + 5, v, { a: "end", s: 13 })).join("") + tx(8, 14, "performance", { s: 13, c: GREY })); },
+  c5() { const x = (v) => sc(v, 1, 7, 110, 600), y = (v) => sc(v, 1, 7, 215, 25); let h = ""; D.c5.forEach((r, i) => r.forEach((n, j) => { if (n) { const odd = j + 1 <= 3 && i + 1 >= 5; h += `<circle cx="${x(j + 1)}" cy="${y(i + 1)}" r="${3 + 2.6 * Math.sqrt(n)}" fill="${odd ? ORANGE : BLUE}" opacity=".8"/>` + (n >= 6 ? tx(x(j + 1), y(i + 1) + 5, n, { a: "middle", s: 12, c: "#fff", b: 1 }) : ""); } }));
+    return svg(640, 270, "Bubble chart of service quality and loyalty ratings. Most customers follow a rising pattern; a handful rate the service low and still stay loyal.", h + [1, 2, 3, 4, 5, 6, 7].map((v) => tx(x(v), 245, v, { a: "middle", s: 13 }) + tx(80, y(v) + 5, v, { a: "end", s: 13 })).join("") + tx(600, 264, "service quality (1 to 7)", { a: "end", s: 13, c: GREY }) + tx(8, 14, "loyalty (1 to 7); larger bubble = more customers", { s: 13, c: GREY }) + tx(x(2), y(7) - 14, "low service, still loyal", { a: "middle", s: 13, c: ORANGE, b: 1 })); },
+  c6() { const panel = (x0, title, g, s, note) => { const y = (v) => sc(v, 0, 70, 185, 45), bar = (x, v, col, l) => `<rect x="${x}" y="${y(v)}" width="62" height="${185 - y(v)}" fill="${col}"/>` + tx(x + 31, y(v) - 6, v + "%", { a: "middle", b: 1 }) + tx(x + 31, 203, l, { a: "middle", s: 13 }); return tx(x0 + 75, 22, title, { a: "middle", b: 1 }) + bar(x0 + 8, g, BLUE, "Guided") + bar(x0 + 80, s, GREY, "Self-Serve") + tx(x0 + 75, 224, note, { a: "middle", s: 12, c: GREY }); };
+    return svg(640, 232, "Conversion by flow. All customers: Guided 26 percent, Self-Serve 40 percent. Small firms: Guided 16, Self-Serve 9. Enterprise: Guided 66, Self-Serve 49.", panel(20, "All customers", 26, 40, "") + `<line x1="205" y1="10" x2="205" y2="225" stroke="#c9ced6"/>` + panel(235, "Small firms (SMB)", 16, 9, "600 Guided, 200 Self-Serve") + panel(440, "Enterprise", 66, 49, "150 Guided, 700 Self-Serve")); },
+  c7() { const x = (v) => sc(v, -0.7, 0.7, 240, 620), bar = (y, v, col, l1, l2) => tx(8, y + 4, l1, { b: 1, s: 14 }) + tx(8, y + 22, l2, { s: 12, c: GREY }) + `<rect x="${Math.min(x(0), x(v))}" y="${y - 12}" width="${Math.abs(x(v) - x(0))}" height="28" fill="${col}"/>` + tx(v < 0 ? x(v) - 6 : x(v) + 6, y + 7, (v > 0 ? "+" : "−") + Math.abs(v).toFixed(2), { a: v < 0 ? "end" : "start", b: 1 });
+    return svg(640, 150, "Test anxiety and job performance. Alone, the correlation is plus 0.08. In the model with ability and conscientiousness, the coefficient is minus 0.54.", `<line x1="${x(0)}" y1="10" x2="${x(0)}" y2="125" stroke="var(--ink)" stroke-width="1.5"/>` + bar(40, 0.08, GREY, "Test anxiety alone", "correlation with performance") + bar(100, -0.54, ORANGE, "Test anxiety in the model", "ability and conscientiousness held constant")); },
+  c8() { const x = (v) => sc(v, -0.1, 0.65, 235, 620); return svg(640, 330, "Ten attributes: correlation with satisfaction in grey, standardized coefficient in the regression in blue. Fee clarity, support resolution time and app reliability lead in the regression; security features and app speed drop.", `<line x1="${x(0)}" y1="22" x2="${x(0)}" y2="322" stroke="var(--ink)"/>` + tx(240, 14, "grey = alone (correlation) · blue = in the model", { s: 12, c: GREY }) + D.c8.map((r, i) => { const y = 30 + i * 30; return tx(225, y + 14, r[0], { a: "end", s: 13, b: i < 3 }) + `<rect x="${Math.min(x(0), x(r[1]))}" y="${y}" width="${Math.abs(x(r[1]) - x(0))}" height="9" fill="${GREY}"/><rect x="${Math.min(x(0), x(r[2]))}" y="${y + 10}" width="${Math.abs(x(r[2]) - x(0))}" height="11" fill="${BLUE}"/>` + tx(Math.max(x(r[1]), x(r[2])) + 6, y + 15, r[2].toFixed(2), { s: 12, b: 1, c: BLUE }); }).join("")); },
+};
+/* ---------- the eight cases ---------- */
+const out = (rows, cap) => `<div class="recap-wrap"><table class="recap jout">${rows.map((r, i) => `<tr>${r.map((c) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join("")}</tr>`).join("")}</table></div>${cap ? `<p class="hint">${cap}</p>` : ""}`;
+const CASES = [
+  { round: 2, file: "AccelerateFoundation.csv", client: "A start-up incubator", title: "Two training programmes", mins: "8 to 10 minutes",
+    story: "The incubator runs two programmes for founders. <b>Accelerate</b> is intense and costly; <b>Foundations</b> is the standard one. It has the first-year revenue ($k) of 15 graduates from each and wants to know which programme to offer next year.",
+    claim: "Accelerate graduates earn $12.7k more on average ($93.3k against $80.7k). Recommendation: move all founders to Accelerate.", send: false, prob: 1,
+    jasp: ["T-Tests > Independent Samples T-Test.", "Revenue to Dependent Variables, Group to Grouping Variable.", "Tests: tick <b>Welch</b>. Additional Statistics: tick Descriptives.", "Plots: tick Raincloud plots. Look at the two clouds before you read the table."],
+    ask: "The p-value of the Welch test", lo: 0.22, hi: 0.235, show: "0.226",
+    out: () => out([["Test", "t", "df", "p"], ["Welch", "1.27", "14.2", "0.226"]], "") + out([["Group", "N", "Mean", "SD"], ["Accelerate", "15", "93.3", "38.6"], ["Foundations", "15", "80.7", "3.4"]], "95% interval of the difference: from −8.8 to +34.1."),
+    why: "With p = 0.23, chance alone gives a gap this large about one time in four. The interval of the difference runs from −$8.8k to +$34.1k: it includes zero. And look at the spread: Accelerate graduates range from $30k to $168k, Foundations graduates from $75k to $85k.",
+    fix: "The data do not show that Accelerate earns more (p = 0.23). They do show that it is far less predictable. Collect more graduates before deciding." },
+  { round: 2, file: "EmphaticSelling.csv", client: "A retail chain", title: "Empathic selling", mins: "8 to 10 minutes",
+    story: "Thirty store managers went through a coaching programme in empathic selling. Mystery shoppers scored each manager <b>before</b> and <b>after</b> the programme (0 to 100). The chain wants to know whether to extend the programme to all 400 managers.",
+    claim: "Average score 56.2 before and 62.2 after. Independent-samples t-test: p = 0.052. Not significant: the coaching did not work. Recommendation: cancel the programme.", send: false, prob: 2,
+    jasp: ["T-Tests > <b>Paired</b> Samples T-Test.", "Move pre_score and post_score in together as one pair.", "Additional Statistics: tick Descriptives. Plots: tick Raincloud plots (look at the differences).", "To see what the AI did: open EmphaticSellingStacked.csv and run the Independent Samples T-Test."],
+    ask: "The t-value of the paired test (without the sign)", lo: 14.9, hi: 15.05, abs: true, show: "14.98",
+    out: () => out([["Test", "t", "df", "p"], ["Paired: pre_score and post_score", "−14.98", "29", "&lt; .001"], ["Independent (what the AI ran)", "1.98", "58", "0.052"]], "Mean difference: +5.98 points. Standard deviation of the 30 differences: 2.19."),
+    why: "The same thirty managers were measured twice. The independent test compares two wide clouds (managers differ a lot from each other) and almost misses a 6-point gap. The paired test looks at each manager's own change: all 30 went up.",
+    fix: "Every one of the 30 managers improved, by 6.0 points on average (paired t = 15.0, p < .001). The coaching works. The open question is whether 6 points is worth the cost." },
+  { round: 2, file: "store_revenue.csv", client: "A fashion retailer", title: "Five store layouts", mins: "8 to 10 minutes",
+    story: "The retailer tested five store layouts, each in 40 comparable stores, and recorded weekly revenue ($k). One layout will be built in all 200 stores next year.",
+    claim: "ANOVA: F(4, 195) = 47.9, p < .001. Tukey post-hoc test: Concept beats each of the other four layouts; the smallest gap is +$1.6k a week over Boutique (p < .001). Recommendation: build Concept.", send: true, prob: 0,
+    jasp: ["ANOVA > ANOVA. WeeklyRevenue_k to Dependent Variable, Layout to Fixed Factors.", "Display: tick Descriptive statistics and the effect size η².", "Post Hoc Tests: move Layout to the right, tick <b>Tukey</b>.", "Find the row that compares Boutique and Concept."],
+    ask: "Tukey: the mean difference between Concept and Boutique (without the sign)", lo: 1.56, hi: 1.6, abs: true, show: "1.58",
+    out: () => out([["", "F", "df", "p", "η²"], ["Layout", "47.9", "4, 195", "&lt; .001", "0.50"]], "") + out([["Tukey: Concept against", "Mean difference", "p"], ["Boutique", "1.58", "&lt; .001"], ["Modern", "2.60", "&lt; .001"], ["Open plan", "3.64", "&lt; .001"], ["Classic", "4.67", "&lt; .001"]], ""),
+    why: "The AI did both steps. The ANOVA only says that the five layouts are not all equal. The post-hoc test says which ones differ: Concept is ahead of every other layout, also of the runner-up, Boutique. Layout explains half of the differences in revenue (η² = 0.50).",
+    fix: "Nothing to change. A draft can be right: the check was still worth doing, because you could not know that from the draft." },
+  { round: 3, file: "StressPerformance.csv", client: "A bank in Singapore", title: "The trading floor", mins: "6 to 8 minutes",
+    story: "The bank measured the daily stress level (0 to 100, from cortisol) and the trading performance on the next day (0 to 100) of 80 junior traders. The HR director wants to know whether the stress-management programme is worth its budget.",
+    claim: "Pearson r = 0.04 (p = 0.75). Stress has no relationship with performance. Recommendation: close the stress-management programme.", send: false, prob: 3,
+    jasp: ["Set both columns to Scale.", "Regression > Correlation. Move both variables to the right; tick Pearson and Spearman.", "Read the two numbers. Then, under Plots, tick <b>Scatter plots</b>."],
+    ask: "From the scatter plot: at about which stress level is performance highest?", lo: 40, hi: 65, show: "about 55",
+    out: () => out([["", "Pearson r", "p", "Spearman rho", "p"], ["stress_level and performance", "0.04", "0.75", "0.04", "0.74"]], "The scatter plot is in the picture below, after you lock."),
+    why: "A correlation measures how well a straight line fits. Here performance rises with stress up to a level near 55 and falls after it. Below 50 the correlation is +0.96, above 50 it is −0.95. Together they cancel to 0.04.",
+    fix: "Stress and performance are strongly related, in the shape of an upside-down U: best at a medium level, worse when stress is very low or very high. Keep the programme for the traders above the peak." },
+  { round: 3, file: "ServQualLoyalty.csv", client: "A regional retail bank", title: "The loyalty study", mins: "6 to 8 minutes",
+    story: "The bank asked 140 customers two questions, both answered from 1 to 7: \"How would you rate the quality of our service?\" and \"How likely are you to stay with us in the next 12 months?\" The board decides next week whether to invest in service.",
+    claim: "Pearson r = 0.33: service quality explains 11% of loyalty. A weak link. Recommendation: do not invest in service.", send: false, prob: 4,
+    jasp: ["Regression > Correlation. Move Service_Quality and Loyalty to the right.", "Tick Pearson and <b>Spearman</b>.", "Plots: tick Scatter plots. Where are most customers, and who is far from them?"],
+    ask: "Spearman's rho", lo: 0.57, hi: 0.59, show: "0.58",
+    out: () => out([["", "Pearson r", "p", "Spearman rho", "p"], ["Service_Quality and Loyalty", "0.33", "&lt; .001", "0.58", "&lt; .001"]], ""),
+    why: "Answers from 1 to 7 are ordered categories: a 6 is more than a 5, but the steps need not be equal. Spearman's rho uses only the order, and it is 0.58. Pearson's r is also pulled down by a handful of customers who rate the service low and still stay loyal.",
+    fix: "Customers who rate the service higher are clearly more loyal (Spearman's rho = 0.58). A few customers stay loyal in spite of poor service: find out what keeps them." },
+  { round: 3, file: "SelfServeGuided.csv", client: "A software company", title: "Self-Serve or Guided?", mins: "8 to 10 minutes",
+    story: "The company tested two ways to start a free trial with 1,650 business customers. <b>Self-Serve</b>: sign up and follow the tips in the app. <b>Guided</b>: a 30-minute call with a customer-success person and a dashboard built for the customer. Guided is expensive, and the team that runs it has twelve people.",
+    claim: "Self-Serve converts 40% of trials into paying customers, Guided 26% (chi-square = 39.8, p < .001). Recommendation: cancel Guided.", send: false, prob: 5,
+    jasp: ["Frequencies > Contingency Tables. Rows: flow. Columns: converted.", "Cells: tick Percentages, <b>Row</b>. This is what the AI saw.", "Now also move <b>segment</b> to Layers. JASP repeats the table inside each segment.", "Compare Guided and Self-Serve inside SMB, then inside Enterprise."],
+    ask: "Inside Enterprise: the share of Guided trials that converted, in %", lo: 65, hi: 67, show: "66",
+    out: () => out([["", "Flow", "Converted", "Trials", "Share"], ["All", "Guided", "192", "750", "26%"], ["All", "Self-Serve", "363", "900", "40%"], ["SMB", "Guided", "93", "600", "16%"], ["SMB", "Self-Serve", "17", "200", "9%"], ["Enterprise", "Guided", "99", "150", "66%"], ["Enterprise", "Self-Serve", "346", "700", "49%"]], ""),
+    why: "Guided wins inside both segments. It loses in the total because it was given mostly to small firms (600 of its 750 trials), and small firms convert far less whatever the flow. The segment decides who gets which flow and how often they convert: a third variable.",
+    fix: "Guided converts better for small firms (16% against 9%) and for enterprise customers (66% against 49%). Keep it. The total only shows that Guided got the hard customers." },
+  { round: 4, file: "PerformanceAnxiety.csv", client: "A consulting firm's HR team", title: "Who performs?", mins: "8 to 10 minutes",
+    story: "The firm tested 200 employees on cognitive ability, conscientiousness and test anxiety, and has their job-performance rating a year later. HR wants a shorter test for new hires and asks what can be dropped.",
+    claim: "Test anxiety and job performance: r = 0.08 (p = 0.29). Anxiety is unrelated to performance. Recommendation: drop the anxiety test.", send: false, prob: 6,
+    jasp: ["Regression > Correlation. Move the four variables (not the ID) to the right. Plots: tick Heatmap.", "Regression > Linear Regression. job_performance to Dependent Variable; the three others to Covariates.", "Statistics: tick Estimates and Tolerance and VIF.", "Compare the correlation of test_anxiety with its coefficient in the regression."],
+    ask: "The coefficient of test_anxiety in the regression (with its sign)", lo: -0.55, hi: -0.54, show: "−0.54",
+    out: () => out([["Predictor", "r with performance", "Coefficient in the regression", "p"], ["cognitive_ability", "0.64", "0.44", "&lt; .001"], ["conscientiousness", "0.65", "0.40", "&lt; .001"], ["test_anxiety", "0.08", "−0.54", "&lt; .001"]], "R² = 0.64. Test anxiety and cognitive ability correlate 0.62."),
+    why: "Able people are also more anxious here (r = 0.62). Ability lifts performance, anxiety lowers it, and in the simple correlation the two cancel. The regression compares people of the same ability and conscientiousness: there, more anxiety means clearly lower performance.",
+    fix: "Among employees of equal ability and conscientiousness, higher test anxiety goes with lower performance (coefficient −0.54, p < .001). Keep the anxiety test." },
+  { round: 4, file: "SatisfactionPredictors.csv", client: "A challenger bank", title: "Three of ten", mins: "8 to 10 minutes",
+    story: "The bank asked 350 customers to rate ten attributes (1 to 7) and their overall satisfaction. The CEO has budget to improve <b>three</b> of the ten next quarter. The product team says: \"Obviously app speed and the ATM network.\"",
+    claim: "Regression with all ten attributes (R² = 0.79). Largest standardized coefficients: fee clarity 0.43, support resolution time 0.39, app reliability 0.32. Security features has the second-highest correlation with satisfaction (0.55) but adds little once the others are in the model (0.12). Recommendation: fee clarity, resolution time, app reliability.", send: true, prob: 0,
+    jasp: ["Check that all columns are Scale.", "Regression > Linear Regression. satisfaction to Dependent Variable; the ten attributes to Covariates.", "Statistics: tick Estimates. Read the column <b>Standardized</b>.", "Sort the ten attributes in your head by that column. Where is the product team's favourite, app speed?"],
+    ask: "The standardized coefficient of app_speed", lo: 0.12, hi: 0.14, show: "0.13",
+    out: () => out([["Attribute", "r with satisfaction", "Standardized coefficient"]].concat(D.c8.map((r) => [r[0], r[1].toFixed(2), r[2].toFixed(2)])), "R² = 0.79."),
+    why: "The AI used the right tool and read it correctly. App speed and app reliability overlap strongly (r = 0.89): once reliability is in the model, speed adds little (0.13). The ATM network adds almost nothing (0.04). The product team's \"obviously\" does not survive the data.",
+    fix: "Nothing to change. Two of the eight drafts were right, and from the draft alone they looked exactly like the other six." },
+];
+CASES.forEach((c, i) => { c.id = "c" + (i + 1); c.n = i + 1; c.word = WORDS[i]; });
+const SCREENS = ["intro"].concat(...CASES.map((c) => ["g" + c.n, c.id + "a", c.id + "b"]), ["memo", "end"]);
+let S = { at: 0, max: 0, a: {}, group: "", t: {}, w: {}, fbd: {}, sent: null };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 let preview = location.hash === "#facilitator";
 window.addEventListener("hashchange", () => { preview = location.hash === "#facilitator"; render(); });
@@ -184,11 +294,8 @@ const stamp = (id) => { if (!S.t[id]) S.t[id] = Date.now(); };
 const minutes = (a, b) => (S.t[a] && S.t[b] ? Math.max(1, Math.round((S.t[b] - S.t[a]) / 60000)) : "");
 function checkCode(list) { let h = 5381; for (const c of list.join("|")) h = (h * 33 + c.charCodeAt(0)) % 2147483647; return h.toString(36).toUpperCase(); }
 const app = document.getElementById("app");
-let RO = false; /* a step that is already locked is shown read-only */
-
-/* ---------- building blocks ---------- */
-const owner = (t, who) => `<div class="quote">${t}<div class="who">${who}</div></div>`;
-const QM = "The quality manager", PM = "The product manager", SM = "The purchasing manager";
+let RO = false;
+/* ---------- inputs ---------- */
 function advice(key, label, options) {
   const v = S.a[key], sure = S.a[key + "Sure"];
   if (RO) return `<div class="locked"><b>${label}</b>${esc(v || "")}${sure == null ? "" : " (" + sure + "% sure)"}</div>`;
@@ -200,244 +307,180 @@ function pick(key, label, options) {
   if (RO) return `<div class="locked"><b>${label}</b>${esc(S.a[key] || "")}</div>`;
   return `<div><label>${label}</label><div class="choices" role="group" aria-label="${label}">${options.map((o) => `<button type="button" class="choice" data-choice="${key}" data-val="${esc(o)}" aria-pressed="${S.a[key] === o}">${esc(o)}</button>`).join("")}</div></div>`;
 }
-function num(key, label, min, max, hint) {
+function dec(key, label) {
   if (RO) return `<div class="locked"><b>${label}</b>${esc(S.a[key] == null ? "" : S.a[key])}</div>`;
-  return `<div><label for="${key}">${label}</label><input type="text" inputmode="numeric" id="${key}" data-num="${key}" data-min="${min}" data-max="${max}" value="${esc(S.a[key] == null ? "" : S.a[key])}" style="max-width:8rem">${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
+  return `<div><label for="${key}">${label}</label><input type="text" inputmode="text" id="${key}" data-dec="${key}" value="${esc(S.a[key] == null ? "" : S.a[key])}" style="max-width:9rem" autocomplete="off"></div>`;
 }
 function textQ(key, label, rows) {
   if (RO) return `<div class="locked"><b>${label}</b>${esc(S.a[key] || "")}</div>`;
   return `<div><label for="${key}">${label}</label><textarea id="${key}" data-text="${key}" rows="${rows || 2}" maxlength="240">${esc(S.a[key] || "")}</textarea></div>`;
 }
-const numOK = (k) => S.a[k] !== undefined && S.a[k] !== "" && !isNaN(Number(S.a[k]));
+const toNum = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(/[−–]/g, "-").replace(",", ".").replace(/[^\d.\-]/g, "")); return isFinite(n) ? n : null; };
+const numRight = (c) => { let n = toNum(S.a[c.id + "num"]); if (n == null) return false; if (c.abs) n = Math.abs(n); return n >= c.lo - 1e-9 && n <= c.hi + 1e-9; };
 const textOK = (k) => (S.a[k] || "").trim().length >= 1;
-
-function dotPlot() {
-  const W = 560, rowH = 120, x = (v) => 60 + (v - 1) * 72; let h = `<svg viewBox="0 0 ${W} ${rowH * 2 + 40}" role="img" aria-label="Each dot is one customer's rating, for the new process and the old process" style="width:100%;height:auto">`;
-  Object.keys(MENU).forEach((name, r) => {
-    const base = 100 + r * rowH, cnt = {}; h += `<text x="4" y="${base - 70}" font-size="15" font-weight="700" fill="#1f2a37">${name}</text><line x1="40" x2="${W - 10}" y1="${base}" y2="${base}" stroke="#9aa1ab"/>`;
-    MENU[name].forEach((v) => { cnt[v] = (cnt[v] || 0) + 1; h += `<circle cx="${x(v)}" cy="${base - 10 - (cnt[v] - 1) * 11}" r="5" fill="${r ? "#5f6672" : "#1e6fa8"}"/>`; });
-  });
-  for (let v = 1; v <= 7; v++) h += `<text x="${x(v)}" y="${rowH * 2 + 14}" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2a37">${v}</text>${v === 1 || v === 4 || v === 7 ? `<text x="${v === 1 ? 20 : v === 7 ? W - 4 : x(v)}" y="${rowH * 2 + 32}" font-size="12" text-anchor="${v === 1 ? "start" : v === 7 ? "end" : "middle"}" fill="#5f6672">${WORDS7[v - 1]}</text>` : ""}`;
-  return h + `</svg><p class="hint">Each dot is one customer. The dot sits above the rating that customer gave.</p>`;
-}
-const CSV_MENU = "data:text/csv;charset=utf-8," + encodeURIComponent("process,score\n" + Object.keys(MENU).map((k) => MENU[k].map((v) => k + "," + v).join("\n")).join("\n") + "\n");
-function simulate() { /* 1,000 rounds of ten users who each pick a design like a coin flip */
-  const tally = Array(11).fill(0);
-  for (let n = 0; n < 1000; n++) { let k = 0; for (let i = 0; i < 10; i++) k += Math.random() < 0.5 ? 1 : 0; tally[k]++; }
-  return tally;
-}
-function simView(t) {
-  const max = Math.max(...t), hot = t.slice(7).reduce((x, y) => x + y, 0);
-  return `<div class="simbars">${t.map((n, k) => `<div class="simcol${k >= 7 ? " hot" : ""}"><span>${n}</span><i style="height:${Math.round((n / max) * 120) + 2}px"></i><b>${k}</b></div>`).join("")}</div>
-    <p class="hint">Under each bar: how many of the ten users picked the new design. Above each bar: in how many of the 1,000 rounds that happened. The product manager's result is 7.</p><p>In <b>${hot} of 1,000</b> rounds, luck alone gave the new design <b>7 or more</b> of the ten users: about <b>${Math.round(hot / 10)} times in 100</b>.</p>`;
-}
-const pct = (y, n) => Math.round((100 * y) / n) + "%";
-function dots(y, n) { let h = '<div class="dots">'; for (let i = 0; i < n; i++) h += `<i class="${i < y ? "yes" : "no"}"></i>`; return h + "</div>"; }
-function block(label, y, n) { return `<div class="gblock"><p class="rowlabel">${label}</p>${dots(y, n)}<p><b>${y} of ${n}</b> on time = <b>${pct(y, n)}</b></p></div>`; }
-function guestsView() {
-  const tot = (s) => [G3.own[s][0] + G3.party[s][0], G3.own[s][1] + G3.party[s][1]];
-  let h = `<p class="hint">Each dot is one order. Green = delivered on time. Grey = late.</p><p class="rowlabel hot">All 100 orders</p><div class="gpair">${["Counter", "Table"].map((s) => block(SVC[s], ...tot(s))).join("")}</div>`;
-  if (!S.split && !RO) return h + `<p>The order system also shows the type of each order: a <b>standard order</b>, or a <b>rush order</b> that is needed within a week.</p><p><button type="button" class="go secondary" data-split>Split the orders by type</button></p>`;
-  return h + [["own", "Standard orders (50)"], ["party", "Rush orders (50)"]].map(([k, l]) => `<p class="rowlabel hot">${l}</p><div class="gpair">${["Counter", "Table"].map((s) => block(SVC[s], ...G3[k][s])).join("")}</div>`).join("");
-}
-
-/* ---------- the steps ---------- */
-const STEP = {
-  intro: { html: () => `<h1>The Inbox</h1><p>You are the analysts of a company. Three managers send you tickets. Each has a number, and a plan. They need advice they can act on.</p>
-      <div class="card stack"><p><b>How it works</b></p><p>Work in pairs or groups of three, with one laptop that has JASP. One of you writes on this page; change who writes at each ticket.</p><p>Each step is locked before the next one opens. Nothing is graded: your answers are used for research on teaching only.</p></div>
-      ${RO ? `<div class="locked"><b>Group name</b>${esc(S.group)}</div>` : `<div><label for="group">Choose a name for your group</label><input type="text" id="group" data-group maxlength="40" autocomplete="off" value="${esc(S.group)}" placeholder="Your own choice" style="max-width:22rem"><p class="hint">An idea: build the name from the first letters of everyone's first names.</p></div>`}`,
-    ok: () => (S.group || "").trim().length >= 1, go: "Open the first ticket" },
-  t1a: { mins: "about 3 minutes", html: () => `<h1>Ticket 1: the new returns process</h1><p>The company tests a <b>new process</b> for handling product returns. Ten customers went through the new process and ten through the <b>old process</b>. Each customer answered “How satisfied are you with how your return was handled?” on a scale from <b>1 = very dissatisfied</b> to <b>7 = very satisfied</b>.</p>${SCALE}
-      ${owner("“The average rating of the new process is 4.6. The average rating of the old process is 4.0. We roll out the new process to all customers. Agreed?”", QM)}${advice("t1first", "What do you advise, from what the manager has told you?", ["Roll out the new process", "Keep the old process", "Not enough to decide"])}`,
-    ok: () => adviceDone("t1first"), go: "Lock our advice and see the data" },
-  t1b: { mins: "5–7 minutes", html: () => `<h1>Ticket 1: look at the 20 ratings</h1><div class="card stack"><p><b>With JASP</b></p><p>1. <a href="${CSV_MENU}" download="returns.csv">Download returns.csv</a> and open it in JASP.<br>2. Descriptives → move <b>score</b> to Variables and <b>process</b> to Split.<br>3. Tick Median. Under Basic plots, tick Dot plots.</p>
-      <p><b>Without a laptop</b></p>${S.pic || RO ? dotPlot() : `<p><button type="button" class="go secondary" data-pic>Show the picture here</button></p>`}</div>
-      ${num("t1mnew", "New process: the rating of the middle customer (the median), from 1 to 7", 1, 7)}${num("t1mold", "Old process: the rating of the middle customer (the median), from 1 to 7", 1, 7)}${pick("t1jasp", "How did you look at the data?", ["In JASP", "On this page", "Both"])}
-      ${RO || (numOK("t1mnew") && numOK("t1mold") && !!S.a.t1jasp) ? advice("t1later", "What do you advise now?", ["Roll out the new process", "Keep the old process", "Not enough to decide"]) : `<div class="locked"><b>Your new advice opens after the data</b>Fill in the two medians and how you looked at the data first.</div>`}`,
-    ok: () => numOK("t1mnew") && numOK("t1mold") && !!S.a.t1jasp && adviceDone("t1later"), go: "Lock and open ticket 2" },
-  t2a: { mins: "about 2 minutes", html: () => `<h1>Ticket 2: luck or real?</h1><p>The company has a new design for its ordering app. <b>10 users try both designs</b>, and each one says which they prefer.</p>
-      ${owner("“Seven of the ten users chose the new design. Seven out of ten! Our users prefer the new design.”", PM)}
-      <div class="card stack"><p><b>Could that be luck?</b></p><p>Imagine users have <b>no preference</b> at all. Then each user picks one of the two designs at random, like <b>flipping a coin</b>.</p><p>Ten users, ten coin flips. Sometimes 5 pick the new design, sometimes 4 or 6, and sometimes 7 or more, by luck alone.</p></div>
-      ${pick("t2guess", "Your guess: with ten such users, how often does luck alone give the new design 7 or more?", ['Almost never: about 1 time in 100', 'Rarely: about 5 times in 100', 'Fairly often: about 17 times in 100', 'About half the time: 50 times in 100'])}`,
-    ok: () => !!S.a.t2guess, go: "Lock our guess and get the cards" },
-  t2b: { mins: "8–10 minutes", html: () => `<h1>Ticket 2: let luck choose</h1><div class="card stack"><p><b>With playing cards</b></p><p>1. Shuffle your cards well.<br>2. Turn over <b>10 cards</b>. Each card is one user with no preference.<br>&nbsp;&nbsp;&nbsp;&nbsp;<b>Red</b> = this user picks the new design. <b>Black</b> = the old design.<br>3. Count the red cards. Do this three times.</p></div>
-      ${num("t2s1", "Round 1: how many of the 10 users picked the new design (red cards)?", 0, 10)}${num("t2s2", "Round 2", 0, 10)}${num("t2s3", "Round 3", 0, 10)}
-      <p><b>Now tell the class.</b> One of you puts three crosses on the board, one for each round, above the number you counted.</p>
-      <div class="card stack"><p><b>Then let the computer do 1,000 rounds</b></p>${S.sim ? simView(S.sim) : (numOK("t2s1") && numOK("t2s2") && numOK("t2s3") ? `<p><button type="button" class="go secondary" data-sim>Do 1,000 rounds</button></p>` : `<p class="hint">Enter your three counts first.</p>`)}</div>
-      ${RO || S.sim ? pick("t2says", "The product manager said: “Seven out of ten! Our users prefer the new design.” What do you say now?", ['Seven of ten is convincing: launch the new design', 'It could easily be luck: test with more users first', 'It shows that users prefer the old design']) : `<div class="locked"><b>Your answer to the product manager opens after the 1,000 rounds</b>Do your three rounds with the cards and the 1,000 rounds first.</div>`}
-      ${RO ? "" : `<div><label for="word">The class word opens ticket 3. Your teacher gives it when the board is full.</label><input type="text" id="word" data-word value="${S.word ? CLASS_WORD : ""}" style="max-width:12rem" autocomplete="off">${S.word ? `<p class="hint">Correct.</p>` : ""}</div>`}`,
-    ok: () => numOK("t2s1") && numOK("t2s2") && numOK("t2s3") && !!S.sim && !!S.a.t2says && S.word, go: "Lock and open ticket 3" },
-  t3a: { mins: "about 3 minutes", html: () => `<h1>Ticket 3: supplier A or supplier B?</h1><p>Two suppliers deliver the same component. Last quarter each of them delivered <b>50 orders</b>. The company wants to work with one supplier only.</p>
-      ${owner("“Supplier A: 35 of 50 orders on time, that is 70%. Supplier B: 25 of 50 on time, only 50%. I will drop supplier B and give all orders to A. Agreed?”", SM)}${advice("t3first", "What do you advise, from what the manager has told you?", ["Drop supplier B", "Keep supplier B", "Not enough to decide"])}`,
-    ok: () => adviceDone("t3first"), go: "Lock our advice and see the orders" },
-  t3b: { mins: "5–7 minutes", html: () => `<h1>Ticket 3: the 100 orders</h1><div class="table-top">${guestsView()}</div>
-      ${S.split || RO ? `${pick("t3ind", "Standard orders: which supplier has the larger share on time?", ["Supplier A", "Supplier B"])}${pick("t3grp", "Rush orders: which supplier has the larger share on time?", ["Supplier A", "Supplier B"])}${pick("t3where", "Who gets most of the rush orders?", ["Supplier A", "Supplier B"])}
-      ${advice("t3later", "What do you advise now?", ["Drop supplier B", "Keep supplier B", "Not enough to decide"])}` : ""}`,
-    ok: () => !!S.split && !!S.a.t3ind && !!S.a.t3grp && !!S.a.t3where && adviceDone("t3later"), go: "Lock and open ticket 4" },
-  t4: { mins: "5–7 minutes", html: () => `<h1>Ticket 4: which tool?</h1><p>The three managers have six more questions. Choose one tool for each. Every tool is used once.</p>
-      ${ASKS.map((q, i) => (RO ? `<div class="locked"><b>${i + 1}. ${q}</b>${esc(S.a["t4q" + i] || "")}</div>` : `<div><label for="t4q${i}">${i + 1}. ${q}</label><select id="t4q${i}" data-sel="t4q${i}"><option value="">Choose a tool</option>${TOOLS.map((t) => `<option${S.a["t4q" + i] === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>`)).join("")}`,
-    ok: () => ASKS.every((q, i) => !!S.a["t4q" + i]), go: "Lock and write the memo" },
-  memo: { mins: "3–4 minutes", html: () => `<h1>Your memo to the managers</h1><p>You have answered their four tickets. Managers are busy and read one line. Write the one message they should remember:</p><p>• <b>one piece of advice</b> on what to do now, and<br>• <b>one thing to watch out for</b> whenever they look at their own numbers.</p>${textQ("memo", "Our memo, in one or two sentences", 3)}`,
-    ok: () => textOK("memo"), go: "Finish" },
-};
-/* ---------- instant feedback: shown after a step is locked, never before ---------- */
-const PRAISE = ["Good job!", "Well done!", "Nice work!", "Great teamwork!", "Keep going!"];
+const draft = (c) => `<div class="draft"><div class="drafthead"><span>AI analyst · draft ${c.n} of 8</span><span>to: ${c.client}</span></div><p>${c.claim}</p><div class="draftfoot">Goes out today at 17:00, unless you stop it.</div></div>`;
+/* the outbox: one line per draft */
+const callOf = (c) => (S.fbd[c.id + "b"] ? (S.a[c.id + "later"] === SEND ? "sent" : "stopped") : "");
+function outbox(now) { return `<div class="outbox">${CASES.map((c) => { const k = callOf(c); return `<div class="obrow ${k} ${c.n === now ? "now" : ""}"><span class="obn">${c.n}</span><span class="obt">${S.w[c.n] || preview ? c.title : "Draft " + c.n}</span><span class="obs">${k === "sent" ? "✓ sent" : k === "stopped" ? "✗ stopped" : c.n === now ? "your check" : "waiting"}</span></div>`; }).join("")}</div>`; }
+/* ---------- feedback ---------- */
 const stars = (n, max) => `<span class="st" aria-label="${n} of ${max} stars">${"★".repeat(n)}<i>${"★".repeat(max - n)}</i></span>`;
 const line = (ok, t) => `<p class="fbline"><b class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"}</b><span>${t}</span></p>`;
-const FB = {
-  t1a: () => ({ n: 1, max: 1, quick: "Advice locked. Now look at the data." }),
-  t2a: () => ({ n: 1, max: 1, quick: "Guess locked. Now test it with cards." }),
-  t3a: () => ({ n: 1, max: 1, quick: "Advice locked. Now look at the orders." }),
-  memo: () => ({ n: 1, max: 1, quick: "Memo written. The managers have their answer." }),
-  t1b: () => { const A = S.a, a = Number(A.t1mnew) === 3, b = Number(A.t1mold) === 4;
-    const adv = A.t1later === "Roll out the new process" ? "You still advise the roll-out. Six of the ten customers of the new process answered 3, below the typical customer of the old process. Bring your reasons to the class discussion."
-      : A.t1first === "Roll out the new process" ? "You changed your advice when you saw the picture. That is what looking at the data is for." : "Your advice held when you saw the picture.";
-    return { n: 1 + a + b, max: 3, title: "Ticket 1 closed", html: line(a, `New process, the middle customer: you wrote ${esc(A.t1mnew)}. It is <b>3</b> (somewhat dissatisfied).`) + line(b, `Old process, the middle customer: you wrote ${esc(A.t1mold)}. It is <b>4</b> (neither).`)
-      + `<p>Six customers of the new process answered 3 and four answered 7. <b>Nobody is near the average of 4.6.</b> An average can describe a customer who does not exist, so look at the picture first.</p><p>${adv}</p>` }; },
-  t2b: () => { const A = S.a, g = (A.t2guess || "").startsWith("Fairly often"), t = (A.t2says || "").includes("luck"), k = [A.t2s1, A.t2s2, A.t2s3].filter((v) => Number(v) >= 7).length;
-    return { n: 1 + g + t, max: 3, title: "Ticket 2 closed", html: line(g, `Your guess: “${esc(A.t2guess)}”. Luck alone gives 7 or more in about <b>17 of 100</b> rounds. ${g ? "" : "Most people guess lower."}`)
-      + `<p class="fbline"><b class="ok">✓</b><span>Your three rounds: ${k} of 3 showed 7 or more.</span></p>` + line(t, `You say: “${esc(A.t2says)}”.`)
-      + `<p>Seven of ten is what luck does about <b>one time in six</b>. A result counts as evidence when luck would rarely produce it; the usual limit is 5 times in 100. That number is the <b>p-value</b>.</p>` }; },
-  t3b: () => { const A = S.a, a = A.t3ind === "Supplier B", b = A.t3grp === "Supplier B", c = A.t3where === "Supplier B";
-    return { n: 0 + a + b + c, max: 3, title: "Ticket 3 closed", html: line(a, "Standard orders: supplier B wins, 90% against 80%.") + line(b, "Rush orders: supplier B wins, 40% against 30%.") + line(c, "Supplier B gets most of the rush orders: 40 of 50.")
-      + `<p>Supplier B is better on <b>both</b> types of order and still looks worse overall. Rush orders are harder to deliver on time, and supplier B gets most of them. <b>A third variable can turn a comparison around.</b></p>` }; },
-  t4: () => { const right = KEYS4.map((k, i) => S.a["t4q" + i] === TOOLS[k]), r = right.filter(Boolean).length;
-    return { n: Math.floor(r / 2), max: 3, title: "Ticket 4 closed: " + r + " of 6", html: ASKS.map((q, i) => line(right[i], `${i + 1}. ${q} <b>${TOOLS[KEYS4[i]]}</b>`)).join("")
-      + `<p>The choice follows from two things: what kind of variable the outcome is, and how many groups or predictors you compare.</p>` }; },
-};
-const fbOf = (id) => (FB[id] && S.fbd[id] ? FB[id]() : null);
-const starTotal = () => Object.keys(FB).reduce((n, id) => n + (S.fbd[id] ? FB[id]().n : 0), 0);
-const STAR_MAX = 16;
-function toast(n, text) {
-  document.querySelectorAll(".startoast").forEach((x) => x.remove()); const t = document.createElement("div"); t.className = "startoast"; t.setAttribute("role", "status");
-  const one = String(text).replace(/[.!?]+$/, ""); t.innerHTML = `<span class="st">${"★".repeat(Math.max(1, Math.min(3, n)))}</span> ${PRAISE[starTotal() % PRAISE.length].replace("!", "")}: ${one.charAt(0).toLowerCase() + one.slice(1)}.`; document.body.appendChild(t); t.addEventListener("click", () => t.remove());
+function score(c) { const a = numRight(c), b = (S.a[c.id + "later"] === SEND) === c.send, p = S.a[c.id + "prob"] === PROBLEMS[c.prob]; return { a, b, p, n: (a ? 1 : 0) + (b ? 1 : 0) + (p ? 1 : 0) }; }
+const starTotal = () => CASES.reduce((n, c) => n + (S.fbd[c.id + "b"] ? score(c).n : 0), 0);
+const STAR_MAX = 24;
+function reveal(c) { return `<div class="card stack mirror"><h3>${c.send ? "This draft was right" : "This draft was wrong"}</h3>${PIC[c.id]()}<p>${c.why}</p><div class="locked"><b>${c.send ? "The right call: send it" : "The right call: stop it. What should go to the client instead"}</b>${c.fix}</div></div>`; }
+function fbCard(c) { const s = score(c); return `<div class="feedback" role="status"><h2>${stars(s.n, 3)} ${s.n === 3 ? "A full check" : s.n === 2 ? "Nearly there" : "Look again"}</h2>
+  ${line(s.a, s.a ? "Your number is right: " + c.show + "." : "The number is " + c.show + ". You typed " + esc(S.a[c.id + "num"]) + ".")}${line(s.b, c.send ? "The draft was right, and could be sent." : "The draft was wrong, and had to be stopped.")}${line(s.p, "Best description: <b>" + PROBLEMS[c.prob] + "</b>.")}</div>${reveal(c)}`; }
+function toast(n, text) { document.querySelectorAll(".startoast").forEach((x) => x.remove()); const t = document.createElement("div"); t.className = "startoast"; t.setAttribute("role", "status"); t.innerHTML = `<span class="st">${"★".repeat(n) || "·"}</span> ${text}`; document.body.appendChild(t); t.addEventListener("click", () => t.remove()); }
+/* ---------- screens ---------- */
+function stepOf(id) {
+  if (id === "intro") return { go: "Start", ok: () => S.group.trim().length >= 2, html: () => `<h1>The Human Check</h1>
+    <div class="card stack"><p><b>Monday, 08:10.</b> Your analytics firm switched on an <b>AI analyst</b> last week. Last night it worked through eight client files and wrote one conclusion for each.</p><p>All eight go to the clients <b>today at 17:00</b>. The house rule: nothing leaves the building without a human check. Today, <b>you are the human check</b>.</p>${outbox(0)}</div>
+    <div class="card stack"><h2>How it works</h2><p>The lab runs next to the lecture, from round 2 to round 4. Your teacher presents a tool, then gives the word that opens the next draft.</p><ol class="how"><li><b>Read</b> the draft and decide: would you send it? Nothing is shown before you decide.</li><li><b>Check</b> it in JASP with the client's data.</li><li><b>Decide</b> again, and say what is wrong, if anything.</li></ol><p>One laptop with JASP per group. Talk first, then answer. Each draft gives up to three stars.</p></div>
+    ${RO ? `<div class="locked"><b>Group name</b>${esc(S.group)}</div>` : `<div><label for="grp">Group name</label><input id="grp" type="text" data-group value="${esc(S.group)}" maxlength="40" autocomplete="off"><p class="hint">At least two characters, for example your initials: TEAM.</p></div>`}` };
+  if (id === "memo") return { go: "Lock and see our case file", ok: () => textOK("memo"), html: () => `<h1>All eight drafts are checked</h1>${outbox(0)}<div class="card stack"><p>The AI analyst will write tomorrow's drafts too.</p>${textQ("memo", "One sentence for your colleagues: before you trust a number from an AI, what do you check first?", 3)}</div>` };
+  const c = CASES[Number(id.replace(/\D/g, "")) - 1];
+  if (id[0] === "g") return { gate: c, ok: () => !!S.w[c.n], html: () => `<h1>Draft ${c.n} of 8</h1>${outbox(c.n)}<div class="card stack"><h2>Wait for your teacher</h2><p>${c.n === 1 ? "The first draft opens with a word from your teacher." : "Listen to the next part of the lecture. The tool you need for draft " + c.n + " comes now."}</p><div><label for="word">The word for draft ${c.n}</label><input id="word" type="text" data-word="${c.n}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word" style="max-width:14rem"></div><p class="small" id="wordmsg" role="status"></p></div>` };
+  if (id.endsWith("a")) return { go: "Lock our first call", ok: () => adviceDone(c.id + "first"), mins: "About 2 minutes", html: () => `<h1>Draft ${c.n}: ${c.title}</h1><div class="card stack"><p class="client">${c.client}</p><p>${c.story}</p><p class="hint">Data: <b>${c.file}</b>. Do not open it yet.</p></div>${draft(c)}${advice(c.id + "first", "Before any analysis: what do you do with this draft?", [SEND, STOP])}` };
+  return { go: "Lock our check", ok: () => toNum(S.a[c.id + "num"]) != null && !!S.a[c.id + "later"] && !!S.a[c.id + "prob"], mins: c.mins, html: () => `<h1>Draft ${c.n}: check it</h1>${draft(c)}
+    <div class="card stack"><h2>In JASP</h2><p>Open <b>${c.file}</b>.</p><ol class="how">${c.jasp.map((s) => `<li>${s}</li>`).join("")}</ol>${S.a[c.id + "out"] ? `<div class="stack"><p><b>The JASP output</b></p>${c.out()}</div>` : RO ? "" : `<p><button type="button" class="go secondary" data-out="${c.id}">JASP is not working: show us the output</button></p>`}</div>
+    ${dec(c.id + "num", c.ask)}${pick(c.id + "later", "After your check: what do you do with this draft?", [SEND, STOP])}${pick(c.id + "prob", "Which of the following best describes the AI's conclusion?", PROBLEMS)}` };
 }
-function fbCard(id) { const f = fbOf(id); if (!f || f.quick) return ""; return `<div class="feedback" role="status"><h2>${stars(f.n, f.max)} ${f.title}</h2>${f.html}</div>`; }
 const FIELDS = () => {
-  const A = S.a, right = KEYS4.filter((k, i) => A["t4q" + i] === TOOLS[k]).length;
-  const f = [S.group, A.t1first, A.t1firstSure, A.t1mnew, A.t1mold, A.t1later, A.t1laterSure, A.t2guess, [A.t2s1, A.t2s2, A.t2s3].join(" "), A.t2says, A.t3first, A.t3firstSure, A.t3ind, A.t3grp, A.t3where, A.t3later, A.t3laterSure,
-    ASKS.map((q, i) => (i + 1) + ":" + (A["t4q" + i] || "")).join("; "), right, A.memo, minutes("t1a", "end"), A.t1jasp, starTotal()].map(clean);
+  const f = [S.group].concat(CASES.map((c) => [S.a[c.id + "first"] === SEND ? "Send" : "Stop", S.a[c.id + "firstSure"], toNum(S.a[c.id + "num"]), S.a[c.id + "later"] === SEND ? "Send" : "Stop", PROBLEMS.indexOf(S.a[c.id + "prob"]), S.a[c.id + "out"] ? "shown" : "jasp"].join("|")), [S.a.memo, starTotal(), minutes("c1a", "end")]).map(clean);
   f.push(checkCode(f)); return f;
 };
 function formLink() { const f = FIELDS(); let u = FORM_URL; for (let i = f.length; i >= 1; i--) u = u.replace(new RegExp("=Q" + i + "(?=&|$)"), "=" + encodeURIComponent(f[i - 1])); return u; }
-function notesText() {
-  const A = S.a, s = (k) => (A[k + "Sure"] == null ? "" : " (" + A[k + "Sure"] + "% sure)");
-  return ["The Inbox, Session 3: group " + S.group, "", "TICKET 1: the new returns process", "First advice: " + (A.t1first || "") + s("t1first"), "Middle rating, new process: " + A.t1mnew + ", old process: " + A.t1mold, "Advice after the data: " + (A.t1later || "") + s("t1later"), "",
-    "TICKET 2: luck or real?", "Our guess: " + A.t2guess, "Users who picked the new design in our three rounds: " + [A.t2s1, A.t2s2, A.t2s3].join(", "), "What we say: " + (A.t2says || ""), "", "TICKET 3: supplier A or supplier B?", "First advice: " + (A.t3first || "") + s("t3first"),
-    "Standard orders: " + (A.t3ind || "") + " wins. Rush orders: " + (A.t3grp || "") + " wins. Most rush orders go to: " + (A.t3where || ""), "Advice after the split: " + (A.t3later || "") + s("t3later"), "", "TICKET 4: which tool?"].concat(ASKS.map((q, i) => (i + 1) + ". " + q + " " + (A["t4q" + i] || ""))).concat(["", "OUR MEMO", A.memo || ""]).join("\n");
-}
-function closing() { /* what every group sees on its last page */
-  return `<div class="card stack"><h2>What the four tickets show</h2>
-      <p><b>The one idea:</b> a single number does not speak for itself. Ask what is behind it before you act on it.</p>
-      <p><b>Ticket 1. An average can describe nobody.</b> No customer was "about 4.6": six were at 3 and four at 7. Look at how the answers are spread before you quote one number.</p>
-      <p><b>Ticket 2. Luck alone makes results like this.</b> Ten users with no preference give 7 or more for one design in about 17 of 100 rounds. Ask how often luck would do it.</p>
-      <p><b>Ticket 3. A total can turn around inside the groups.</b> Supplier B was on time more often for standard orders and for rush orders, and still lost overall. Ask who got the hard cases.</p>
-      <p><b>Ticket 4. The question decides the tool.</b> What you compare, and what kind of numbers you have, tell you which analysis fits.</p>
-      <p><b>Bring to the discussion:</b> in your own thesis, which single number will you report, and what could be hiding behind it?</p></div>`;
-}
-function big() { /* the big screen: the points of the lab and the question for the discussion, nothing else */
-  return `<section class="proj stack"><h1>What the four tickets show</h1><p class="bigpoint"><b>1</b>An average can describe nobody. <span class='bigsub' style='display:inline'>Look at the spread.</span></p><p class="bigpoint"><b>2</b>Luck alone makes results like this. <span class='bigsub' style='display:inline'>Ask how often.</span></p><p class="bigpoint"><b>3</b>A total can turn around inside the groups. <span class='bigsub' style='display:inline'>Ask who got the hard cases.</span></p><p class="bigpoint"><b>4</b>The question decides the tool.</p><p class="ask">In your own thesis, which single number will you report, and what could be hiding behind it?</p><p><button type="button" class="go secondary" data-big>Back to teacher's page</button></p><p class="small">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`;
-}
-function bigMode(on) { /* the big screen fills the whole display, so the browser's address bar is not projected */
-  try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {}
-}
-let BIG = false;
+function notesText() { return "The Human Check, group " + S.group + "\n" + CASES.map((c) => c.n + ". " + c.title + ": first " + S.a[c.id + "first"] + " (" + S.a[c.id + "firstSure"] + "%), after the check " + S.a[c.id + "later"] + ". Right call: " + (c.send ? "send" : "stop") + ".").join("\n") + "\nOur sentence: " + S.a.memo + "\nStars: " + starTotal() + " of " + STAR_MAX; }
+const WE_SAW = [["A gap between two averages", "Ask how wide the spread is and how often chance gives such a gap.", 1], ["The same people, measured twice", "Compare each person with himself or herself: the paired test.", 2], ["A correlation near zero", "Plot first. A correlation only sees straight lines.", 4], ["Ratings from 1 to 7", "Use a measure for ordered answers: Spearman's rho.", 5], ["A total that points one way", "Split it by what decides who got which treatment.", 6], ["A variable that looks useless alone", "Judge it together with the others, in one model.", 7], ["Two drafts that were right", "Suspicion is not a method. Only the check tells them apart.", 3]];
+function closing() { return `<div class="card stack"><h2>Every number was correct. Six of eight conclusions were not.</h2><div class="recap-wrap"><table class="recap"><tr><th>We saw</th><th>Do</th></tr>${WE_SAW.map((r) => `<tr><td>${r[0]} <span class="small">(draft ${r[2] === 3 ? "3 and 8" : r[2]})</span></td><td>${r[1]}</td></tr>`).join("")}</table></div><p class="ask">In your own thesis, which of these checks will you need first?</p></div>`; }
 function endView() {
-  const A = S.a, row = (l, a, b) => `<tr><th>${l}</th><td>${esc(a || "")}</td><td>${esc(b || "")}</td></tr>`, s = (k) => (A[k + "Sure"] == null ? "" : " (" + A[k + "Sure"] + "%)");
-  const n = starTotal(), rank = n >= 14 ? "Head of the data desk" : n >= 10 ? "Senior analyst" : "Analyst";
-  return `<h1>Your case file</h1><div class="rank">${stars(n, STAR_MAX)}<b>${rank}</b>${n} of ${STAR_MAX} stars. Good job: all four tickets are answered.</div><p>The class looks at them together after the break.</p>
-    <div class="recap-wrap"><table class="recap"><tr><th></th><th>First advice</th><th>After the data</th></tr>${row("Ticket 1", A.t1first + s("t1first"), A.t1later + s("t1later"))}${row("Ticket 3", A.t3first + s("t3first"), A.t3later + s("t3later"))}</table></div>
-    <div class="locked"><b>Ticket 2</b>Our guess: ${esc(A.t2guess)}. Our three rounds: ${esc([A.t2s1, A.t2s2, A.t2s3].join(", "))} of 10 picked the new design. We say: ${esc(A.t2says)}.</div><div class="locked"><b>Our memo</b>${esc(A.memo)}</div>
-    ${closing()}
+  const wrong = CASES.filter((c) => !c.send), b = wrong.filter((c) => S.a[c.id + "first"] === SEND).length, l = wrong.filter((c) => S.a[c.id + "later"] === SEND).length, n = starTotal(), rank = n >= 21 ? "Head of the human check" : n >= 15 ? "Senior reviewer" : "Reviewer";
+  return `<h1>Your case file</h1><div class="rank">${stars(n, STAR_MAX)}<b>${rank}</b>${n} of ${STAR_MAX} stars. Good job: all eight drafts are checked.</div>
+    <div class="card stack"><h2>Six drafts were wrong</h2><div class="twonum"><div><b>${b}</b><span>you would have sent<br>before your check</span></div><div><b>${l}</b><span>you would have sent<br>after your check</span></div></div></div>
+    <div class="recap-wrap"><table class="recap"><tr><th>Draft</th><th>Before</th><th>After the check</th><th>Right call</th></tr>${CASES.map((c) => `<tr><th>${c.n}. ${c.title}</th><td>${S.a[c.id + "first"] === SEND ? "Send" : "Stop"} (${S.a[c.id + "firstSure"]}%)</td><td>${S.a[c.id + "later"] === SEND ? "Send" : "Stop"} ${(S.a[c.id + "later"] === SEND) === c.send ? "✓" : "✗"}</td><td>${c.send ? "Send" : "Stop"}</td></tr>`).join("")}</table></div>
+    <div class="locked"><b>Our sentence</b>${esc(S.a.memo)}</div>${closing()}
     <div class="sendbox stack">${FORM_URL ? `<p><b>Last step: send your case file.</b> The button opens a form with your answers filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with our answers</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are done.</p>` : ""}`
-      : `<p><b>Last step: keep your case file.</b></p><p><button type="button" class="go" data-copy>Copy our case file</button></p><p class="hint" id="copied"></p>`}</div>`;
+      : `<p><b>Last step: keep your case file.</b></p><p><button type="button" class="go" data-copy>Copy our case file</button></p><p class="hint" id="copied"></p>`}</div>
+    <div class="card stack"><h2>Next: the quiz, each on your own phone</h2><p>Your teacher gives the code. Ten questions, 30 seconds each. Fast and right gives the most points.</p></div>`;
 }
-const sketch = (heads, rows, cap) => `<div class="board"><table><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div><p class="boardcap">${cap}</p>`;
+/* ---------- teacher view ---------- */
 const tstep = (n, title, when, body) => `<div class="tstep"><div class="tnum">${n}</div><div class="tbody"><h3>${title}</h3><p class="twhen">${when}</p>${body}</div></div>`;
+function big() { return `<section class="proj stack"><h1>Every number was correct.<br>Six of eight conclusions were not.</h1>${WE_SAW.map((r, i) => `<p class="bigpoint"><b>${i + 1}</b>${r[0]}. <span class='bigsub' style='display:inline'>${r[1]}</span></p>`).join("")}<p class="ask">In your own thesis, which of these checks will you need first?</p><p><button type="button" class="go secondary" data-big>Back to teacher's page</button></p><p class="small">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`; }
+function bigMode(on) { try { const d = document, e = d.documentElement; if (on && !d.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); if (!on && d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}); } catch (err) {} }
+let BIG = false;
+const CKEY = KEY + "-class"; let CR = { sum: null, big: false, full: false, quiz: null, qbig: false };
+try { const raw = localStorage.getItem(CKEY); if (raw) CR = Object.assign(CR, JSON.parse(raw)); } catch (e) {}
+const saveCR = () => { try { localStorage.setItem(CKEY, JSON.stringify(CR)); } catch (e) {} };
+const CELL = /^(Send|Stop)\|\d*\|[^|]*\|(Send|Stop)\|-?\d\|/;
+function classResults(text) {
+  const seen = new Map(); let dup = 0;
+  String(text).split(/\r?\n/).forEach((ln, n) => { const row = ln.split("\t").map((x) => x.trim().replace(/^"|"$/g, "")); const i = row.findIndex((x, k) => CELL.test(x) && CELL.test(row[k + 7] || "")); if (i < 0) return;
+    const rec = { name: row[i - 1] || "row" + n, cs: row.slice(i, i + 8).map((x) => { const p = x.split("|"); return { first: p[0], sure: Number(p[1]) || 0, later: p[3], prob: Number(p[4]) }; }), stars: Number(row[i + 9]) || 0 };
+    if (seen.has(rec.name)) dup++; seen.set(rec.name, rec); });
+  const R = [...seen.values()]; if (!R.length) return null;
+  return { n: R.length, dup, cases: CASES.map((c, k) => ({ first: R.filter((r) => r.cs[k] && r.cs[k].first === "Send").length, later: R.filter((r) => r.cs[k] && r.cs[k].later === "Send").length, prob: R.filter((r) => r.cs[k] && r.cs[k].prob === c.prob).length, sure: Math.round(R.reduce((s, r) => s + (r.cs[k] ? r.cs[k].sure : 0), 0) / R.length) })), stars: R.map((r) => [r.name, r.stars]).sort((a, b) => b[1] - a[1]) };
+}
+function classTable(s) { return `<div class="recap-wrap"><table class="recap"><tr><th>Draft</th><th>Right call</th><th>Would send, before</th><th>How sure, before</th><th>Would send, after</th><th>Named the problem</th></tr>${CASES.map((c, k) => { const r = s.cases[k]; return `<tr><th>${c.n}. ${c.title}</th><td>${c.send ? "Send" : "Stop"}</td><td>${r.first} of ${s.n}</td><td>${r.sure}%</td><td>${r.later} of ${s.n}</td><td>${r.prob} of ${s.n}</td></tr>`; }).join("")}</table></div>`; }
+function classPicture(s) { const dotsRow = (k, n) => `<span class="cdots">${Array.from({ length: n }, (_, i) => `<i class="${i < k ? "on" : ""}"></i>`).join("")}</span>`;
+  return `<div class="cpic"><div class="cprow cphead"><span></span><span>Would send, before the check</span><span>Would send, after the check</span><span>Right call</span></div>${CASES.map((c, k) => `<div class="cprow"><span><b>${c.n}</b> ${c.title}</span>${dotsRow(s.cases[k].first, s.n)}${dotsRow(s.cases[k].later, s.n)}<span class="${c.send ? "cok" : "cno"}">${c.send ? "Send" : "Stop"}</span></div>`).join("")}</div>`; }
+const classOut = () => (CR.sum ? `<div class="stack"><p><b>Class results: ${CR.sum.n} group${CR.sum.n === 1 ? "" : "s"}.</b>${CR.sum.dup ? " " + CR.sum.dup + " group name" + (CR.sum.dup > 1 ? "s were" : " was") + " sent more than once; the later row was used." : ""}</p>${classTable(CR.sum)}<p><button type="button" class="go" data-cbig>Show the class results on the big screen</button> <button type="button" class="go secondary" data-cclear>Clear</button></p></div>` : "");
+function bigClass() { const s = CR.sum, wrong = CASES.map((c, k) => (c.send ? 0 : s.cases[k].first)).reduce((a, b) => a + b, 0), wrongL = CASES.map((c, k) => (c.send ? 0 : s.cases[k].later)).reduce((a, b) => a + b, 0), tot = 6 * s.n;
+  return `<section class="proj stack"><h1>Our class: the human check</h1><p class="small">${s.n} groups · one dot per group that would send the draft</p>${CR.full ? classTable(s) : classPicture(s)}<p class="bigpoint"><b>!</b>Wrong drafts that would have gone out: <span style="font-weight:800">${wrong} of ${tot}</span> before the check, <span style="font-weight:800">${wrongL} of ${tot}</span> after it.</p><p class="ask">Which draft fooled us most, and why did it look right?</p><p><button type="button" class="go secondary" data-cfull>${CR.full ? "Show the simple picture" : "Show the full tables"}</button> <button type="button" class="go secondary" data-cbig>Back to teacher's page</button></p><p class="small">Full screen: the address bar is hidden. If it shows, press F11 (Windows) or Ctrl+Cmd+F (Mac).</p></section>`; }
+/* the quiz leaderboard, from the rows of the quiz Form */
+function quizResults(text) { const seen = new Map(); let bad = 0;
+  String(text).split(/\r?\n/).forEach((ln) => { const row = ln.split("\t").map((x) => x.trim().replace(/^"|"$/g, "")); const i = row.findIndex((x) => /^[A-D\-]{10}$/.test(x)); if (i < 3) return; const f = [row[i - 3], row[i - 2], row[i - 1], row[i], row[i + 1]]; if (checkCode(f.map(clean)) !== (row[i + 2] || "")) { bad++; return; } const name = f[0] || "?"; if (!seen.has(name.toLowerCase())) seen.set(name.toLowerCase(), { name, score: Number(f[1]) || 0, right: Number(f[2]) || 0, secs: Number(f[4]) || 0 }); });
+  const R = [...seen.values()].sort((a, b) => b.score - a.score || a.secs - b.secs); return R.length ? { rows: R, bad } : null; }
+const quizOut = () => (CR.quiz ? `<div class="stack"><p><b>${CR.quiz.rows.length} participants.</b>${CR.quiz.bad ? " " + CR.quiz.bad + " row" + (CR.quiz.bad > 1 ? "s" : "") + " did not match the check code and " + (CR.quiz.bad > 1 ? "were" : "was") + " left out." : ""} The first answer of each name counts.</p><p><button type="button" class="go" data-qbig>Show the leaderboard on the big screen</button> <button type="button" class="go secondary" data-qclear>Clear</button></p></div>` : "");
+function bigQuiz() { const R = CR.quiz.rows, top = R.slice(0, 3), order = [1, 0, 2].filter((i) => top[i]);
+  return `<section class="proj stack"><h1>The leaderboard</h1><div class="podium">${order.map((i) => `<div class="pod p${i + 1}"><span class="pname">${esc(top[i].name)}</span><span class="pscore">${top[i].score}</span><div class="pblock">${i + 1}</div></div>`).join("")}</div>${R.length > 3 ? `<div class="recap-wrap"><table class="recap lb">${R.slice(3, 10).map((r, i) => `<tr><th>${i + 4}</th><td>${esc(r.name)}</td><td>${r.right} of 10</td><td><b>${r.score}</b></td></tr>`).join("")}</table></div>` : ""}<p class="small">${R.length} participants · points for right answers, more when fast · highest possible: 10,000</p><p><button type="button" class="go secondary" data-qbig>Back to teacher's page</button></p></section>`; }
 function teacher() {
-  return `<h1>The Inbox: teacher view</h1>
-  <div class="card stack entrynote codes"><h2>Codes</h2><div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span><span>Class word, when the board is full: <b>${CLASS_WORD}</b></span></div></div>
+  const rows = (from, to) => `<div class="recap-wrap"><table class="recap"><tr><th>Draft</th><th>Word</th><th>File</th><th>Time</th><th>Right call</th><th>The point</th></tr>${CASES.slice(from, to).map((c) => `<tr><th>${c.n}. ${c.title}</th><td><b>${c.word}</b></td><td>${c.file}</td><td>${c.mins.replace(" minutes", " min")}</td><td>${c.send ? "Send" : "Stop"}</td><td>${PROBLEMS[c.prob]}</td></tr>`).join("")}</table></div>`;
+  const mirrors = (from, to) => CASES.slice(from, to).map((c) => `<details class="mirrorbox"><summary>Draft ${c.n}: the draft, and what the groups see after they lock</summary>${draft(c)}${reveal(c)}</details>`).join("");
+  const each = `<p><b>For each draft:</b> present the tool, then say the word. Groups read, decide, check in JASP, decide again and lock. Ask for hands before you show your own slides: "Who sent it?"</p>`;
+  return `<h1>The Human Check: teacher view</h1>
+  <div class="card stack entrynote codes"><h2>Codes</h2><div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span>${CASES.map((c) => `<span>Draft ${c.n}: <b>${c.word}</b></span>`).join("")}<span>Quiz code: <b>${QUIZ_CODE}</b></span></div><p class="small">The eight words start with A to H, in order.</p></div>
   <div class="card"><h2>What happens, in order</h2>
-  ${tstep(1, "Before the lab", "In the break", `<p><b>Cards:</b> each group gets a pile with as many red as black cards (a full deck, or 13 red and 13 black).</p><p><b>Draw the board:</b> the numbers 0 to 10 in a row, with room for crosses above.</p><div class="board"><svg viewBox="0 0 640 190" role="img" aria-label="Sketch of the board: a number line from 0 to 10 with crosses above the numbers."><text x="30" y="22" font-size="17" fill="var(--ink)">Red cards among the ten</text><line x1="20" y1="150" x2="620" y2="150" stroke="var(--ink)" stroke-width="2"/><line x1="30.0" y1="145" x2="30.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="30.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">0</text><line x1="88.0" y1="145" x2="88.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="88.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">1</text><line x1="146.0" y1="145" x2="146.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="146.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">2</text><line x1="204.0" y1="145" x2="204.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="204.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">3</text><line x1="262.0" y1="145" x2="262.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="262.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">4</text><line x1="320.0" y1="145" x2="320.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="320.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">5</text><line x1="378.0" y1="145" x2="378.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="378.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">6</text><line x1="436.0" y1="145" x2="436.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="436.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">7</text><line x1="494.0" y1="145" x2="494.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="494.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">8</text><line x1="552.0" y1="145" x2="552.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="552.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">9</text><line x1="610.0" y1="145" x2="610.0" y2="155" stroke="var(--ink)" stroke-width="2"/><text x="610.0" y="174" text-anchor="middle" font-size="15" fill="var(--ink)">10</text><text x="88.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="146.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="146.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="204.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="204.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="204.0" y="100" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="204.0" y="81" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="262.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="262.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="262.0" y="100" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="262.0" y="81" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="262.0" y="62" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="100" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="81" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="62" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="320.0" y="43" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="378.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="378.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="378.0" y="100" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="378.0" y="81" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="378.0" y="62" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="436.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="436.0" y="119" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="436.0" y="100" text-anchor="middle" font-size="19" fill="#5d6673">×</text><text x="494.0" y="138" text-anchor="middle" font-size="19" fill="#5d6673">×</text><rect x="409.9" y="30" width="226.2" height="128" rx="12" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="523.0" y="52" text-anchor="middle" font-size="14" fill="var(--hot)">circle 7 to 10</text></svg></div><p class="boardcap">The grey crosses are examples. The red circle comes in step 5.</p>`)}
-  ${tstep(2, "Start the lab", "Round 3, on the lab slide", `<p><b>Say:</b> "${ENTRY_CODE}"</p><p>Pairs or groups of three, one laptop per group, with JASP if they have it. The lab takes 30 to 40 minutes.</p>`)}
-  ${tstep(3, "Ticket 1: walk around", "The first 8 to 10 minutes", `<p><b>Ask one question only:</b> "How many customers gave a rating near 4.6?"</p>`)}
-  ${tstep(4, "Ticket 2: cards and crosses", "When the first groups reach ticket 2", `<p><b>Say:</b> "Ten cards are ten users with no preference. Red picks the new design. Deal ten cards and count the red ones."</p><p>Each group deals three times and puts three crosses on the board, above its three counts.</p>`)}
-  ${tstep(5, "Count the luck, then the class word", "When the board is full", `<p><b>Do:</b> circle the columns 7 to 10 and count the crosses there aloud.</p><p><b>Say:</b> "So many of so many deals gave 7 or more, by luck alone."</p><p><b>Say:</b> "${CLASS_WORD}". It opens ticket 3.</p>`)}
-  ${tstep(6, "Tickets 3 and 4, and the memo", "The last 15 to 20 minutes", `<p><b>No help.</b> The page gives the feedback and the stars after each lock.</p><p><b>If a group is stuck on ticket 3:</b> "Who gets the rush orders?"</p>`)}
-  ${tstep(7, "The discussion", "In the reflection: the groups have this on their last page", `<p><b>Ask:</b> "In your own thesis, which single number will you report, and what could be hiding behind it?"</p><p><button type="button" class="go" data-big>Show the points on the big screen</button></p><p><b>What the groups see on their last page:</b></p>${closing()}<p>Leave the board up. The answer key is below.</p>`)}</div>
-  <div class="card stack"><h2>Answer key, for the reflection</h2><table class="keytable"><tr><th>Ticket</th><th>What groups find</th><th>What it means</th><th>For the manager</th></tr>
-    <tr><td>1. The returns process (8 to 10 minutes)</td><td>New process: six customers at 3 and four at 7, nobody near 4.6. The middle customer: new process 3, old process 4.</td><td>The average describes a customer who does not exist. Look at the distribution before quoting an average.</td><td>Do not roll out yet. Find out what split the customers into two camps.</td></tr>
-    <tr><td>2. Luck or real? (10 to 12 minutes)</td><td>Luck alone gives the new design 7 or more of ten in about 17 of 100 rounds.</td><td>This is what a p-value answers: how often would luck alone give a result like this one? With 27 crosses on the board, expect four or five at 7 or more.</td><td>Seven of ten is not yet evidence. Test with more users: 70 of 100 would be convincing.</td></tr>
-    <tr><td>3. Supplier A or B? (9 to 11 minutes)</td><td>Standard orders: A 80% on time, B 90%. Rush orders: A 30%, B 40%. Overall: A 70%, B 50%.</td><td>B wins on both types of order and loses overall, because four of five rush orders go to B. A third variable can reverse a comparison.</td><td>Keep supplier B. If B is dropped, the rush orders go to the supplier that delivers 30% of them on time.</td></tr>
-    <tr><td>4. Which tool? (8 to 11 minutes, with the memo)</td><td colspan="3">${ASKS.map((q, i) => (i + 1) + ". " + TOOLS[KEYS4[i]]).join(" · ")}. The answers come in round 4.</td></tr></table></div>`;
+  ${tstep(1, "Before class", "The day before", `<p>Participants get the ten data files and install JASP. One laptop with JASP for two or three is enough.</p><p>A group without JASP can press "JASP is not working: show us the output" in each draft.</p>`)}
+  ${tstep(2, "Start the lab", "Start of round 2, 3 to 4 minutes", `<p><b>Say:</b> "${ENTRY_CODE}"</p><p>Groups of two or three read the story and type a group name. They then wait at draft 1.</p><p><b>What the groups see:</b></p><div class="card stack mirror">${outbox(0)}</div>`)}
+  ${tstep(3, "Round 2: drafts 1 to 3", "Compare groups: about 25 to 30 minutes of the round", each + rows(0, 3) + mirrors(0, 3))}
+  ${tstep(4, "Round 3: drafts 4 to 6", "Relate two variables: about 20 to 26 minutes of the round", each + rows(3, 6) + mirrors(3, 6))}
+  ${tstep(5, "Round 4: drafts 7 and 8, then the case file", "Regression: about 16 to 20 minutes of the round", each + rows(6, 8) + mirrors(6, 8) + `<p>After draft 8 each group writes one sentence and ${FORM_URL ? "sends its case file with the button on its last page" : "keeps its case file (no Form is connected yet)"}.</p>`)}
+  ${tstep(6, "The class results", "Right after draft 8", `<p>In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything, copy, and paste below.</p><label for="cpaste">Paste the Excel rows of the lab Form here</label><textarea id="cpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`)}
+  ${tstep(7, "The quiz", "6 to 8 minutes, each participant on a phone", `<p>Show the QR code of the quiz page. <b>Say:</b> "${QUIZ_CODE}"</p><p>Ten questions, 30 seconds each. A right answer gives 500 points plus up to 500 for speed. At the end each participant presses the button that opens the Form, and presses Submit.</p><label for="qpaste">Paste the Excel rows of the quiz Form here</label><textarea id="qpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="qmsg" role="status"></p><div id="qout">${quizOut()}</div>`)}
+  ${tstep(8, "The discussion", "The last 5 minutes: the groups have this on their last page", `<p><b>Ask:</b> "In your own thesis, which of these checks will you need first?"</p><p><button type="button" class="go" data-big>Show the points on the big screen</button></p><p><b>What the groups see on their last page:</b></p>${closing()}`)}</div>`;
 }
 /* ---------- drawing and events ---------- */
+const isGate = (i) => SCREENS[i][0] === "g";
+function go(dir) { let i = S.at + dir; while (i > 0 && i < SCREENS.length - 1 && isGate(i) && S.w[Number(SCREENS[i].slice(1))]) i += dir; S.at = Math.max(0, Math.min(S.max || 0, i)); }
+function advance() { S.at++; while (isGate(S.at) && S.w[Number(SCREENS[S.at].slice(1))]) S.at++; S.max = Math.max(S.max || 0, S.at); }
 function render() {
   document.querySelectorAll(".starrow").forEach((n) => n.remove());
-  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = BIG ? big() : `<div class="stack">${teacher()}</div>`; return; }
-  document.body.classList.remove("wide");
-  const id = SCREENS[S.at], furthest = S.max || 0, locked = !!S.fbd[id]; RO = S.at < furthest || locked; stamp(id);
-  const track = `<div class="track" aria-hidden="true">${SCREENS.map((s, i) => `<span class="${i < S.at ? "done" : i === S.at ? "now" : ""}"></span>`).join("")}</div>`;
+  if (preview) { document.body.classList.add("wide"); document.body.classList.add("teacher"); app.innerHTML = CR.qbig && CR.quiz ? bigQuiz() : CR.big && CR.sum ? bigClass() : BIG ? big() : `<div class="stack">${teacher()}</div>`; return; }
+  document.body.classList.remove("wide"); document.body.classList.remove("teacher");
+  const id = SCREENS[S.at], furthest = S.max || 0, st = id === "end" ? null : stepOf(id), cb = /^c\db$/.test(id) ? CASES[Number(id[1]) - 1] : null, locked = !!S.fbd[id]; RO = S.at < furthest || locked; stamp(id);
+  const cur = /\d/.test(id) ? Number(id.replace(/\D/g, "")) : id === "intro" ? 0 : 9;
+  const track = `<div class="track" aria-hidden="true">${CASES.map((c) => `<span class="${c.n < cur ? "done" : c.n === cur ? "now" : ""}"></span>`).join("")}</div>`;
   let body, foot = "";
   if (id === "end") { body = endView(); foot = `<p><button type="button" class="go secondary" data-back>Look back at our earlier screens (read only)</button></p>`; }
-  else { const st = STEP[id]; body = st.html() + (st.mins && !RO ? `<p class="mins">${st.mins}</p>` : "") + fbCard(id);
-    foot = S.at < furthest ? `<div class="lookbar"><span>Locked. You are looking back.</span><button type="button" class="go" data-fwd>Forward</button></div>`
-      : locked ? `<p><button type="button" class="go" data-cont>Continue</button></p>` : `<p><button type="button" class="go" data-next ${st.ok() ? "" : "disabled"}>${st.go}</button></p>`;
+  else { body = st.html() + (st.mins && !RO ? `<p class="mins">${st.mins}</p>` : "") + (cb && locked ? fbCard(cb) : "");
+    foot = S.at < furthest ? `<div class="lookbar"><span>Locked. You are looking back.</span><button type="button" class="go" data-fwd>Forward</button></div>` : locked ? `<p><button type="button" class="go" data-cont>Continue</button></p>` : st.gate ? "" : `<p><button type="button" class="go" data-next ${st.ok() ? "" : "disabled"}>${st.go}</button></p>`;
     if (S.at > 0 && !(locked && S.at === furthest)) foot += `<p><button type="button" class="go secondary" data-back>Back</button></p>`; }
-  app.innerHTML = `<header class="top"><span class="brand">The Inbox</span><span class="where">${NAMES[id]}${S.group ? " · group " + esc(S.group) : ""}</span></header>${track}<div class="stack">${body}${foot}</div>`;
-  if (S.group) { const b = document.createElement("div"); b.className = "starbadge"; b.textContent = "★ " + starTotal() + " / " + STAR_MAX; const row = document.createElement("div"); row.className = "starrow"; row.appendChild(b); const hd = app.querySelector("header"); if (hd) hd.after(row); else app.prepend(row); }
+  app.innerHTML = `<header class="top"><span class="brand">The Human Check</span><span class="where">${cur === 0 ? "Start" : cur === 9 ? "Case file" : "Draft " + cur}${S.group ? " · group " + esc(S.group) : ""}</span></header>${track}<div class="stack">${body}${foot}</div>`;
+  if (S.group && S.at > 0) { const b = document.createElement("div"); b.className = "starbadge"; b.textContent = "★ " + starTotal() + " / " + STAR_MAX; const row = document.createElement("div"); row.className = "starrow"; row.appendChild(b); app.querySelector("header").after(row); }
 }
-function refreshNext() { const b = app.querySelector("[data-next]"); if (b) b.disabled = !STEP[SCREENS[S.at]].ok(); }
+function refreshNext() { const b = app.querySelector("[data-next]"); if (b) b.disabled = !stepOf(SCREENS[S.at]).ok(); }
 app.addEventListener("click", (e) => {
   const t = e.target.closest("button, a"); if (!t) return;
+  if (t.hasAttribute("data-cbig")) { CR.big = !CR.big; saveCR(); bigMode(CR.big); render(); window.scrollTo(0, 0); return; }
+  if (t.hasAttribute("data-cfull")) { CR.full = !CR.full; saveCR(); render(); return; }
+  if (t.hasAttribute("data-cclear")) { CR.sum = null; CR.big = false; saveCR(); render(); return; }
+  if (t.hasAttribute("data-qbig")) { CR.qbig = !CR.qbig; saveCR(); bigMode(CR.qbig); render(); window.scrollTo(0, 0); return; }
+  if (t.hasAttribute("data-qclear")) { CR.quiz = null; CR.qbig = false; saveCR(); render(); return; }
   if (t.hasAttribute("data-big")) { BIG = !BIG; bigMode(BIG); render(); window.scrollTo(0, 0); return; }
   if (t.dataset.choice) { S.a[t.dataset.choice] = t.dataset.val; save(); render(); }
-  else if (t.hasAttribute("data-split")) { S.split = true; save(); render(); }
-  else if (t.hasAttribute("data-pic")) { S.pic = true; save(); render(); }
-  else if (t.hasAttribute("data-sim")) { S.sim = simulate(); save(); render(); }
-  else if (t.hasAttribute("data-next")) { const id = SCREENS[S.at]; if (!STEP[id].ok()) return;
-    if (FB[id]) { S.fbd[id] = true; const f = FB[id](); if (f.quick) { S.at++; S.max = Math.max(S.max || 0, S.at); save(); render(); window.scrollTo(0, 0); toast(f.n, f.quick); }
-      else { save(); render(); toast(f.n, f.title); const c = app.querySelector(".feedback"); if (c) c.scrollIntoView({ block: "center" }); } }
-    else { S.at++; S.max = Math.max(S.max || 0, S.at); save(); render(); window.scrollTo(0, 0); } }
-  else if (t.hasAttribute("data-cont")) { S.at++; S.max = Math.max(S.max || 0, S.at); save(); render(); window.scrollTo(0, 0); }
-  else if (t.hasAttribute("data-back")) { S.at = Math.max(0, S.at - 1); save(); render(); window.scrollTo(0, 0); }
-  else if (t.hasAttribute("data-fwd")) { S.at = Math.min(S.max || 0, S.at + 1); save(); render(); window.scrollTo(0, 0); }
+  else if (t.dataset.out) { S.a[t.dataset.out + "out"] = 1; save(); render(); }
+  else if (t.hasAttribute("data-next")) { const id = SCREENS[S.at]; if (!stepOf(id).ok()) return;
+    if (/^c\db$/.test(id)) { S.fbd[id] = true; save(); render(); const c = CASES[Number(id[1]) - 1], s = score(c); toast(s.n, s.n === 3 ? "A full check" : s.n + " of 3 stars"); const f = app.querySelector(".feedback"); if (f) f.scrollIntoView({ block: "start" }); }
+    else { advance(); save(); render(); window.scrollTo(0, 0); } }
+  else if (t.hasAttribute("data-cont")) { advance(); save(); render(); window.scrollTo(0, 0); }
+  else if (t.hasAttribute("data-back")) { go(-1); save(); render(); window.scrollTo(0, 0); }
+  else if (t.hasAttribute("data-fwd")) { go(1); save(); render(); window.scrollTo(0, 0); }
   else if (t.hasAttribute("data-sent")) { S.sent = Date.now(); save(); setTimeout(render, 300); }
   else if (t.hasAttribute("data-copy")) { const txt = notesText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { document.getElementById("copied").textContent = "Copied. Paste it into your notes."; }, () => { document.getElementById("copied").textContent = txt; }); }
+});
+app.addEventListener("paste", (e) => {
+  const t = e.target; if (!t || (t.id !== "cpaste" && t.id !== "qpaste")) return;
+  e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text");
+  if (t.id === "cpaste") { const sum = classResults(text); if (!sum) { app.querySelector("#cmsg").textContent = "No group answers found. Copy the whole rows from the Excel file of the lab Form."; return; } CR.sum = sum; saveCR(); render(); app.querySelector("#cmsg").textContent = "Read " + sum.n + " group" + (sum.n === 1 ? "" : "s") + "."; }
+  else { const q = quizResults(text); if (!q) { app.querySelector("#qmsg").textContent = "No quiz answers found. Copy the whole rows from the Excel file of the quiz Form."; return; } CR.quiz = q; saveCR(); render(); app.querySelector("#qmsg").textContent = "Read " + q.rows.length + " participant" + (q.rows.length === 1 ? "" : "s") + "."; }
 });
 app.addEventListener("input", (e) => {
   const t = e.target;
   if (t.dataset.sure) { S.a[t.dataset.sure + "Sure"] = Number(t.value); document.getElementById(t.dataset.sure + "-out").textContent = t.value + "%"; }
-  else if (t.hasAttribute("data-group")) { t.value = t.value.replace(/[\t\n"<>]/g, "").slice(0, 40); S.group = t.value.trim(); }
-  else if (t.dataset.num) { const v = t.value.replace(/[^\d]/g, ""); t.value = v; const n = Number(v); S.a[t.dataset.num] = v === "" || n < Number(t.dataset.min) || n > Number(t.dataset.max) ? "" : n; if ((t.dataset.num.startsWith("t2s") && !S.sim && ["t2s1", "t2s2", "t2s3"].every(numOK)) || (t.dataset.num.startsWith("t1m") && numOK("t1mnew") && numOK("t1mold") && S.a.t1jasp && !app.querySelector('[data-choice="t1later"]'))) { save(); const pos = t.id; render(); const el = document.getElementById(pos); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } return; } }
+  else if (t.hasAttribute("data-group")) { t.value = t.value.replace(/[\t\n"<>|]/g, "").slice(0, 40); S.group = t.value.trim(); }
+  else if (t.dataset.dec) { t.value = t.value.replace(/[^\d.,\-−–]/g, "").slice(0, 8); S.a[t.dataset.dec] = t.value; }
   else if (t.dataset.text) { S.a[t.dataset.text] = t.value; }
-  else if (t.dataset.sel) { S.a[t.dataset.sel] = t.value; }
-  else if (t.hasAttribute("data-word")) { const ok = t.value.toLowerCase().replace(/[^a-z]/g, "") === CLASS_WORD; if (ok !== S.word) { S.word = ok; save(); if (ok) { render(); return; } } }
+  else if (t.dataset.word) { const n = Number(t.dataset.word), v = t.value.toLowerCase().replace(/[^a-z]/g, ""); if (v === WORDS[n - 1]) { S.w[n] = true; advance(); save(); render(); window.scrollTo(0, 0); return; } const m = app.querySelector("#wordmsg"); if (m) m.textContent = v.length >= WORDS[n - 1].length ? "That is not the word for draft " + n + "." : ""; return; }
   save(); refreshNext();
 });
-/* Entry lock: the address can be shared before class; the page opens with a code the teacher gives when it is time to start.
-   To change the code: put the new word (letters only) through btoa() and paste the result here. */
-const ENTRY_CODE = atob("aW5ib3g=");
+/* Entry lock: the address can be shared before class. To change a code: put the new word (letters only) through btoa(). */
+const ENTRY_CODE = atob("Y2hlY2s="), QUIZ_CODE = atob("cG9kaXVt");
 const LKEY = KEY + "-open";
 let OPENED = false; try { OPENED = localStorage.getItem(LKEY) === "1"; } catch (e) {}
 const lockOn = () => !OPENED && !preview;
 const lockNorm = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
 const _renderOpen = render;
 render = function () {
-  if (!lockOn()) {
-    _renderOpen.apply(null, arguments);
-    if (preview && !app.querySelector(".proj") && !app.querySelector(".entrynote")) { const n = document.createElement("div"); n.className = "locked entrynote"; n.style.marginBottom = "12px"; n.innerHTML = `<b>Entry code for today: <span style="font-size:18px;color:var(--ink)">${ENTRY_CODE}</span></b><br>The page is locked on each device until this word is typed. Say it or write it on the board when it is time to start.`; const c = app.querySelector(".card"); if (c) c.before(n); else app.prepend(n); }
-    return;
-  }
+  if (!lockOn()) { _renderOpen.apply(null, arguments); return; }
   document.body.classList.remove("wide");
-  app.innerHTML = `<section class="stack"><h1>The Inbox</h1><div class="card stack"><h2>This page opens in class</h2>
-    <p>Your teacher gives the entry code when it is time to start.</p>
+  app.innerHTML = `<section class="stack"><h1>The Human Check</h1><div class="card stack"><h2>This page opens in class</h2><p>Your teacher gives the entry code when it is time to start.</p>
     <div><label for="entrycode">Entry code</label><input id="entrycode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word"></div>
     <button class="go" data-entry>Open the page</button><p class="small" id="entrymsg" role="status"></p></div></section>`;
 };
 function tryEntry() {
   const el = app.querySelector("#entrycode"); if (!el) return;
-  if (lockNorm(el.value) === lockNorm(ENTRY_CODE)) { OPENED = true; try { localStorage.setItem(LKEY, "1"); } catch (e) {} render(true); try { save(); } catch (e) {} window.scrollTo(0, 0); return; }
+  if (lockNorm(el.value) === lockNorm(ENTRY_CODE)) { OPENED = true; try { localStorage.setItem(LKEY, "1"); } catch (e) {} render(); save(); window.scrollTo(0, 0); return; }
   app.querySelector("#entrymsg").textContent = el.value.trim() ? "That is not the entry code. Check the spelling, or ask your teacher." : "Type the entry code first.";
 }
 app.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-entry]")) tryEntry(); });
