@@ -231,16 +231,18 @@ details.rescue { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5r
 @media (prefers-reduced-motion: reduce){.confetti{display:none}.pod.up .pname,.pod.up .pscore,.pod.up .pmedal,.pod.up .pstars,.pod.up .pblock{animation:none}}
 
 .winners{text-align:center;font-size:1.6rem;font-weight:700;margin:.2rem 0}.p2.up .pname,.p3.up .pname{font-size:1.9rem}
+
+.aichart{background:#fff;border:1px solid #d8dde6;border-radius:10px;padding:.5rem;margin:.4rem 0}.aichart svg{max-width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
 "use strict";
-/* Session 3: the individual quiz. Ten questions with a picture, 45 seconds each, points for right and fast answers. */
+/* Session 3: the individual quiz. Ten questions with a picture, 30 or 45 seconds each, points for right and fast answers. */
 const KEY = "humancheck-quiz-v2";
 const QUIZ_FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ZXoUKW1T-UO4AuChtc-dv4SG9gvTFfxJkQXWBLPPwb1UMkxPWEkwVDhBWERSNkRaRTVSU0dUMVVLTS4u&r481ce78fa56b4451852730943da2b671=Q1&r09901b42dde8432fa3d4f21ead4e73a8=Q2&r3bc5feca12b548dc97dd61be4db6cc57=Q3&r9469b6a4c3dd4db29dee1aee6b8c8c0f=Q4&rd4298a9214e74e81bbbe8b6e11c1b16b=Q5&r2e9b86f8ba06437aba2f2b0f99077fd3=Q6";   /* pre-filled link of the quiz Form (6 fields, Q1..Q6) */
-const LIMIT = 45;
+const EASY = ["spread", "reviews", "salaries", "check"], LIM = (i) => (EASY.includes(QS[i][0]) ? 30 : 45);   /* seconds: 30 for the easier questions, 45 for the harder ones */
 const BLUE = "#1f4e79", ORANGE = "#b24a1a", GREY = "#8a919c", LIGHT = "#d5d9df";
 const svg = (h, label, inner) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${label}" style="width:100%;height:auto;max-width:420px;display:block;margin:0 auto">${inner}</svg>`;
 const tx = (x, y, t, o) => `<text x="${x}" y="${y}" font-size="${(o && o.s) || 14}" fill="${(o && o.c) || "#1a1d23"}" text-anchor="${(o && o.a) || "start"}" ${o && o.b ? 'font-weight="700"' : ""}>${t}</text>`;
@@ -285,21 +287,21 @@ const FIELDS = () => { const f = [S.name, total(), rightN(), QS.map((q, i) => (S
 function formLink() { const f = FIELDS(); let u = QUIZ_FORM_URL; for (let i = f.length; i >= 1; i--) u = u.replace(new RegExp("=Q" + i + "(?=&|$)"), "=" + encodeURIComponent(f[i - 1])); return u; }
 let timer = null;
 function answer(k) { /* k = -1 when the time ran out */
-  if (S.ans[S.at] != null) return; clearInterval(timer); const used = Math.min(LIMIT, (Date.now() - S.t0) / 1000), ok = k === QS[S.at][4];
-  S.ans[S.at] = k; S.secs[S.at] = used; S.pts[S.at] = ok ? Math.round(500 + 500 * (1 - used / LIMIT)) : 0; save(); render();
+  if (S.ans[S.at] != null) return; clearInterval(timer); const used = Math.min(LIM(S.at), (Date.now() - S.t0) / 1000), ok = k === QS[S.at][4];
+  S.ans[S.at] = k; S.secs[S.at] = used; S.pts[S.at] = ok ? Math.round(500 + 500 * (1 - used / LIM(S.at))) : 0; save(); render();
 }
-function tick() { const left = Math.max(0, LIMIT - (Date.now() - S.t0) / 1000), bar = document.getElementById("tbar"), num = document.getElementById("tnum"); if (bar) bar.style.width = (100 * left) / LIMIT + "%"; if (num) num.textContent = Math.ceil(left); if (left <= 0) answer(-1); }
+function tick() { const left = Math.max(0, LIM(S.at) - (Date.now() - S.t0) / 1000), bar = document.getElementById("tbar"), num = document.getElementById("tnum"); if (bar) bar.style.width = (100 * left) / LIM(S.at) + "%"; if (num) num.textContent = Math.ceil(left); if (left <= 0) answer(-1); }
 function render() {
   clearInterval(timer);
   const head = `<header class="top"><span class="brand">The quiz</span><span class="where">${S.name ? esc(S.name) + " · " + total() + " points" : ""}</span></header>`;
-  if (S.at < 0) { app.innerHTML = `${head}<div class="stack"><h1>Ten questions</h1><div class="card stack"><p>Each on your own phone. Every question has a picture. You have <b>45 seconds</b> for each question.</p><p>A right answer gives 500 points, plus up to 500 for speed. A wrong answer gives 0. The clock runs only while a question is open.</p></div><div><label for="nick">Your name on the leaderboard</label><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(S.name)}"><p class="hint">At least two characters. A nickname is fine.</p></div><p><button type="button" class="go" data-start ${S.name.trim().length >= 2 ? "" : "disabled"}>Start question 1</button></p></div>`; return; }
+  if (S.at < 0) { app.innerHTML = `${head}<div class="stack"><h1>Ten questions</h1><div class="card stack"><p>Each on your own phone. Every question has a picture. You have <b>30 seconds</b> for the easier questions and <b>45 seconds</b> for the harder ones. The clock shows which.</p><p>A right answer gives 500 points, plus up to 500 for speed. A wrong answer gives 0. The clock runs only while a question is open.</p></div><div><label for="nick">Your name on the leaderboard</label><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(S.name)}"><p class="hint">At least two characters. A nickname is fine.</p></div><p><button type="button" class="go" data-start ${S.name.trim().length >= 2 ? "" : "disabled"}>Start question 1</button></p></div>`; return; }
   if (S.at >= QS.length) { const n = total();
     app.innerHTML = `${head}<div class="stack"><h1>${rightN() >= 8 ? "Excellent!" : rightN() >= 5 ? "Well done!" : "Done. Good that you tried every one."}</h1><div class="rank"><span class="stars10" aria-label="${rightN()} of 10 right">${"★".repeat(rightN())}<i>${"★".repeat(10 - rightN())}</i></span><b style="font-size:2.4rem">${n}</b>points · ${rightN()} of 10 right · one star for each right answer</div>
       <div class="sendbox stack">${QUIZ_FORM_URL ? `<p><b>Last step: send your score.</b> The button opens a form with your score filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with my score</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are on the leaderboard.</p>` : ""}` : `<p><b>Show this screen to your teacher.</b> Check code: ${FIELDS()[5]}</p>`}</div>
       ${four()}<div class="card stack"><h2>Your answers</h2>${QS.map((q, i) => `<div class="qrev"><p><b>${i + 1}. ${S.pts[i] > 0 ? "✓" : "✗"}</b> ${q[2]}</p><p class="small"><b>${q[3][q[4]]}.</b> ${q[5]}</p></div>`).join("")}</div></div>`; return; }
   const q = QS[S.at], done = S.ans[S.at] != null;
   app.innerHTML = `${head}<div class="track" aria-hidden="true">${QS.map((x, i) => `<span class="${i < S.at ? "done" : i === S.at ? "now" : ""}"></span>`).join("")}</div><div class="stack"><p class="small">Question ${S.at + 1} of 10</p>
-    ${done ? "" : `<div class="tline"><div id="tbar"></div></div><p class="tleft"><span id="tnum">${LIMIT}</span> seconds</p>`}
+    ${done ? "" : `<div class="tline"><div id="tbar"></div></div><p class="tleft"><span id="tnum">${LIM(S.at)}</span> seconds</p>`}
     <div class="card qpic">${PICS[q[0]]()}</div><p class="qset">${q[1]}</p><h2 class="qtext">${q[2]}</h2><div class="choices qopts">${q[3].map((o, i) => `<button type="button" class="choice ${done ? (i === q[4] ? "right" : i === S.ans[S.at] ? "wrong" : "") : ""}" data-ans="${i}" ${done ? "disabled" : ""} aria-pressed="${S.ans[S.at] === i}">${o}</button>`).join("")}</div>
     ${done ? `<div class="feedback"><h2>${S.pts[S.at] > 0 ? "Right: +" + S.pts[S.at] + " points" : S.ans[S.at] < 0 ? "Time is up: 0 points" : "Not this time: 0 points"}</h2><p>${q[5]}</p></div><p><button type="button" class="go" data-nextq>${S.at === QS.length - 1 ? "See my score" : "Next question"}</button></p>` : ""}</div>`;
   if (!done) { if (!S.t0) { S.t0 = Date.now(); save(); } tick(); timer = setInterval(tick, 200); }
