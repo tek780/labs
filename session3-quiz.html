@@ -212,6 +212,25 @@ details.rescue { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5r
 .k4{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:start;margin:.5rem 0}.k4>b{width:2rem;height:2rem;border-radius:50%;border:2px solid #c55a11;color:#c55a11;display:flex;align-items:center;justify-content:center}.k4 strong{color:#1f3864}
 
 .theory{border-left:3px solid #c55a11;padding:.3rem 0 .3rem .7rem}.theory b{color:#c55a11}
+
+.choices.p3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.choices.p3 .choice{text-align:left}.choices.p3 .choice b{display:inline-block;min-width:1.6em}.circ.wide{border-radius:999px;padding:0 .6em}
+@media(max-width:560px){.choices.p3{grid-template-columns:1fr}}
+
+.heat{overflow-x:auto}.heat svg{max-width:100%;height:auto}
+
+.fancy{position:relative;overflow:hidden}.fancy h1{text-align:center}.bigstars{text-align:center;color:#e0a800;font-size:2.4rem;letter-spacing:.4em;margin:0}
+.pmedal{font-size:3rem;line-height:1.1}.pod.wait .pmedal{font-size:2.2rem;color:#9aa1ab;font-weight:700}.pod.wait .pblock{opacity:.45;border-style:dashed}
+.pod.up .pname,.pod.up .pscore,.pod.up .pmedal,.pod.up .pstars{animation:popin .7s ease-out both}.pod.up .pblock{animation:rise .7s ease-out both;transform-origin:bottom}
+.p1 .pblock{border-color:#e0a800;color:#b98900;background:linear-gradient(#fff7e0,#fff)}.p2 .pblock{border-color:#8a919c;color:#6b727c}.p3 .pblock{border-color:#b9773a;color:#9a5f28}
+.p1.up .pname{font-size:1.9rem}
+.pstars{color:#e0a800;letter-spacing:.05em;font-size:1.1rem;white-space:nowrap}.pstars i{color:#d9dce2;font-style:normal}.pstars.sm{font-size:.95rem}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}@keyframes rise{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-24px;width:9px;height:14px;border-radius:2px;opacity:.9;font-style:normal;animation:fall linear 3 both}.confetti i.cstar{background:none!important;width:auto;height:auto;font-size:1.3rem}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.stars10{color:#e0a800;font-size:1.6rem;letter-spacing:.08em;display:block}.stars10 i{color:#d9d3bd;font-style:normal}
+@media (prefers-reduced-motion: reduce){.confetti{display:none}.pod.up .pname,.pod.up .pscore,.pod.up .pmedal,.pod.up .pstars,.pod.up .pblock{animation:none}}
+
+.winners{text-align:center;font-size:1.6rem;font-weight:700;margin:.2rem 0}.p2.up .pname,.p3.up .pname{font-size:1.9rem}
 </style>
 </head>
 <body>
@@ -244,7 +263,7 @@ const QS = [
   ["spread", "Two teams answered the same question. Both teams have the same average: 5.", "Which of the following is the best conclusion?", ["The teams differ: Team A agrees, Team B is split", "The teams think alike: the average is the same", "Team B is more positive than Team A"], 0, "The same average can hide two very different teams. Team A agrees. Team B is split from 1 to 9."],
   ["reviews", "Two cafés ask their guests: would you come back?", "Which of the following is the best reading of these numbers?", ["Café A is the safer choice: 100% beats 90%", "Café B's number is the one to trust: two guests can easily agree by luck", "The two cafés are equally good"], 1, "Two guests can agree by luck. Nine hundred guests rarely do. A small sample swings wildly."],
   ["pairs", "The same nurses rate their workload twice: before and after a new schedule.", "Which of the following tests best fits these data?", ["Independent-samples t-test: two separate groups", "Chi-square test: two categories", "Paired-samples t-test: the same people, twice"], 2, "Each nurse is measured twice, so each nurse is compared with herself or himself."],
-  ["hundred", "A test of the gap between two groups gives p = 0.23.", "Which of the following best describes what p = 0.23 means?", ["Luck alone would give a gap this large about 23 times in 100", "We can be 77% sure that the programme works", "The programme works for 23% of the people"], 0, "A p-value says how often luck alone would give a result like this. 23 in 100 is often."],
+  ["hundred", "A test of the gap between two groups gives p = 0.23.", "Which of the following best describes what p = 0.23 means?", ["If nothing is going on, luck alone gives a gap this large about 23 times in 100", "We can be 77% sure that the programme works", "The programme works for 23% of the people"], 0, "A p-value says: if nothing is going on, how often would luck alone give a result like this? 23 in 100 is often."],
   ["curve", "Each dot is one employee. The correlation is r = 0.02.", "Which of the following is the best conclusion?", ["Workload and creativity are not related at all", "They are related, but in a curve: r only sees straight lines", "More workload always means less creativity"], 1, "The picture shows a clear curve. A correlation near zero only rules out a straight line."],
   ["hospitals", "Hospital A has the lower death rate for mild cases and for severe cases, but the higher one for all patients together.", "Which of the following best explains this?", ["Hospital A treats many more severe cases than hospital B", "Someone made a calculation error", "Hospital B is the better hospital for every patient"], 0, "Severe cases die more often in any hospital. A total mixes them: hospital A's total is mostly severe cases."],
   ["seven", "A web shop shows its new button to ten test users. Seven pick it.", "Which of the following is the best conclusion?", ["Users prefer the new button: 70% is a clear majority", "The old button is the better one", "Not yet: luck alone gives seven or more of ten quite often"], 2, "With no preference at all, seven or more of ten comes up about 17 times in 100. That was the warm-up with the cards."],
@@ -275,7 +294,7 @@ function render() {
   const head = `<header class="top"><span class="brand">The quiz</span><span class="where">${S.name ? esc(S.name) + " · " + total() + " points" : ""}</span></header>`;
   if (S.at < 0) { app.innerHTML = `${head}<div class="stack"><h1>Ten questions</h1><div class="card stack"><p>Each on your own phone. Every question has a picture. You have <b>45 seconds</b> for each question.</p><p>A right answer gives 500 points, plus up to 500 for speed. A wrong answer gives 0. The clock runs only while a question is open.</p></div><div><label for="nick">Your name on the leaderboard</label><input id="nick" type="text" maxlength="20" autocomplete="off" value="${esc(S.name)}"><p class="hint">At least two characters. A nickname is fine.</p></div><p><button type="button" class="go" data-start ${S.name.trim().length >= 2 ? "" : "disabled"}>Start question 1</button></p></div>`; return; }
   if (S.at >= QS.length) { const n = total();
-    app.innerHTML = `${head}<div class="stack"><h1>Done</h1><div class="rank"><b style="font-size:2.4rem">${n}</b>points · ${rightN()} of 10 right</div>
+    app.innerHTML = `${head}<div class="stack"><h1>${rightN() >= 8 ? "Excellent!" : rightN() >= 5 ? "Well done!" : "Done. Good that you tried every one."}</h1><div class="rank"><span class="stars10" aria-label="${rightN()} of 10 right">${"★".repeat(rightN())}<i>${"★".repeat(10 - rightN())}</i></span><b style="font-size:2.4rem">${n}</b>points · ${rightN()} of 10 right · one star for each right answer</div>
       <div class="sendbox stack">${QUIZ_FORM_URL ? `<p><b>Last step: send your score.</b> The button opens a form with your score filled in. Scroll down and press <b>Submit</b>.</p><p><a class="go" href="${esc(formLink())}" target="_blank" rel="noopener" data-sent>Open the form with my score</a></p>${S.sent ? `<p class="hint">Opened. If you pressed Submit in the form, you are on the leaderboard.</p>` : ""}` : `<p><b>Show this screen to your teacher.</b> Check code: ${FIELDS()[5]}</p>`}</div>
       ${four()}<div class="card stack"><h2>Your answers</h2>${QS.map((q, i) => `<div class="qrev"><p><b>${i + 1}. ${S.pts[i] > 0 ? "✓" : "✗"}</b> ${q[2]}</p><p class="small"><b>${q[3][q[4]]}.</b> ${q[5]}</p></div>`).join("")}</div></div>`; return; }
   const q = QS[S.at], done = S.ans[S.at] != null;
