@@ -233,6 +233,8 @@ details.rescue { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5r
 .winners{text-align:center;font-size:1.6rem;font-weight:700;margin:.2rem 0}.p2.up .pname,.p3.up .pname{font-size:1.9rem}
 
 .aichart{background:#fff;border:1px solid #d8dde6;border-radius:10px;padding:.5rem;margin:.4rem 0}.aichart svg{max-width:100%;height:auto;display:block}
+
+.warn{color:#b24a1a;font-weight:700;display:block;margin-top:.2rem}.tlist{margin:.3rem 0 0 1.1rem;padding:0}.tlist li{margin:.15rem 0}
 </style>
 </head>
 <body>
@@ -250,9 +252,9 @@ const PROBLEMS = ["Nothing is wrong: the analysis fits the question and the data
   "Coefficients were compared, although the attributes are on different scales", "A third variable is hidden inside the total", "A variable was judged alone, although the variables overlap"];
 const WG = ["Almost never: about 1 time in 100", "Rarely: about 5 times in 100", "Fairly often: about 17 times in 100", "About half the time: 50 times in 100"], WS = ["Seven of ten is convincing: launch the new design", "It could easily be luck: test with more users first", "It shows that users prefer the old design"];
 /* Three blocks, one per round. Each block ends at a checkpoint: the board, the class discussion, then the next class word. */
-const BLOCKS = [{ cases: [0, 1, 2], when: "Round 2", name: "Compare groups", tools: "independent t-test, paired t-test, ANOVA with post-hoc test. Keep it short: the map and one sentence for each tool", teach: 5, talk: 6 },
-  { cases: [3, 4], when: "Round 3", name: "Relate two variables, and look for a third", tools: "Pearson's r with a scatter plot, and the chi-square test in three bricks", teach: 8, talk: 8 },
-  { cases: [5, 6], when: "Round 4", name: "Predict from several variables", tools: "multiple regression", teach: 5, talk: 4 }];
+const BLOCKS = [{ cases: [0, 1, 2], when: "Round 2", name: "Compare groups", tools: "The map, then one sentence for each tool: independent t-test, paired t-test, ANOVA with post-hoc test", warn: "", slides: ["Draft 1: its reflection slide.", "Draft 2: first the theory slide (practice and trust), then its reflection slide.", "Draft 3: its reflection slide."], teach: 5, talk: 6 },
+  { cases: [3, 4], when: "Round 3", name: "Relate two variables, and look for a third", tools: "Pearson's r with a scatter plot, and the chi-square test in three bricks", warn: "Do not mention a curve, or Yerkes and Dodson, before the groups have locked draft 4.", slides: ["Draft 4: first the theory slide (arousal and performance), then its reflection slide.", "Draft 5: its reflection slide, then Simpson's paradox in three steps."], teach: 8, talk: 8 },
+  { cases: [5, 6], when: "Round 4", name: "Predict from several variables", tools: "Multiple regression: several predictors in one model", warn: "Do not say that coefficients must be standardized before they can be compared: finding that out is draft 7.", slides: ["Draft 6: first the theory slide (ability and conscientiousness), then its reflection slide.", "Draft 7: its reflection slide, then the Kano slide: what the ranking cannot tell you."], teach: 5, talk: 4 }];
 /* Class words: word 1 opens block 1; word n + 1 opens the results of block n and, with them, block n + 1. */
 const WORDS = ["YW5jaG9y", "YnJpZGdl", "Y2FuZGxl", "ZGVzZXJ0"].map((w) => atob(w));
 /* Every time on the page is a range: the expected minutes, to the expected minutes plus 15%. */
@@ -555,18 +557,17 @@ function teacher() {
   const mirrors = (r, k) => r.cases.map((i) => CASES[i]).map((c) => fold(`See draft ${c.n} as the groups see it, with its result`, draft(c) + reveal(c))).join("");
   const work = (bl) => bl.cases.reduce((n, i) => n + FIRST + CASES[i].check, 0), last = BLOCKS.length - 1, total = BLOCKS.reduce((n, b, k) => n + blockMin(k), 0) + RESULTS + CLOSE;
   const block = (k) => { const bl = BLOCKS[k]; return tstep(k + 2, "Block " + (k + 1) + ": " + drafts(k), bl.when + " · " + R(blockMin(k)),
-    tr("Teach", `${bl.tools} (${R(bl.teach)}).`) +
+    tr("Teach", `${bl.tools} (${R(bl.teach)}).${bl.warn ? ` <b class="warn">${bl.warn}</b>` : ""}`) +
     tr("Say", `<b>"${WORDS[k]}"</b>. It opens ${drafts(k)}${k ? ", and the results of " + drafts(k - 1) : ""}.`) +
-    tr("Groups", `First call, check in JASP, final call, for each draft (${R(work(bl))}). They see no answers.${bl.cases.some((i) => CASES[i].pick3) ? " Draft 7 has no send or stop: the group picks three of ten attributes, twice (after the product team's chart, after the model)." : ""}`) +
-    tr("Board", `One person per group writes the group's calls (${R(WALK)}).${bl.cases.some((i) => CASES[i].pick3) ? " In column 7 they write one keyword for each of their final three (for example: fees, security, speed), circled if the model changed their three." : ""}`) +
-    tr("Discuss", `Read the board aloud, let one S group and one X group argue, then reveal with the reflection slide of each draft (${R(bl.talk)}). Where a draft has a theory slide, show it first and ask: does this change your call?`) +
-    (k === last ? tr("Say", `<b>"${WORDS[BLOCKS.length]}"</b>. It opens the last results. Each group writes one sentence and ${FORM_URL ? "sends its case file" : "keeps its case file (no Form is connected yet)"}.`) : "") +
+    tr("Work", `${R(work(bl))} for the ${bl.cases.length === 2 ? "two" : "three"} drafts, then ${R(WALK)} at the board.`) +
+    tr("Reveal", `Read the board and let one S group and one X group argue. Then, draft by draft (${R(bl.talk)}):<ul class="tlist">${bl.slides.map((x) => `<li>${x}</li>`).join("")}</ul>`) +
+    (k === last ? tr("Say", `<b>"${WORDS[BLOCKS.length]}"</b>. It opens the last results. Each group ${FORM_URL ? "sends its case file with the button at the top of its last page" : "keeps its case file (no Form is connected yet)"}.`) : "") +
     rows(bl) + mirrors(bl, k)); };
   const glance = [["End of round 1", ENTRY_CODE, "Start, then the warm-up", R(WARM)]].concat(BLOCKS.map((b, k) => [b.when, WORDS[k] + (k === last ? ", then " + WORDS[BLOCKS.length] : ""), drafts(k, 1) + ", checkpoint " + (k + 1) + (k === last ? ", class results, discussion" : ""), R(blockMin(k) + (k === last ? RESULTS + CLOSE : 0))]), [["Next session", QUIZ_CODE, "The quiz, each on a phone", R(QUIZ)]]);
   return `<h1>The Human Check: teacher view</h1>
   <div class="card stack entrynote codes"><h2>Codes and plan</h2><div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span><span>Rescue word (JASP fails): <b>${RESCUE}</b></span><span>Quiz code: <b>${QUIZ_CODE}</b></span></div>
   <div class="recap-wrap"><table class="recap keytable"><tr><th>When</th><th>Say</th><th>The groups do</th><th>Time</th></tr>${glance.map((g) => `<tr><td>${g[0]}</td><td><b>${g[1]}</b></td><td>${g[2]}</td><td>${g[3]}</td></tr>`).join("")}</table></div>
-  <p class="small">The four class words start with A to D, in order. Each word also opens the results of the block before it. The lab takes ${total} of the ${ROUNDS} minutes in rounds 2 to 4; the rest is for your slides and questions.</p></div>
+  <p class="small">The four class words start with A to D, in order. Each word also opens the results of the block before it. The times include your teaching of the tools and the discussion at the board: together ${total} of the ${ROUNDS} minutes in rounds 2 to 4.</p></div>
   <div class="card"><h2>Before class</h2>
   ${tr("JASP", "Participants install JASP. One laptop with JASP per group is enough.")}
   ${tr("Files", `Each draft has a download button on the lab page. All files, for you:<br>${Object.keys(FILES).filter((f) => f === "EmphaticSellingStacked.csv" || CASES.some((c) => c.file === f)).map(dl).join(" ")}`)}
@@ -575,27 +576,35 @@ function teacher() {
   ${BOARD()}</div>
   <div class="card"><h2>What happens, in order</h2>
   <div class="rhythm"><span>Teach</span><i>→</i><span>Say the word</span><i>→</i><span>Groups work</span><i>→</i><span>To the board</span><i>→</i><span>Discuss, then reveal</span></div>
-  <p class="small">Every block follows this rhythm. On the board: S = send, X = stop, a circle if the check changed the first call. Nothing is revealed before the board is full.</p>
+  <p class="small">Every block follows these five moves. Nothing is revealed before the board is full.</p>
+  ${tr("Teach", "The tools the groups need, from your slides. No results, and no theory yet.")}
+  ${tr("Say", "The class word. It opens the drafts of the block on the groups' screens.")}
+  ${tr("Work", "For each draft: a first call (send or stop, and how sure), the check in JASP, a final call. The page shows no answers. Walk around and listen for groups that change their call.")}
+  ${tr("Board", "One person per group writes the calls in the group's row: S = send, X = stop, a circle if the check changed the first call. A different person each time.")}
+  ${tr("Reveal", "Read the board aloud first. Where a draft has a theory slide, show it and ask: does this change your call? Then the reflection slide: one click shows the picture and the right call.")}
   ${tstep(1, "Start and warm-up", "The last " + R(WARM) + " of round 1",
     tr("Say", `<b>"${ENTRY_CODE}"</b>. Groups of three to five.`) +
-    tr("Groups", "The group leader types a group name: that device writes the answers. Teammates follow on their own device, read only.") +
+    tr("Groups", "The group leader types a group name: that device writes the answers. Teammates follow on their own device: they can try the simulations, but cannot enter answers.") +
     tr("Warm-up", "Seven of ten test users picked a new design. Groups guess how often luck alone gives that, deal ten cards three times, then let the computer deal 100,000 times. No cards to bring.") +
     tr("Say", `When most groups have locked: <b>"A p-value answers: if nothing is going on, how often would luck alone give a result like this?"</b>`) +
     tr("Then", `Groups wait at "${drafts(0, 1)}" for the first class word. A good moment for the break.`) +
     fold("See the warm-up as the groups see it", `<div class="card stack mirror">${hand([[1, 6, 0], [0, 11, 1], [1, 2, 1], [1, 9, 0], [0, 4, 0], [1, 0, 0], [0, 7, 1], [1, 12, 1], [1, 3, 0], [1, 10, 1]], 0, false)}${simView([98, 977, 4395, 11719, 20508, 24609, 20508, 11719, 4395, 977, 98])}</div>`))}
   ${BLOCKS.map((b, k) => block(k)).join("")}
   ${tstep(BLOCKS.length + 2, "The class results", 'Right after the word "' + WORDS[BLOCKS.length] + '" · ' + R(RESULTS),
-    tr("Copy", "In Forms: <b>Responses</b>, then <b>Open in Excel</b>. Select everything and copy.") +
+    tr("Copy", "In the lab Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything and copy.") +
     tr("Paste", `<label for="cpaste" class="small">The Excel rows of the lab Form</label><textarea id="cpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`) +
+    tr("Show", "Press <b>Show the class results on the big screen</b>: for each draft, how many groups would have sent it before and after their check.") +
     tr("Ask", `<b>"Which draft fooled us most, and why did it look right?"</b>`))}
-  ${tstep(BLOCKS.length + 3, "The discussion", "The last " + R(CLOSE),
-    tr("Ask", `<b>"In your own thesis, which of the four questions will you need first?"</b>`) +
-    tr("Show", `<button type="button" class="go" data-big>Show the points on the big screen</button>`) +
-    fold("See the last page as the groups see it", closing()))}</div>
+  ${tstep(BLOCKS.length + 3, "The discussion", "The last " + R(CLOSE), tr("Close", "Use the deck: the slides <b>The human check: four questions to keep</b> and <b>The discussion</b>. The groups have the same four questions on their last page."))}</div>
+  <div class="card"><h2>If something goes wrong</h2>
+  ${tr("JASP", `A group cannot run JASP: give that group the rescue word <b>"${RESCUE}"</b>. It shows the JASP output for one draft, and the Form records that it was shown.`)}
+  ${tr("Behind", "A group is far behind at a checkpoint: let it lock its first calls and go to the board with those. Do not wait with the discussion.")}
+  ${tr("Form", "The Form does not open at the end: the group shows you its last page. The class results then miss that group.")}</div>
   <div class="card"><h2>Next session: the quiz</h2><p class="twhen">At the start of Session 4, as a recap · ${R(QUIZ)} · each participant on a phone</p>
   ${tr("Say", `Show the QR code of the quiz page, then <b>"${QUIZ_CODE}"</b>.`)}
   ${tr("Quiz", "Ten questions with a picture: 30 seconds for the four easier ones (the first two and the last two), 45 seconds for the six harder ones. A right answer gives 500 points, plus up to 500 for speed. The pause between two questions does not count.")}
   ${tr("End", "Each participant presses the button that opens the Form, and presses Submit.")}
+  ${tr("Copy", "In the quiz Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything and copy.")}
   ${tr("Paste", `<label for="qpaste" class="small">The Excel rows of the quiz Form</label><textarea id="qpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="qmsg" role="status"></p><div id="qout">${quizOut()}</div>`)}
   ${tr("Reveal", "On the big screen the podium starts empty. The top 3 are the winners. Press the button three times: third place, second place, first place. Then all three are congratulated, with confetti. Let the room guess before each one.")}</div>`;
 }
