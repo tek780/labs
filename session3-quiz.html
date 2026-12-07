@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>The quiz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,6 +11,7 @@
 <style>
 /* Layout idea: one narrow working column, one step on screen at a time; the cards sit in a ruled "table top" panel. */
 :root {
+  color-scheme: only light; /* the pictures are drawn for a light page: keep it light on phones in dark mode too */
   --bg: #F3F5F8; --surface: #FFFFFF; --ink: #18222F; --muted: #5B6878; --line: #D5DBE3;
   --accent: #1F4E79; --accent-ink: #FFFFFF; --hot: #B5402A; --soft: #E6ECF3; --note: #FFF6DA; --note-line: #E3C96B;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -233,6 +235,8 @@ details.rescue { border: 1.5px dashed #c9ced6; border-radius: 10px; padding: .5r
 .winners{text-align:center;font-size:1.6rem;font-weight:700;margin:.2rem 0}.p2.up .pname,.p3.up .pname{font-size:1.9rem}
 
 .aichart{background:#fff;border:1px solid #d8dde6;border-radius:10px;padding:.5rem;margin:.4rem 0}.aichart svg{max-width:100%;height:auto;display:block}
+
+.warn{color:#b24a1a;font-weight:700;display:block;margin-top:.2rem}.tlist{margin:.3rem 0 0 1.1rem;padding:0}.tlist li{margin:.15rem 0}
 </style>
 </head>
 <body>
