@@ -273,6 +273,9 @@ details.more{border:1.5px dashed #c9d6e6;border-radius:8px;padding:.4rem .7rem}d
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.wgrid>div{border-radius:10px;padding:.6rem .8rem}.wgrid small{font-weight:800;letter-spacing:.04em}.wgrid p{margin:.2rem 0 0}.wo{background:#fdf1ec;border:2px solid #b24a1a}.wo small{color:#b24a1a}.wi{background:#f1f8f3;border:2px solid #1e7b34}.wi small{color:#1e7b34}
 @media(max-width:560px){.wgrid{grid-template-columns:1fr}}
 .trap{background:#fff8e6;border-left:4px solid #c55a11;border-radius:6px;padding:.5rem .7rem;font-weight:700}
+
+.sayword{background:#1f4e79;color:#fff;border-radius:6px;padding:.05rem .5rem;font-size:1.05em}.tpoint{background:#fff8e6;border-left:4px solid #c55a11;border-radius:6px;padding:.4rem .7rem;margin:.2rem 0 .5rem}.tpoint b{color:#b24a1a}
+table.moves td:first-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -511,19 +514,28 @@ function fitPic() { const C = corNow(), same = (i, j) => (i < 3) === (j < 3), ce
 const tryFit = () => `<p><b>Fit is how close a model's picture is to the data.</b> Switch between the three.</p><div id="fitpic">${fitPic()}</div><p>${[["data", "The data"], ["B", "Model B: one kind of trust"], ["A", "Model A: two kinds of trust"]].map((v) => `<button type="button" class="go secondary" data-sim="fit" data-view="${v[0]}" aria-pressed="${SIM.view === v[0]}">${v[1]}</button>`).join(" ")}</p><p class="hint">Find it: which statements go together most strongly in the data? Which model expects that? The two pictures here are simplified; JASP computes them exactly.</p>`;
 const tryIt = (c) => `<div class="card stack tryit"><h3>🧪 Try it yourself, if you have time</h3>${[tryMod, tryBoot, tryFit][c.n - 1]()}${slideRef(AFTER[c.n - 1][1])}</div>`;
 function simEvent(t) { const k = t.dataset.sim, set = (id, html) => { const e = document.getElementById(id); if (e) e.innerHTML = html; };
-  if (k === "mod") { SIM.w = Number(t.value); set("modpic", modPic()); }
-  else if (k === "fit") { SIM.view = t.dataset.view; set("fitpic", fitPic()); document.querySelectorAll('[data-sim="fit"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === SIM.view)); }
-  else { if (k === "boot0") SIM.boot = []; else for (let i = 0; i < (k === "boot200" ? 200 : 1); i++) SIM.boot.push(bootOne()); set("bootpic", bootPic()); set("boottext", bootText()); } }
+  if (k === "mod") { SIM.w = Number(t.value); set("modpic", modPic()); if (!SIM.flat && Math.abs(MOD.bd + MOD.bx * SIM.w) < 0.04) { SIM.flat = 1; toast(2, "You found the flat line", "At resources of about 5.9, demands no longer raise burnout."); } }
+  else if (k === "fit") { SIM.view = t.dataset.view; SIM.seen = (SIM.seen || "") + SIM.view; if (!SIM.fitdone && /A/.test(SIM.seen) && /B/.test(SIM.seen)) { SIM.fitdone = 1; toast(2, "You saw what fit means", "Model A is close to the data. Model B is far off."); } set("fitpic", fitPic()); document.querySelectorAll('[data-sim="fit"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === SIM.view)); }
+  else { if (k === "boot0") SIM.boot = []; else for (let i = 0; i < (k === "boot200" ? 200 : 1); i++) SIM.boot.push(bootOne()); set("bootpic", bootPic()); set("boottext", bootText()); if (!SIM.bootdone && SIM.boot.length >= 200) { SIM.bootdone = 1; toast(2, "You built the interval", "Not one resample at zero: the route through role clarity is real."); } } }
 /* what we learned: the idea of the method, the question to keep, and one concept check */
 function learn(c) { const v = S.a[c.id + "quiz"], done = v != null && v !== "", ok = Number(v) === c.quiz[2];
-  const q = follower() ? `<p class="hint">Talk about it in your group. Your group leader enters the answer.</p>` + `<div class="choices qopts">${c.quiz[1].map((o) => `<div class="choice" style="cursor:default;flex:none">${esc(o)}</div>`).join("")}</div>`
-    : `<div class="choices qopts" role="group" aria-label="Concept check">${c.quiz[1].map((o, i) => `<button type="button" class="choice ${done ? (i === c.quiz[2] ? "right" : Number(v) === i ? "wrong" : "") : ""}" data-quiz="${c.id}" data-val="${i}" aria-pressed="${Number(v) === i && done}" ${done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${done ? `<div class="feedback" role="status">${line(ok, (ok ? "Right. " : "Not this time. ") + c.quiz[3])}</div>` : ""}`;
+  const q = (follower() ? `<p class="hint">Your own check. Your group leader enters the group's answer.</p>` : "") + `<div class="choices qopts" role="group" aria-label="When would you need it?">${c.quiz[1].map((o, i) => `<button type="button" class="choice ${done ? (i === c.quiz[2] ? "right" : Number(v) === i ? "wrong" : "") : ""}" data-quiz="${c.id}" data-val="${i}" aria-pressed="${Number(v) === i && done}" ${done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>${done ? `<div class="feedback" role="status">${line(ok, (ok ? "Right. " : "Not this time. ") + c.quiz[3])}</div>` : ""}`;
   return `<div class="card stack learn"><h3>💡 Keep this: ${c.method}</h3><div class="lgrid">${PIC["h" + c.n]()}<div><p class="lq">${c.keep[0]}</p><p><b>${c.hook[0]}.</b> ${c.hook[1]}</p></div></div></div>
   ${tryIt(c)}<div class="card stack"><h3>🧩 When would you need it?</h3><p><b>${c.quiz[0]}</b></p>${q}</div>`; }
 function fbCard(c) { const s = score(c), ch = S.a[c.id + "later"] !== S.a[c.id + "first"];
   return `<div class="card stack"><h3>🧭 Your group's path</h3><div class="pathrow"><div><small>before the analysis</small><b>${opt(c, S.a[c.id + "first"])[3]} ${esc(kw(c, S.a[c.id + "first"]))}</b><small>${S.a[c.id + "firstSure"]}% sure</small></div><i aria-hidden="true">→</i><div class="${ch ? "changed" : ""}"><small>after the analysis</small><b>${opt(c, S.a[c.id + "later"])[3]} ${esc(kw(c, S.a[c.id + "later"]))}</b><small>${ch ? "changed" : "kept"}</small></div><i aria-hidden="true">→</i><div class="sup"><small>the analysis supports</small><b>${opt(c, c.right)[3]} ${esc(kw(c, c.right))}</b><small>${s.b ? "✓ your advice" : "✗ not your advice"}</small></div></div>
   ${line(s.a, s.a ? "Your number is right: " + c.show + "." : "The number is " + c.show + ". You typed " + esc(S.a[c.id + "num"]) + ".")}</div>${reveal(c)}${learn(c)}`; }
-function toast(n, text) { document.querySelectorAll(".startoast").forEach((x) => x.remove()); const t = document.createElement("div"); t.className = "startoast"; t.setAttribute("role", "status"); t.textContent = text; document.body.appendChild(t); t.addEventListener("click", () => t.remove()); }
+function toast(stars, title, small) { document.querySelectorAll(".startoast").forEach((x) => x.remove()); const t = document.createElement("div"); t.className = "startoast"; t.setAttribute("role", "status"); t.innerHTML = (stars ? `<span class="st">${"★".repeat(stars)}</span> ` : "") + esc(title) + (small ? `<small>${esc(small)}</small>` : ""); document.body.appendChild(t); t.addEventListener("click", () => t.remove()); }
+const low = (t) => t[0].toLowerCase() + t.slice(1);
+const CHEER = { first: ["Committed!", "Brave call!", "On the record!"], open: ["The data are yours", "Time to find out", "Let the data speak"], lock: ["Advice locked", "Decision made", "Signed and sealed"] };
+const cheer = (k, n) => CHEER[k][(n - 1) % CHEER[k].length];
+function reward(id) { const n = numOf(id), c = CASES[n - 1];
+  if (id === "intro") toast(1, "Team ready", "Three decisions ahead. One at a time.");
+  else if (id.endsWith("a")) toast(1, cheer("first", n), follower() ? "Your group has a first decision. Now the lecture." : "Your first decision on " + low(c.title) + " is locked. Will the data agree?");
+  else if (id.endsWith("b")) toast(2, cheer("lock", n), "To the board: one word, and a circle if you changed.");
+  else if (id[0] === "g") toast(1, cheer("open", n), "Build it up, then run it in JASP.");
+  else if (id[0] === "k") { const s = score(c); follower() ? toast(2, "The result is open", c.head) : toast(1 + (s.a ? 1 : 0) + (s.b ? 1 : 0), s.b ? "Your advice holds!" : "The data say something else", c.head); }
+  else if (id[0] === "r") n === CASES.length ? toast(3, "All three decisions done!", follower() ? "Three questions to keep." : points() + " of " + CASES.length * 3 + " points. Send your memo.") : toast(2, "Decision " + n + " finished", "Next: " + low(CASES[n].title) + "."); }
 /* ---------- screens ---------- */
 const wordBox = (id, label) => `<div><label for="word">${label}</label><input id="word" type="text" data-word="${id}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="One word" style="max-width:14rem"></div><p class="small" id="wordmsg" role="status"></p>`;
 const dl = (name) => `<button type="button" class="go secondary dl" data-dl="${name}">Download ${name}</button>`;
@@ -532,24 +544,24 @@ const circ = (c, t) => `<span class="${S.a[c.id + "later"] !== S.a[c.id + "first
 const boardFirst = (c) => `<table class="recap calls"><tr><th>Group</th><th>Decision ${c.n}: first</th></tr><tr><td><b>${esc(S.group)}</b></td><td>${esc(kw(c, S.a[c.id + "first"]))}</td></tr></table>`;
 const boardFinal = (c) => `<table class="recap calls"><tr><th>Group</th><th>Decision ${c.n}: first</th><th>Decision ${c.n}: after the analysis</th></tr><tr><td><b>${esc(S.group)}</b></td><td>${esc(kw(c, S.a[c.id + "first"]))}</td><td>${circ(c, kw(c, S.a[c.id + "later"]))}</td></tr></table>`;
 const syntaxBox = (c) => (c.syntax ? c.syntax.map((s, i) => `<div class="syntax"><p><b>${s[0]}</b> <button type="button" class="go secondary" data-copysyn="${c.id}:${i}">Copy</button> <span class="small" id="syn${c.id}${i}" role="status"></span></p><pre>${esc(s[1])}</pre></div>`).join("") : "");
-const jaspCard = (c) => `<div class="card stack jasp"><h2>📊 In JASP</h2><p>Open <b>${c.file}</b>.</p><p>${dl(c.file)}</p><ol class="how">${c.jasp.map((s) => `<li><span>${s}</span></li>`).join("")}</ol>${syntaxBox(c)}${TYPEHINT}${c.more ? `<details class="more"><summary>⏱️ If you have time: ${c.n === 1 ? "see it, and find for whom" : "read more of the output"}</summary><ul class="how">${c.more.map((s) => `<li>${s}</li>`).join("")}</ul>${(c.moreSyntax || []).map((s, i) => `<div class="syntax"><p><b>${s[0]}</b> <button type="button" class="go secondary" data-copysyn="${c.id}:m${i}">Copy</button> <span class="small" id="syn${c.id}m${i}" role="status"></span></p><pre>${esc(s[1])}</pre></div>`).join("")}</details>` : ""}${S.a[c.id + "out"] && !follower() ? `<div class="stack"><p><b>The JASP output</b></p>${c.out()}</div>` : RO && !follower() ? "" : `<details class="rescue"><summary>JASP is not working on any of your laptops?</summary><p>Ask a teacher for the rescue word. It shows the JASP output for this decision.</p><input type="text" data-rescue="${c.id}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Rescue word" style="max-width:14rem" ${OFF()}></details>`}</div>`;
+const jaspCard = (c) => `<div class="card stack jasp"><h2>📊 In JASP</h2><p>Open <b>${c.file}</b>.</p><p>${dl(c.file)}</p><ol class="how">${c.jasp.map((s) => `<li><span>${s}</span></li>`).join("")}</ol>${syntaxBox(c)}${TYPEHINT}${c.more ? `<details class="more"><summary>⏱️ If you have time: ${c.n === 1 ? "see it, and find for whom" : "read more of the output"}</summary><ul class="how">${c.more.map((s) => `<li>${s}</li>`).join("")}</ul>${(c.moreSyntax || []).map((s, i) => `<div class="syntax"><p><b>${s[0]}</b> <button type="button" class="go secondary" data-copysyn="${c.id}:m${i}">Copy</button> <span class="small" id="syn${c.id}m${i}" role="status"></span></p><pre>${esc(s[1])}</pre></div>`).join("")}</details>` : ""}${S.a[c.id + "out"] ? `<div class="stack"><p><b>The JASP output</b></p>${c.out()}</div>` : RO && !follower() ? "" : `<details class="rescue"><summary>JASP is not working on any of your laptops?</summary><p>Ask a teacher for the rescue word. It shows the JASP output for this decision.</p><input type="text" data-rescue="${c.id}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Rescue word" style="max-width:14rem"></details>`}</div>`;
 function stepOf(id) {
   if (id === "intro") return { gate: true, ok: () => !!S.role, html: () => `<h1>The Board Memo</h1>
-    <div class="card stack"><p><b>Thursday, 09:00.</b> You are the analytics team of a Nordic services company. The board meets <b>tomorrow</b>, with three decisions on its agenda. For each one it wants a single line of advice from you.</p><p class="trap">⚠️ Each decision looks obvious. Each one is a trap without the right analysis.</p><p>You take <b>one decision at a time</b>. For each: you decide on what you know today, analyse the survey, decide again, and see what the data, the theory and the method say.</p>${agenda(0)}</div>
+    <div class="card stack"><p><b>Thursday, 09:00.</b> You are the analytics team of a Nordic services company. The board meets <b>tomorrow</b>, with three decisions on its agenda. For each one it wants a single line of advice from you.</p><p class="trap">⚠️ Each decision looks obvious. Each one might be a trap without the right analysis.</p><p>You take <b>one decision at a time</b>. For each: you decide on what you know today, analyse the survey, decide again, and see what the data, the theory and the method say.</p>${agenda(0)}</div>
     <div class="card stack"><h2>How it works</h2><p>Work as a group of three to five. The lab runs next to the lecture: one decision per round, finished before the next one begins.</p><div class="flow3"><div><span aria-hidden="true">🤔</span><b>1. Decide first</b><small>your advice on one decision, before the analysis</small></div><i aria-hidden="true">→</i><div><span aria-hidden="true">📊</span><b>2. Analyse</b><small>the survey in JASP, after the lecture</small></div><i aria-hidden="true">→</i><div><span aria-hidden="true">✍️</span><b>3. Decide again</b><small>keep or change, then see the result</small></div></div><p>Twice per decision one of you walks to the <b>board</b>: with your first decision, and with your advice after the analysis. The class then discusses it, and your teacher gives the word that opens the result.</p></div>
     ${S.role ? `<div class="locked"><b>${follower() ? "This device" : "Group"}</b>${follower() ? "Following along" : esc(S.group)}</div>` : `<div class="card stack"><h2>Is this the device of your group leader?</h2><p>The group leader's device writes and sends the group's answers. A laptop with JASP is best.</p><div><label for="grp">Yes: choose a name for your group</label><input id="grp" type="text" data-group value="${esc(S.group)}" maxlength="40" autocomplete="off" placeholder="Your own choice"><p class="hint">At least two characters. An idea: the first letters of everyone's first names, like TEAM.</p></div><button type="button" class="go" data-start="lead" ${S.group.trim().length >= 2 ? "" : "disabled"}>Start our group's memo</button></div>
     <div class="card stack"><h2>No: I am following along</h2><p>You see every decision, the data files and the JASP steps on your own device, and you take part in every decision. Your group leader enters the group's answers.</p><button type="button" class="go secondary" data-start="follow">Follow my group</button></div>`}` };
   if (id[0] === "g") { const c = CASES[numOf(id) - 1];
-    return { gate: true, ok: () => !!S.w[id], html: () => `<h1>Decision ${c.n}: your first decision is locked</h1>${follower() ? "" : `<div class="card stack boardcard"><p class="client">🖊️ Take this to the board</p>${boardFirst(c)}<p><b>One</b> of you walks to the board and writes this word in your group's row.</p></div>`}
+    return { gate: true, ok: () => !!S.w[id], html: () => `<h1>Decision ${c.n}: your first decision is locked</h1><div class="card stack boardcard"><p class="client">🖊️ Take this to the board</p>${follower() ? `<p class="hint">Your group's word is on your group leader's device.</p>` : boardFirst(c)}<p><b>One</b> of you walks to the board and writes this word in your group's row.</p></div>
     <div class="card stack"><h2>🎓 Then: the lecture</h2><p>The lecture gives you the tool for this decision: <b>${c.method}</b>. Your teacher then gives the class word that opens the data and the JASP steps.</p>${wordBox(id, "Class word for the analysis of decision " + c.n)}</div>` }; }
   if (id[0] === "k") { const c = CASES[numOf(id) - 1];
-    return { gate: true, ok: () => !!S.w[id], html: () => `<h1>Checkpoint ${c.n} of ${CASES.length}: to the board</h1>${follower() ? "" : `<div class="card stack boardcard"><p class="client">🖊️ Take this to the board</p><p>Your advice on decision ${c.n} is locked.</p>${boardFinal(c)}<p class="small">A circle means: the analysis changed our advice.</p><p><b>One</b> of you walks to the board and writes the second word next to your first one, with the circle if it has one. Take turns: a different person each time.</p></div>`}
+    return { gate: true, ok: () => !!S.w[id], html: () => `<h1>Checkpoint ${c.n} of ${CASES.length}: to the board</h1>${`<div class="card stack boardcard"><p class="client">🖊️ Take this to the board</p><p>Your advice on decision ${c.n} is locked.</p>${follower() ? `<p class="hint">Your group's words are on your group leader's device.</p>` : boardFinal(c)}<p class="small">A circle means: the analysis changed our advice.</p><p><b>One</b> of you walks to the board and writes the second word next to your first one, with the circle if it has one. Take turns: a different person each time.</p></div>`}
       <div class="card stack"><h2>💬 Then: the class discussion</h2><p>When every group is on the board, the class looks at the decisions together. Your teacher then gives the word that opens the result.</p>${wordBox(id, "Class word for the result of decision " + c.n)}</div>` }; }
   if (id[0] === "r") { const c = CASES[numOf(id) - 1], lastOne = c.n === CASES.length;
-    return { go: lastOne ? "Continue to our memo" : "Continue to decision " + (c.n + 1), ok: () => S.a[c.id + "quiz"] != null && S.a[c.id + "quiz"] !== "", html: () => `<h1>Decision ${c.n}: the result</h1>${follower() ? reveal(c) + learn(c) : fbCard(c)}${lastOne || (RO && !follower()) ? "" : `<p class="hint">Next: decision ${c.n + 1}, ${CASES[c.n].title[0].toLowerCase() + CASES[c.n].title.slice(1)}. You start with your first decision on it.</p>`}` }; }
+    return { go: lastOne ? "Continue to our memo" : "Continue to decision " + (c.n + 1), ok: () => S.a[c.id + "quiz"] != null && S.a[c.id + "quiz"] !== "", html: () => `<h1>Decision ${c.n}: the result</h1>${follower() ? `<div class="card stack"><h3>🧭 Your group's path</h3><div class="pathrow"><div><small>before the analysis</small><b>?</b><small>on your leader's device</small></div><i aria-hidden="true">→</i><div><small>after the analysis</small><b>?</b><small>on your leader's device</small></div><i aria-hidden="true">→</i><div class="sup"><small>the analysis supports</small><b>${opt(c, c.right)[3]} ${esc(kw(c, c.right))}</b><small>did you get there?</small></div></div></div>` + reveal(c) + learn(c) : fbCard(c)}${lastOne || (RO && !follower()) ? "" : `<p class="hint">Next: decision ${c.n + 1}, ${CASES[c.n].title[0].toLowerCase() + CASES[c.n].title.slice(1)}. You start with your first decision on it.</p>`}` }; }
   const c = CASES[Number(id.replace(/\D/g, "")) - 1];
   if (id.endsWith("a")) return { go: "Lock our first decision", ok: () => !!S.a[c.id + "first"] && S.a[c.id + "firstSure"] != null, mins: R(FIRST), html: () => `<h1>Decision ${c.n}: ${c.title}</h1>${briefCard(c)}${decide(c, c.id + "first", "Before any analysis: " + c.ask1, true)}<p class="hint">You get the data after the lecture.</p>` };
-  return { go: "Lock our advice", ok: () => toNum(S.a[c.id + "num"]) != null && !!S.a[c.id + "later"], mins: R(c.check), html: () => `<h1>Decision ${c.n}: analyse it</h1>${briefCard(c)}${follower() ? "" : `<div class="locked"><b>Your first decision</b>${esc(opt(c, S.a[c.id + "first"])[1])} (${S.a[c.id + "firstSure"]}% sure)</div>`}
+  return { go: "Lock our advice", ok: () => toNum(S.a[c.id + "num"]) != null && !!S.a[c.id + "later"], mins: R(c.check), html: () => `<h1>Decision ${c.n}: analyse it</h1>${briefCard(c)}<div class="locked"><b>Your first decision</b>${follower() ? "On your group leader's device" : esc(opt(c, S.a[c.id + "first"])[1]) + " (" + S.a[c.id + "firstSure"] + "% sure)"}</div>
     ${ladder(c)}${jaspCard(c)}${dec(c.id + "num", c.ask)}${decide(c, c.id + "later", "After the analysis: " + c.ask1, false)}${RO && !follower() ? "" : `<p class="hint">You see the result after the checkpoint and the class discussion.</p>`}` };
 }
 const FIELDS = () => {
@@ -609,58 +621,54 @@ const BOARD = () => { const C = (t) => `<span class="circ wide">${t}</span>`, ce
 function teacher() {
   const tr = (label, html) => `<div class="trow"><span class="tlab">${label}</span><div>${html}</div></div>`;
   const fold = (title, html) => `<details class="mirrorbox"><summary>${title}</summary>${html}</details>`;
+  const say = (w, what) => tr("Say", `<b class="sayword">${w}</b> ${what}`);
   const last = BLOCKS.length - 1, total = BLOCKS.reduce((n, b, k) => n + blockMin(k), 0) + RESULTS + QUIZ;
-  const block = (k) => { const bl = BLOCKS[k], c = CASES[k], nx = CASES[k + 1]; return tstep(k + 2, c.icon + " Decision " + c.n + ": " + c.title + " (" + c.method + ")", bl.when + " · " + R(blockMin(k)),
-    tr("Teach", `${bl.tools} (${R(bl.teach)}). <b class="warn">${bl.warn}</b>`) +
-    tr("Say", `<b>"${WORDS[2 * k]}"</b>. It opens the data and the JASP steps for decision ${c.n}.`) +
-    tr("Work", `${R(c.check)} in JASP, with the file <b>${c.file}</b>. Then ${R(WALK)} at the board: the second word, with a circle if the advice changed.`) +
-    tr("Reveal", `Read the board: who changed, and why? Then (${R(bl.talk)}):<ul class="tlist">${bl.slides.map((x) => `<li>${x}</li>`).join("")}</ul>`) +
-    tr("Say", `<b>"${WORDS[2 * k + 1]}"</b>. It opens the result on the groups' pages: their path, the pictures, the theory, the advice, and the headline, why the board needed the analysis, a simulation for those with time, and one question (${R(LEARN)}).`) +
-    tr("Check", `The question on when the method is needed: <b>${c.quiz[0]}</b> Right answer: <b>${esc(c.quiz[1][c.quiz[2]])}</b>. Ask one group for its reason.`) +
-    (nx ? tr("Next", `The groups go on to decision ${nx.n}, <b>${nx.title}</b>: they read it, give a first decision, and one person writes the word on the board (${R(FIRST + WALK)}). A good moment for the break.`) : tr("End", `Each group ${FORM_URL ? "sends its memo with the button at the top of its last page" : "keeps its memo (no Form is connected yet)"}.`)) +
-    `<div class="recap-wrap"><table class="recap"><tr><th>The number to type</th><th>The analysis supports</th><th>The point</th></tr><tr><td>${c.ask}: <b>${c.show}</b></td><td>${esc(opt(c, c.right)[1])}</td><td>${c.keep[0]} ${c.keep[1]}</td></tr></table></div>` +
-    fold(`See decision ${c.n} as the groups see it, with its result`, briefCard(c) + ladder(c) + reveal(c) + tryIt(c) + `<div class="card stack learn"><h3>💡 What we learned: ${c.method}</h3><div class="lgrid">${PIC["l" + c.n]()}<div><p class="lq">${c.keep[0]}</p><p>${c.keep[1]}</p></div></div></div>`)); };
-  const glance = [["Round 1, the last part", ENTRY_CODE, "Start, then the first decision on decision 1, and the board", R(START)]].concat(...BLOCKS.map((b, k) => [[b.when + ", after your teaching", WORDS[2 * k], "Decision " + (k + 1) + " in JASP, then the board", R(CASES[k].check + WALK)], [b.when + ", after the discussion", WORDS[2 * k + 1], "Result " + (k + 1) + " and the concept check" + (k === last ? ", then the memo and the class results" : ", then the first decision on decision " + (k + 2)), R(LEARN + (k === last ? RESULTS : FIRST + WALK))]]), [["Round 4, the end", QUIZ_CODE, "The quiz, each on a phone", R(QUIZ)]]);
+  const block = (k) => { const bl = BLOCKS[k], c = CASES[k], nx = CASES[k + 1]; return tstep(k + 2, c.icon + " Decision " + c.n + ": " + c.title + " · " + c.method, bl.when + " · " + R(blockMin(k)),
+    `<div class="tpoint"><b>${c.head}</b> ${c.keep[0]} Remember: ${low(c.hook[0])}.</div>` +
+    tr("Teach", `${bl.tools}. ${R(bl.teach)}.<br><b class="warn">${bl.warn}</b>`) +
+    say(WORDS[2 * k], `opens the data and the JASP steps. Groups work ${R(c.check)}, then write their second word on the board, with a circle if they changed.`) +
+    tr("Ask", `<b>"Who changed, and why?"</b> Then the theory slide: <b>"Does it change your decision?"</b>`) +
+    tr("Reveal", `The reflection slide. Start from the red box, what a sensible board would have done: ${c.without.split("” ")[0]}” Then click: the picture, and the advice.`) +
+    say(WORDS[2 * k + 1], `opens the result on the groups' pages (${R(LEARN)}): the headline, why the board needed it, a simulation, and one question.`) +
+    tr("Answers", `Number: <b>${c.show}</b> · Advice: <b>${esc(kw(c, c.right))}</b> · Question: <b>${esc(c.quiz[1][c.quiz[2]])}</b>`) +
+    (nx ? tr("Next", `The groups go straight on to decision ${nx.n}: first decision, and a word on the board (${R(FIRST + WALK)}). Read the board aloud. A good moment for the break.`) : tr("End", `Each group ${FORM_URL ? "sends its memo with the button at the top of its last page" : "keeps its memo (no Form is connected yet)"}.`)) +
+    fold(`See decision ${c.n} as the groups see it, with its result`, briefCard(c) + ladder(c) + reveal(c) + tryIt(c))); };
+  const glance = [["Round 1, the end", ENTRY_CODE, "Start. First decision on decision 1. Board.", R(START)]].concat(...BLOCKS.map((b, k) => [[b.when + ", after you teach", WORDS[2 * k], "Decision " + (k + 1) + " in JASP. Board.", R(CASES[k].check + WALK)], [b.when + ", after the reveal", WORDS[2 * k + 1], "Result " + (k + 1) + " and one question." + (k === last ? " Memo. Class results." : " First decision on decision " + (k + 2) + ". Board."), R(LEARN + (k === last ? RESULTS : FIRST + WALK))]]), [["Round 4, the end", QUIZ_CODE, "The quiz, each on a phone.", R(QUIZ)]]);
+  const MOVES = [["Decide first", "Stay neutral. Read the board aloud.", "Committing first makes the result matter."], ["Teach", "The tool only. No result, no theory.", "Curiosity stays open."], ["Word 1", "Walk around while the groups run JASP.", "They find the number themselves."], ["Board", "Count the circles. Ask who changed, and why.", "Thinking becomes visible."], ["Reveal", "Theory slide, then the reflection slide.", "Theory predicted it before the data."], ["Word 2", "Ask one group for its answer to the question.", "They name when the method is needed."]];
   return `<h1>The Board Memo: teacher view</h1>
-  <div class="card stack entrynote codes"><h2>Codes and plan</h2><div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span><span>Rescue word (JASP fails): <b>${RESCUE}</b></span><span>Quiz code: <b>${QUIZ_CODE}</b></span></div>
+  <div class="card stack entrynote codes"><h2>The lab in one look</h2><p><b>Three decisions that look obvious.</b> For each one the class finds out why the board badly needed the analysis.</p>
+  <div class="keep3">${CASES.map((c) => `<div>${PIC["h" + c.n]()}<p><b>${c.icon} ${c.n}. ${c.title}</b> · ${c.method}</p><p class="lq">${c.keep[0]}</p><p class="small">${c.head}</p></div>`).join("")}</div>
+  <div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span><span>Rescue word (JASP fails): <b>${RESCUE}</b></span><span>Quiz code: <b>${QUIZ_CODE}</b></span></div>
   <div class="recap-wrap"><table class="recap keytable"><tr><th>When</th><th>Say</th><th>The groups do</th><th>Time</th></tr>${glance.map((g) => `<tr><td>${g[0]}</td><td><b>${g[1]}</b></td><td>${g[2]}</td><td>${g[3]}</td></tr>`).join("")}</table></div>
-  <p class="small">The six class words start with A to F, in order: two per decision. The first opens the analysis, the second opens the result. With your teaching and the discussion at the board, the lab takes ${total} of the ${ROUNDS} minutes in rounds 2 to 4.</p></div>
+  <p class="small">Six class words, A to F: two per decision. With your teaching, the lab takes about ${total} of the ${ROUNDS} minutes in rounds 2 to 4.</p></div>
   <div class="card"><h2>Before class</h2>
-  ${tr("JASP", "Each group needs one laptop with JASP and <b>two modules switched on: Process and SEM</b> (the + at the top right of JASP). Ask participants to do this before class: it needs an internet connection the first time.")}
-  ${tr("Files", `Each decision has a download button on the lab page. All files, for you:<br>${CASES.map((c) => dl(c.file)).join(" ")}`)}
-  ${tr("Board", "Draw one row per group and two columns per decision: the first decision, and the advice after the analysis.")}
+  ${tr("JASP", "One laptop per group, with the modules <b>Process and SEM</b> switched on (the + at the top right of JASP). Ask participants to do this before class.")}
+  ${tr("Files", `On the lab page, and here: ${CASES.map((c) => dl(c.file)).join(" ")}`)}
+  ${tr("Board", "One row per group. Two columns per decision: first decision, and advice after the analysis.")}
   ${BOARD()}</div>
   <div class="card"><h2>What happens, in order</h2>
-  <div class="rhythm"><span>Decide first</span><i>→</i><span>Board</span><i>→</i><span>Teach</span><i>→</i><span>Word 1: analyse</span><i>→</i><span>Board</span><i>→</i><span>Theory, reveal</span><i>→</i><span>Word 2: result and concept check</span></div>
-  <p class="small">One decision at a time: each is finished before the next begins. The first decision on the next one is made right after a result, before you teach its method. Nothing is revealed before the board is full.</p>
-  ${tr("Teach", "The issue and the tool, from your slides. No result of the survey, and no theory yet.")}
-  ${tr("Work", "The groups run the analysis in JASP, type one number, and give their advice again. The page shows no answers.")}
-  ${tr("Board", "One person per group writes the group's word next to its first one, with a circle if the advice changed.")}
-  ${tr("Reveal", "Read the board aloud first. Then the theory slide: does it change your decision? Then the reflection slide: one click shows the picture and the advice.")}
-  ${tstep(1, "Start and the first decision on decision 1", "The last " + R(START) + " of round 1",
-    tr("Say", `<b>"${ENTRY_CODE}"</b>. Groups of three to five.`) +
-    tr("Groups", "The group leader types a group name: that device writes the answers. Teammates follow on their own device, and cannot enter answers.") +
-    tr("Decide", "The groups read decision 1, the wellness budget, and give a first advice with how sure they are. No data, no analysis.") +
-    tr("Board", "One person per group writes the first word in the group's row. Read the board aloud: where does the class agree, and where is it split?") +
-    tr("Then", "Groups wait for the first class word. Do not comment on the decisions."))}
+  <p>Every decision follows the same six moves. Nothing is revealed before the board is full.</p>
+  <div class="recap-wrap"><table class="recap moves"><tr><th>Move</th><th>You</th><th>Why it works</th></tr>${MOVES.map((m, i) => `<tr><td><b>${i + 1}. ${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join("")}</table></div>
+  ${tstep(1, "Start, and the first decision on decision 1", "The last " + R(START) + " of round 1",
+    say(ENTRY_CODE, "Groups of three to five. The group leader types a group name; teammates follow on their own device.") +
+    tr("Decide", "The groups read decision 1 and give a first advice, with how sure they are.") +
+    tr("Board", "One person per group writes the word. Read the board aloud: where does the class agree? Do not comment."))}
   ${BLOCKS.map((b, k) => block(k)).join("")}
-  ${tstep(BLOCKS.length + 2, "The class results", 'After the last result (word "' + WORDS[WORDS.length - 1] + '") · ' + R(RESULTS),
-    tr("Copy", "In the lab Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything and copy.") +
+  ${tstep(BLOCKS.length + 2, "The class results", "After the last result · " + R(RESULTS),
+    tr("Copy", "Lab Form: <b>Responses</b>, <b>Open in Excel</b>. Select everything and copy.") +
     tr("Paste", `<label for="cpaste" class="small">The Excel rows of the lab Form</label><textarea id="cpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="cmsg" role="status"></p><div id="cout">${classOut()}</div>`) +
-    tr("Show", "Press <b>Show the class results on the big screen</b>: for each decision, the advice before and after the analysis. The table also counts the right concept checks.") +
     tr("Ask", `<b>"Which analysis changed our minds most, and what did it show that we could not see before?"</b>`))}
   ${tstep(BLOCKS.length + 3, "The quiz", "The last " + R(QUIZ) + " · each participant on a phone",
-    tr("Say", `Show the QR code of the quiz page, then <b>"${QUIZ_CODE}"</b>.`) +
-    tr("Quiz", "Ten questions with a picture: 30 seconds for the easier ones, 45 for the harder ones. A right answer gives 500 points, plus up to 500 for speed. The pause between two questions does not count.") +
-    tr("End", "Each participant presses the button that opens the Form, and presses Submit.") +
-    tr("Copy", "In the quiz Form: <b>Responses</b>, then <b>Open in Excel</b>. Select everything and copy.") +
+    say(QUIZ_CODE, "after you show the QR code of the quiz page. Ten questions with a picture, 30 or 45 seconds each.") +
+    tr("Copy", "Quiz Form: <b>Responses</b>, <b>Open in Excel</b>. Select everything and copy.") +
     tr("Paste", `<label for="qpaste" class="small">The Excel rows of the quiz Form</label><textarea id="qpaste" rows="2" placeholder="Click here, then paste" autocomplete="off" spellcheck="false"></textarea><p class="small" id="qmsg" role="status"></p><div id="qout">${quizOut()}</div>`) +
-    tr("Reveal", "On the big screen the podium starts empty. Press the button three times: third place, second place, first place. Then the top 3 are congratulated, with confetti."))}</div>
+    tr("Podium", "On the big screen, press the button three times: third, second, first place."))}</div>
   <div class="card"><h2>If something goes wrong</h2>
-  ${tr("Module", "A group has no Process or SEM menu: the module is not switched on. Click the + at the top right of JASP and tick it.")}
-  ${tr("JASP", `A group cannot run the analysis at all: give that group the rescue word <b>"${RESCUE}"</b>. It shows the JASP output for one decision, and the Form records that it was shown.`)}
-  ${tr("Behind", "A group is far behind at a checkpoint: let it go to the board with its first decision. Do not wait with the discussion.")}
-  ${tr("Form", "The Form does not open at the end: the group shows you its last page. The class results then miss that group.")}</div>`;
+  ${tr("Module", "No Process or SEM menu: click the + at the top right of JASP and tick it.")}
+  ${tr("JASP", `JASP will not run: give that group the rescue word <b>"${RESCUE}"</b>. It shows the output.`)}
+  ${tr("Behind", "A group is far behind: let it go to the board with its first decision. Do not wait.")}
+  ${tr("Time", "Short of time: skip the parts marked \"if you have time\" on the groups' pages. The first decision, the board and the reveal are the core.")}
+  ${tr("Form", "The Form does not open: the group shows you its last page.")}</div>`;
 }
 /* ---------- drawing and events ---------- */
 const isGate = (i) => "gk".includes(SCREENS[i][0]);
@@ -676,7 +684,7 @@ function render() {
   const track = `<div class="track" aria-hidden="true">${CASES.map((c, i) => `<span class="${done[i] === 2 ? "done" : done[i] === 1 ? "now" : ""}"></span>`).join("")}</div>`;
   let body, foot = "";
   if (id === "end") { body = endView(); foot = `<p><button type="button" class="go secondary" data-back>Look back at our earlier screens (read only)</button></p>`; }
-  else { body = (follower() && id !== "intro" && !st.gate && id[0] !== "r" ? `<p class="folnote">You see what your group leader sees. Decide together; only your group leader's device enters the answers.</p>` : "") + st.html() + (st.mins && (!RO || follower()) ? `<p class="mins">${st.mins}</p>` : "");
+  else { body = (follower() && id !== "intro" && !st.gate && id[0] !== "r" ? `<p class="folnote">You see what your group leader sees, and you can open, copy and try everything. Decide together; only your group leader's device enters the answers.</p>` : "") + st.html() + (st.mins && (!RO || follower()) ? `<p class="mins">${st.mins}</p>` : "");
     const looking = S.at < furthest, fol = follower();
     foot = looking ? `<div class="lookbar"><span>Read only. You are looking back.</span>${S.at > 0 ? `<button type="button" class="go secondary" data-back>Earlier</button>` : ""}<button type="button" class="go secondary" data-fwd>Later</button><button type="button" class="go" data-return>Return to our current screen</button></div>` : st.gate ? "" : `<p><button type="button" class="go" data-next ${fol || st.ok() ? "" : "disabled"}>${fol ? "Continue" : st.go}</button></p>`;
     if (!looking && S.at > 0) foot += `<p><button type="button" class="go secondary" data-back>Look back at earlier screens (read only)</button></p>`; }
@@ -695,14 +703,14 @@ app.addEventListener("click", (e) => {
   if (t.hasAttribute("data-qnext")) { CR.qstage = (CR.qstage || 0) + 1; saveCR(); render(); return; }
   if (t.hasAttribute("data-qbig")) { CR.qstage = 0; CR.qbig = !CR.qbig; saveCR(); bigMode(CR.qbig); render(); window.scrollTo(0, 0); return; }
   if (t.hasAttribute("data-qclear")) { CR.quiz = null; CR.qbig = false; saveCR(); render(); return; }
-  if (t.dataset.start) { if (t.dataset.start === "lead") { if (S.group.trim().length < 2) return; S.role = "lead"; } else S.role = "follow"; advance(); save(); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.start) { if (t.dataset.start === "lead") { if (S.group.trim().length < 2) return; S.role = "lead"; } else S.role = "follow"; advance(); save(); render(); window.scrollTo(0, 0); reward("intro"); return; }
   if (t.dataset.dl) { const name = t.dataset.dl, a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([FILES[name]], { type: "text/csv" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); return; }
   if (t.dataset.copysyn) { const p = t.dataset.copysyn.split(":"), c = CASES.find((x) => x.id === p[0]), txt = p[1][0] === "m" ? c.moreSyntax[Number(p[1].slice(1))][1] : c.syntax[Number(p[1])][1], m = document.getElementById("syn" + p[0] + p[1]); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { if (m) m.textContent = "Copied."; }, () => { if (m) m.textContent = "Select the lines below and copy them."; }); return; }
   if (t.hasAttribute("data-return")) { S.at = S.max || 0; save(); render(); window.scrollTo(0, 0); return; }
   if (t.dataset.sim) { simEvent(t); return; }
-  if (t.dataset.quiz) { if (follower() || RO) return; S.a[t.dataset.quiz + "quiz"] = t.dataset.val; save(); render(); return; }
+  if (t.dataset.quiz) { if (RO) return; const c = CASES.find((x) => x.id === t.dataset.quiz), ok = Number(t.dataset.val) === c.quiz[2]; S.a[c.id + "quiz"] = t.dataset.val; save(); render(); ok ? toast(3, "You know when to use it!", c.keep[0]) : toast(1, "Good try", "Read why, just below."); return; }
   if (t.dataset.choice) { if (follower()) return; S.a[t.dataset.choice] = t.dataset.val; save(); render(); }
-  else if (t.hasAttribute("data-next")) { const id = SCREENS[S.at]; if (!follower() && !stepOf(id).ok()) return; advance(); save(); render(); window.scrollTo(0, 0); }
+  else if (t.hasAttribute("data-next")) { const id = SCREENS[S.at]; if (!follower() && !stepOf(id).ok()) return; advance(); save(); render(); window.scrollTo(0, 0); reward(id); }
   else if (t.hasAttribute("data-back")) { go(-1); save(); render(); window.scrollTo(0, 0); }
   else if (t.hasAttribute("data-fwd")) { go(1); save(); render(); window.scrollTo(0, 0); }
   else if (t.hasAttribute("data-sent")) { S.sent = Date.now(); save(); setTimeout(render, 300); }
@@ -721,7 +729,7 @@ app.addEventListener("input", (e) => {
   else if (t.hasAttribute("data-group")) { t.value = t.value.replace(/[\t\n"<>|]/g, "").slice(0, 40); S.group = t.value.trim(); }
   else if (t.dataset.dec) { t.value = t.value.replace(/[^\d.,\-−–]/g, "").slice(0, 8); S.a[t.dataset.dec] = t.value; }
   else if (t.dataset.rescue) { if (norm(t.value) === RESCUE) { S.a[t.dataset.rescue + "out"] = 1; save(); render(); } return; }
-  else if (t.dataset.word) { const id = t.dataset.word, w = wordFor(id), v = norm(t.value); if (v === w) { S.w[id] = true; advance(); save(); render(); window.scrollTo(0, 0); return; } const m = app.querySelector("#wordmsg"); if (m) m.textContent = v.length >= w.length ? "That is not the class word." : ""; return; }
+  else if (t.dataset.word) { const id = t.dataset.word, w = wordFor(id), v = norm(t.value); if (v === w) { S.w[id] = true; advance(); save(); render(); window.scrollTo(0, 0); reward(id); return; } const m = app.querySelector("#wordmsg"); if (m) m.textContent = v.length >= w.length ? "That is not the class word." : ""; return; }
   save(); refresh();
 });
 /* Entry lock: the address can be shared before class. To change a code: put the new word (letters only) through btoa(). */
