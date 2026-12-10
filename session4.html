@@ -317,6 +317,8 @@ details.more ol.how{margin-top:.5rem}
 .keyline{background:#fff8e6;border-left:6px solid #c55a11;border-radius:8px;padding:.55rem .8rem;font-size:1.12rem;margin:.2rem 0 .5rem}.stms .ft{margin:.25rem 0 0}
 
 .rival{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.1rem 0 .4rem}.rival>span{display:block;border-radius:8px;padding:.35rem .5rem;border:1.5px solid #8a93a3;background:#f4f6f9}.rival>.ra{border-color:#c55a11;background:#fdf3ec}
+
+.moves5{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.4rem 0 .9rem}.moves5>div{border:1.5px solid #1f4e79;border-radius:10px;padding:.45rem .5rem;display:flex;flex-direction:column;gap:.1rem;background:#f4f8fc}.moves5 .mn{font-size:1.5rem;line-height:1;color:#c55a11;font-weight:700}@media(max-width:700px){.moves5{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -480,7 +482,7 @@ const CASES = [
 ];
 /* Three blocks, one per round. Each block ends at a checkpoint: the board, the class discussion, then the next class word. */
 const BLOCKS = [{ cases: [0], when: "Round 2", teach: 13, talk: 6, tools: "Moderation: the issue, the idea, the interaction model", warn: "Do not show the three slopes or name the job demands–resources model before the groups have locked their final advice.", slides: ["The theory slide (job demands–resources): does it change your advice?", "The reflection slide of case 1, then the slides on the threshold and the result."] },
-  { cases: [1], when: "Round 3", teach: 13, talk: 6, tools: "Mediation: the issue, the idea, direct and indirect effects, why we bootstrap", warn: "Do not show the path diagram with its numbers, or name role clarity as the mechanism, before the groups have locked.", slides: ["The theory slide (leadership and role clarity): does it change your advice?", "The reflection slide of case 2, then inconsistent mediation."] },
+  { cases: [1], when: "Round 3", teach: 13, talk: 6, tools: "Mediation: the issue, the idea, direct and indirect effects, why we bootstrap", warn: "Do not show the path diagram with its numbers, or the share that runs through role clarity, before the groups have locked.", slides: ["The theory slide (leadership and role clarity): does it change your advice?", "The reflection slide of case 2, then inconsistent mediation."] },
   { cases: [2], when: "Round 4", teach: 11, talk: 5, tools: "SEM: latent variables and their statements, two rival models, how to read fit", warn: "Do not show the fit table of the two models, or say that trust has two foundations, before the groups have locked.", slides: ["The theory slide (trust of the head and of the heart): does it change your advice?", "The reflection slide of case 3, then the two regions."] }];
 /* Class words, two per case: the first opens its JASP steps (after the lecture), the second opens its result (after the board) and, with it, the first advice on the next one. */
 const WORDS = ["YW1iZXI=", "YmlyY2g=", "Y2VkYXI=", "ZGVsdGE=", "ZW1iZXI=", "ZmpvcmQ="].map((w) => atob(w));
@@ -732,36 +734,34 @@ function teacher() {
   const say = (w, what) => tr("Say", `<b class="sayword">${w}</b> ${what}`);
   const last = BLOCKS.length - 1, total = BLOCKS.reduce((n, b, k) => n + blockMin(k), 0) + RESULTS + QUIZ;
   const block = (k) => { const bl = BLOCKS[k], c = CASES[k], nx = CASES[k + 1]; return tstep(k + 2, c.icon + " Case " + c.n + ": " + c.title + " · " + c.method, bl.when + " · " + R(blockMin(k)),
-    `<div class="tpoint"><b>${c.head}</b> ${c.keep[0]} Remember: ${low(c.hook[0])}.</div>` +
-    tr("Teach", `${bl.tools}. ${R(bl.teach)}.<br><b class="warn">${bl.warn}</b>`) +
-    tr("Word 1", `<b class="sayword">${WORDS[2 * k]}</b> opens the data and the JASP steps. Groups work ${R(c.check)}, then write their final advice on the board, with a circle if they changed.`) +
-    tr("Ask", `<b>"Who changed, and why?"</b> Then the theory slide: <b>"Does it change your advice?"</b>`) +
-    tr("Result slide", `${slideOf(c)}. Start from the red box, what a sensible board would have done on intuition: ${c.without.split("” ")[0]}” Then click: the picture, and the advice.`) +
-    tr("Word 2", `<b class="sayword">${WORDS[2 * k + 1]}</b> opens the result on the groups' pages (${R(LEARN)}): the headline, why the board needed it, a simulation, and one question.`) +
-    tr("Answers", `Number: <b>${c.show}</b> · Advice: <b>${esc(kw(c, c.right))}</b> · Question: <b>${esc(c.quiz[1][c.quiz[2]])}</b>`) +
-    (nx ? tr("Next", `The groups go straight on to case ${nx.n}: first advice, and a word on the board (${R(FIRST + WALK)}). Read the board aloud. A good moment for the break.`) : tr("End", `Each group ${FORM_URL ? "sends its memo with the button at the top of its last page" : "keeps its memo (no Form is connected yet)"}.`)) +
+    `<div class="tpoint">The point: <b>${c.head}</b></div>` +
+    tr("① Teach", `${bl.tools}. <span class="small">${R(bl.teach)}.</span><br><b class="warn">${bl.warn}</b>`) +
+    tr("② Say", `<b class="sayword">${WORDS[2 * k]}</b> It opens the data and the JASP steps. The groups work ${R(c.check)}. Walk around.`) +
+    tr("③ Board", `Each group writes its final advice next to its first one, with a circle if it changed. Ask: <b>"Who changed, and why?"</b>`) +
+    tr("④ Show", `First the theory slide: <b>"Does it change your advice?"</b> Then your result slide ${slideOf(c)}.`) +
+    tr("⑤ Say", `<b class="sayword">${WORDS[2 * k + 1]}</b> It opens the result on the groups' pages (${R(LEARN)}). ${nx ? `Then the groups go straight on to case ${nx.n}: first advice, and the board (${R(FIRST + WALK)}). A good moment for the break.` : `Then each group ${FORM_URL ? "sends its memo with the button on its last page" : "keeps its memo (no Form is connected yet)"}.`}`) +
+    tr("✔ Answers", `Number: <b>${c.show}</b> · Advice: <b>${esc(kw(c, c.right))}</b> · Question: <b>${esc(c.quiz[1][c.quiz[2]])}</b>`) +
     fold(`See case ${c.n} as the groups see it, with its result`, briefCard(c) + ladder(c) + reveal(c) + tryIt(c))); };
   const lowfirst = (t) => t[0].toLowerCase() + t.slice(1), slideOf = (c) => "“Case " + c.n + ": " + lowfirst(c.head.replace(/\.$/, "")) + "”";
   const plan = `<tr class="pstart"><td><b>Start</b><br><span class="small">Round 1, the last ${R(START)}</span></td><td>When you have shown the lab slide</td><td><b class="sayword">${ENTRY_CODE}</b></td><td>The lab page. Then case 1: first advice, and the board.</td></tr>` + CASES.map((c, k) => `<tr class="pcase"><td rowspan="2"><b>${c.icon} Case ${c.n}</b><br>${c.title}<br><span class="small">${BLOCKS[k].when} · ${c.method}</span></td><td>When you have <b>taught ${c.method}</b></td><td><b class="sayword">${WORDS[2 * k]}</b></td><td>The data and the JASP steps of case ${c.n}. <span class="small">${R(c.check + WALK)}, with the board.</span></td></tr><tr><td>When the board is discussed and you have shown <b>your result slide</b> ${slideOf(c)}</td><td><b class="sayword">${WORDS[2 * k + 1]}</b></td><td>The result of case ${c.n} on the groups' pages${k === last ? ", then the memo." : ". Then case " + (c.n + 1) + ": first advice, and the board."} <span class="small">${R(LEARN + (k === last ? 0 : FIRST + WALK))}.</span></td></tr>`).join("") + `<tr class="pstart"><td><b>Quiz</b><br><span class="small">Round 4, the last ${R(QUIZ)}</span></td><td>When you have shown the QR code of the quiz</td><td><b class="sayword">${QUIZ_CODE}</b></td><td>The quiz, each participant on a phone.</td></tr>`;
-  const MOVES = [["First advice", "Stay neutral. Read the board aloud.", "Committing to an intuition makes the result matter."], ["Teach", "The method only. No result of the survey, no theory.", "Curiosity stays open."], ["Word 1: the data", "Walk around while the groups run JASP.", "They find the number themselves."], ["Board", "Count the circles. Ask who changed, and why.", "Thinking becomes visible."], ["Your result slide", "First the theory slide, then the slide with the picture and the advice.", "Theory predicted it before the data."], ["Word 2: the result", "Ask one group for its answer to the question.", "They name when the method is needed."]];
+  const MOVES = [["①", "Teach", "the method only"], ["②", "Say word 1", "groups run JASP"], ["③", "Board", "who changed, and why?"], ["④", "Show", "theory, then your result slide"], ["⑤", "Say word 2", "result on their pages"]];
   return `<h1>The Board Memo: teacher view</h1>
-  <div class="card stack entrynote codes"><h2>The lab in one look</h2><p><b>Three cases for a board.</b> For each one the groups first advise on intuition, and then see how the right analysis improves the decision.</p>
-  <div class="keep3">${CASES.map((c) => `<div>${PIC["h" + c.n]()}<p><b>${c.icon} ${c.n}. ${c.title}</b> · ${c.method}</p><p class="lq">${c.keep[0]}</p><p class="small">${c.head}</p></div>`).join("")}</div>
+  <div class="card stack entrynote codes"><h2>The lab in one look</h2><p><b>Three cases for a board.</b> For each case the groups first advise on intuition. Then you teach the method, they analyse, and they advise again.</p>
   <div class="codewords"><span>Entry code: <b>${ENTRY_CODE}</b></span><span>Rescue word (JASP fails): <b>${RESCUE}</b></span><span>Quiz code: <b>${QUIZ_CODE}</b></span></div>
-  <h3>Which word, and when</h3><p>Each case has <b>two class words</b>. The first opens the data, after you have taught the method. The second opens the result, after the board and your result slide.</p><div class="recap-wrap"><table class="recap keytable plan"><tr><th></th><th>When</th><th>Say</th><th>It opens</th></tr>${plan}</table></div>
-  <p class="small">The six class words run from A to F, in the order you say them. With your teaching, the lab takes about ${total} of the ${ROUNDS} minutes in rounds 2 to 4.</p></div>
+  <h3>Which word, and when</h3><p>Each case has <b>two class words</b>: the first opens the data, the second opens the result. The six words run from A to F, in the order you say them.</p><div class="recap-wrap"><table class="recap keytable plan"><tr><th></th><th>When</th><th>Say</th><th>It opens</th></tr>${plan}</table></div>
+  <p class="small">With your teaching, the lab takes about ${total} of the ${ROUNDS} minutes in rounds 2 to 4.</p></div>
   <div class="card"><h2>Before class</h2>
   ${tr("JASP", "One laptop per group, with the modules <b>Process and SEM</b> switched on (the + at the top right of JASP). Ask participants to do this before class.")}
   ${tr("Files", `On the lab page, and here: ${CASES.map((c) => dl(c.file)).join(" ")}`)}
   ${tr("Board", "One row per group. Two columns per case: first advice, and advice after the analysis.")}
   ${BOARD()}</div>
   <div class="card"><h2>What happens, in order</h2>
-  <p>Every case follows the same six moves. No result is shown before the board is full.</p>
-  <div class="recap-wrap"><table class="recap moves"><tr><th>Move</th><th>You</th><th>Why it works</th></tr>${MOVES.map((m, i) => `<tr><td><b>${i + 1}. ${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td></tr>`).join("")}</table></div>
+  <p><b>Every case has the same five moves.</b> No result is shown before the board is full.</p>
+  <div class="moves5">${MOVES.map((m) => `<div><span class="mn">${m[0]}</span><b>${m[1]}</b><span class="small">${m[2]}</span></div>`).join("")}</div>
   ${tstep(1, "Start, and the first advice on case 1", "The last " + R(START) + " of round 1",
     say(ENTRY_CODE, "Groups of three to five. The group leader types a group name; teammates follow on their own device.") +
     tr("Decide", "The groups read case 1 and give a first advice, with how sure they are.") +
-    tr("Board", "One person per group writes the word. Read the board aloud: where does the class agree? Do not comment."))}
+    tr("Board", "One person per group writes the word. Read the board aloud. Stay neutral: do not comment."))}
   ${BLOCKS.map((b, k) => block(k)).join("")}
   ${tstep(BLOCKS.length + 2, "The class results", "After the last result · " + R(RESULTS),
     tr("Copy", "Lab Form: <b>Responses</b>, <b>Open in Excel</b>. Select everything and copy.") +

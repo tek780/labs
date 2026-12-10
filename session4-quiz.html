@@ -325,7 +325,7 @@ details.more ol.how{margin-top:.5rem}
 "use strict";
 /* Session 4: the individual quiz. Ten questions with a picture, 30 or 45 seconds each, points for right and fast answers. */
 const KEY = "boardmemo-quiz-v1";
-const QUIZ_FORM_URL = "";
+const QUIZ_FORM_URL = "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=ZXoUKW1T-UO4AuChtc-dv4SG9gvTFfxJkQXWBLPPwb1UQThTQ0dCVDlMUUJUSjlMR0dXR0xTUDdTTC4u&r443b4e93fae6492b9659c607365359c0=Q1&rde1860211fcc41eb8a349447e824c0cb=Q2&rae3e4eb433bb4218ac19079dfd03bcf7=Q3&r26c173cd1c1b4c12b82d233726fd5e34=Q4&rfe55c0cd6f9c4bfd89ca310d8f741c5c=Q5&rab4044e0dccb4bd5bd359c8cecdca930=Q6";
 const EASY = ["umbrella", "chain", "items", "keep"], LIM = (i) => (EASY.includes(QS[i][0]) ? 30 : 45);   /* seconds: 30 for the easier questions, 45 for the harder ones */
 const BLUE = "#1f4e79", ORANGE = "#b24a1a", GREY = "#8a919c", LIGHT = "#d5d9df";
 const svg = (h, label, inner) => `<svg viewBox="0 0 360 ${h}" role="img" aria-label="${label}" style="width:100%;height:auto;max-width:420px;display:block;margin:0 auto">${inner}</svg>`;
