@@ -282,6 +282,41 @@ table.moves td:first-child{white-space:nowrap}
 table.dstat td:nth-child(n+3),table.dstat th:nth-child(n+3){text-align:right;white-space:nowrap}
 
 table.plan td{vertical-align:top}table.plan tr.pcase>td:first-child{background:#f3f6fb;border-left:4px solid #1f4e79}table.plan tr.pcase td{border-top:2px solid #c9d6e6}table.plan tr.pstart td{background:#fff8e6}table.plan .sayword{font-size:1.15em;white-space:nowrap}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.fact{border:1.5px solid #c9d6e6;border-radius:10px;padding:.5rem .6rem;background:#fff;display:grid;gap:.2rem;align-content:start}.fact b{font-size:1.25rem;color:#b24a1a;line-height:1.15}.fact span{font-size:.92rem}
+.voices{display:grid;gap:.4rem}.voice{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:center;border-left:4px solid #1f4e79;background:#f7f9fc;border-radius:6px;padding:.35rem .6rem}.voice small{font-weight:700;color:#1f4e79}.voice p{margin:.1rem 0 0}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+
+.fact .ft{margin:0 0 .2rem;font-weight:800;color:#1f4e79;font-size:1rem}.fact .fbig{font-size:1.9rem}.fact b{font-size:1rem}.fbar{display:grid;gap:.1rem;margin:.15rem 0}.fbar span{font-size:.88rem}.fbar>div{display:grid;grid-template-columns:1fr auto;gap:.4rem;align-items:center}.fbar>div{position:relative}.fbar i{display:block;height:1rem;border-radius:4px;background:#b24a1a}.fbar i.b1{background:#8fa0b5}.fbar>div>b{color:#1a1d23;font-size:1rem;min-width:2rem;text-align:right}.fact small{color:#5b6878;font-size:.82rem}
+.fbar>div{grid-template-columns:minmax(0,1fr) auto}.fbar>div::before{content:"";position:absolute;left:0;right:2.4rem;top:50%;height:1px;background:#e3e7ee;z-index:0}.fbar i{position:relative;z-index:1}
+@media(max-width:900px){.facts{grid-template-columns:1fr}}
+
+.fread{margin:.3rem 0 0;font-size:.9rem;border-top:1px dashed #c9d6e6;padding-top:.3rem}
+
+.outnote{background:#fff8e6;border-left:4px solid #c55a11;border-radius:6px;padding:.4rem .6rem;margin:.2rem 0}.datacard h3{margin:.6rem 0 .1rem;color:#1f4e79}
+
+h2.dil{font-size:1.45rem;color:#1f4e79;margin:.1rem 0 .2rem;line-height:1.25}
+table.dilemma td{vertical-align:top}table.dilemma td:first-child{min-width:11rem}table.dilemma th:nth-child(2){color:#1e7b34}table.dilemma th:nth-child(3){color:#b24a1a}table.dilemma td:nth-child(2){background:#f1f8f3}table.dilemma td:nth-child(3){background:#fdf1ec}
+.ffor{margin:0 0 .2rem;font-size:.85rem;color:#5b6878;border-bottom:1px dashed #c9d6e6;padding-bottom:.2rem}.ffor b{font-size:.85rem!important;color:#1f4e79!important}
+
+.price{background:#f7f9fc;border-left:4px solid #1f4e79;border-radius:6px;padding:.4rem .6rem;margin:.2rem 0}
+
+.hinge{background:#fff8e6;border:2px solid #c55a11;border-radius:10px;padding:.5rem .8rem}.hinge .hq{font-size:1.15rem;font-weight:800;color:#b24a1a;margin:.1rem 0 .3rem}.hinge ul{margin:.2rem 0;padding-left:1.2rem}.hinge li{margin:.15rem 0}
+
+.third{background:#f1f8f3;border:2px solid #1e7b34;border-radius:10px;padding:.5rem .8rem;margin:0}
+
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.plot{border:1.5px solid #c9d6e6;border-radius:10px;padding:.5rem .6rem;background:#fff}.plot .ft{margin:0 0 .2rem;font-weight:800;color:#1f4e79}.plot .fread{border-top:none;padding-top:0}
+@media(max-width:700px){.plots{grid-template-columns:1fr}}
+h3.sec{margin:.5rem 0 .1rem;color:#1f4e79;font-size:1.1rem}.point{font-size:1.1rem;font-weight:700;border-left:5px solid #b24a1a;background:#fdf1ec;border-radius:6px;padding:.5rem .7rem;margin:0}
+details.more ol.how{margin-top:.5rem}
+
+.stms{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.stms>div{border:1.5px solid #c9d6e6;border-radius:10px;padding:.4rem .6rem;background:#fff}.stms ul{margin:.2rem 0;padding-left:1.1rem}.stms li{font-size:.92rem;margin:.15rem 0}
+@media(max-width:560px){.stms{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+
+.keyline{background:#fff8e6;border-left:6px solid #c55a11;border-radius:8px;padding:.55rem .8rem;font-size:1.12rem;margin:.2rem 0 .5rem}.stms .ft{margin:.25rem 0 0}
+
+.rival{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.1rem 0 .4rem}.rival>span{display:block;border-radius:8px;padding:.35rem .5rem;border:1.5px solid #8a93a3;background:#f4f6f9}.rival>.ra{border-color:#c55a11;background:#fdf3ec}
 </style>
 </head>
 <body>
@@ -309,8 +344,8 @@ const PICS = {
   centre() { return svg(120, "Burnout equals 0.67 times demands, minus 0.34 times resources, minus 0.35 times demands times resources. The 0.67 is marked with a question mark.", `<rect x="8" y="14" width="344" height="56" rx="10" fill="#fff" stroke="${LIGHT}" stroke-width="2"/>` + tx(180, 38, "Burnout =", { a: "middle", s: 14 }) + tx(180, 60, `<tspan fill="${ORANGE}" font-weight="700">0.67</tspan> × Demands − 0.34 × Resources − 0.35 × D × R`, { a: "middle", s: 13 }) + tx(180, 98, "Demands and Resources are centred: 0 = the average", { a: "middle", s: 13, c: GREY })); },
   indirect() { return svg(140, "A path diagram. Training to skill: 0.5. Skill to sales: 0.4. Training directly to sales: 0.1.", AH + box(130, 8, 100, "Skill", ORANGE) + box(6, 92, 100, "Training") + box(254, 92, 100, "Sales") + ar(70, 90, 140, 46) + ar(220, 46, 290, 90) + ar(108, 110, 252, 110) + tx(84, 62, "0.5", { a: "middle", b: 1, c: ORANGE }) + tx(276, 62, "0.4", { a: "middle", b: 1, c: ORANGE }) + tx(180, 103, "0.1", { a: "middle", b: 1, c: BLUE })); },
   cancel() { return svg(140, "A path diagram. Home working to focus to output: plus 0.3 in total. Home working directly to output: minus 0.3. Total effect: zero.", AH + box(130, 8, 100, "Focus", ORANGE) + box(6, 92, 110, "Home working") + box(254, 92, 100, "Output") + ar(70, 90, 140, 46) + ar(220, 46, 290, 90) + ar(118, 110, 252, 110) + tx(238, 30, "through focus: +0.3", { b: 1, c: ORANGE, s: 12 }) + tx(185, 103, "direct: −0.3", { a: "middle", b: 1, c: BLUE, s: 13 }) + tx(180, 136, "total effect: 0", { a: "middle", b: 1, s: 13 })); },
-  therm() { const t = (x, v) => `<rect x="${x}" y="14" width="16" height="84" rx="8" fill="#fff" stroke="#1a1d23" stroke-width="2"/><rect x="${x + 4}" y="${94 - v * 3.4}" width="8" height="${v * 3.4}" fill="${ORANGE}"/><circle cx="${x + 8}" cy="104" r="12" fill="${ORANGE}"/>` + tx(x + 8, 134, (v + 0.0).toFixed(1) + "°", { a: "middle", b: 1, s: 14 }); return svg(142, "Three thermometers in the same room show 20.6, 21.4 and 21.0 degrees.", t(80, 20.6) + t(172, 21.4) + t(264, 21.0)); },
-  fit() { return svg(120, "A model with two hidden ideas and an arrow between them. The fit is good: CFI 0.99, RMSEA 0.02.", AH + `<ellipse cx="80" cy="46" rx="62" ry="26" fill="#fff" stroke="${BLUE}" stroke-width="2"/><ellipse cx="280" cy="46" rx="62" ry="26" fill="#fff" stroke="${BLUE}" stroke-width="2"/>` + tx(80, 51, "Trust", { a: "middle", b: 1, c: BLUE }) + tx(280, 51, "Reliance", { a: "middle", b: 1, c: BLUE }) + ar(144, 46, 216, 46) + tx(180, 104, "CFI 0.99 · RMSEA 0.02", { a: "middle", b: 1, c: ORANGE })); },
+  engage() { const row = (y, label, v) => tx(8, y + 5, label, { s: 13 }) + [1, 2, 3, 4, 5, 6, 7].map((k) => `<circle cx="${196 + (k - 1) * 20}" cy="${y}" r="${k === v ? 9 : 5}" fill="${k === v ? ORANGE : "#fff"}" stroke="${k === v ? ORANGE : GREY}" stroke-width="1.5"/>`).join("") + tx(346, y + 5, String(v), { a: "middle", b: 1, s: 15, c: ORANGE }); return svg(142, "One employee answers three statements on a scale from 1 to 7. Proud to work here: 6. Would recommend this employer: 5. Not thinking of leaving: 7.", tx(190, 16, "disagree", { s: 12, c: GREY }) + tx(324, 16, "agree", { a: "end", s: 12, c: GREY }) + row(42, "“I am proud to work here.”", 6) + row(82, "“I would recommend us.”", 5) + row(122, "“I do not think of leaving.”", 7)); },
+  fit() { return svg(120, "A model with two latent variables and an arrow between them. The fit is good: CFI 0.99, RMSEA 0.02.", AH + `<ellipse cx="80" cy="46" rx="62" ry="26" fill="#fff" stroke="${BLUE}" stroke-width="2"/><ellipse cx="280" cy="46" rx="62" ry="26" fill="#fff" stroke="${BLUE}" stroke-width="2"/>` + tx(80, 51, "Trust", { a: "middle", b: 1, c: BLUE }) + tx(280, 51, "Reliance", { a: "middle", b: 1, c: BLUE }) + ar(144, 46, 216, 46) + tx(180, 104, "CFI 0.99 · RMSEA 0.02", { a: "middle", b: 1, c: ORANGE })); },
   items() { const c = (y, t, col) => `<rect x="20" y="${y}" width="320" height="32" rx="8" fill="#fff" stroke="${col}" stroke-width="2"/>` + tx(32, y + 21, t, { s: 13 }); return svg(125, "Three survey questions: The assistant gives correct answers. I can rely on what the assistant tells me. I like the colour of the assistant's logo.", c(6, "1  The assistant gives correct answers.", BLUE) + c(46, "2  I can rely on what the assistant tells me.", BLUE) + c(86, "3  I like the colour of the assistant's logo.", BLUE)); },
   keep() { return svg(80, "X leads to Y, with a question mark above the arrow.", AH + box(40, 24, 90, "X") + box(230, 24, 90, "Y") + ar(132, 42, 228, 42) + tx(180, 30, "?", { a: "middle", b: 1, s: 26, c: ORANGE })); },
 };
@@ -322,7 +357,7 @@ const QS = [
   ["centre", "A moderation model, with both predictors centred at their average.", "Which of the following best describes what 0.67 means?", ["The effect of demands for every employee", "The effect of demands for an employee with average resources", "The effect of demands when resources are at their lowest"], 1, "With an interaction in the model, the effect of demands is not one number. 0.67 holds where resources are 0, and after centring 0 is the average."],
   ["indirect", "A sales training raises skill, and skill raises sales.", "Which of the following is the indirect effect of training on sales?", ["0.9: add the two paths", "0.1: the lower arrow", "0.2: multiply the two paths"], 2, "The indirect effect is a × b: 0.5 × 0.4 = 0.2. Each point of training gives 0.5 of skill, and each point of skill gives 0.4 of sales."],
   ["cancel", "A manager reads the total effect: \"Home working does nothing to output.\"", "Which of the following is the best reply?", ["Two routes cancel: it helps through focus and harms in another way", "Correct: a total effect of zero means no effect", "The data must be wrong: effects cannot cancel"], 0, "A total effect adds the routes. One route can help and another can harm. Mediation shows each route."],
-  ["therm", "Three thermometers hang in the same room. Each one shows a slightly different number.", "Which of the following is most like a latent variable?", ["The thermometer that is most accurate", "The average of the three numbers", "The temperature of the room, which no thermometer shows exactly"], 2, "A latent variable is the hidden thing behind several imperfect measurements. Each item is a thermometer with some error."],
+  ["engage", "A company measures employee engagement with three survey statements. One employee answers 6, 5 and 7.", "Which of the following is most like a latent variable?", ["The answer to the statement that is worded best", "The average of the three answers: 6", "The employee’s engagement itself, which no single answer shows exactly"], 2, "A latent variable is the thing behind several imperfect measurements. Each statement catches part of the engagement, with some noise. Even the average is still a measurement, not the engagement itself."],
   ["fit", "A structural equation model fits the survey very well.", "Which of the following is the best conclusion?", ["The model is proven to be true", "The model is consistent with the data, and other models may fit as well", "Trust causes reliance"], 1, "A good fit means the data do not contradict the model. A rival model can fit equally well, so always test one."],
   ["items", "Three questions should measure one idea: trust in the assistant's competence.", "Which of the following questions does not belong?", ["Question 1", "Question 2", "Question 3"], 2, "Questions that measure one idea move together. The logo is about something else, and it would show up as a weak loading."],
   ["keep", "A colleague tells you: \"X leads to Y.\"", "Which of the following questions asks for a moderator?", ["For whom, and when?", "Through what?", "Does the whole theory hold?"], 0, "For whom, and when: a moderator. Through what: a mediator. Does the whole theory hold: a structural equation model."],
